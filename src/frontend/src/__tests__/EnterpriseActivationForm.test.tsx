@@ -39,7 +39,7 @@ function makeDevice(overrides: Partial<Device> = {}): Device {
     name: "Nguyễn Văn A",
     role: DeviceRole.paymentQueue,
     // Thiết bị doanh nghiệp THẬT luôn có restaurantId RỖNG (không gắn
-    // theo nhà hàng nào — xem EnterpriseActivationCodeForm.tsx). Dùng
+    // theo cửa hàng nào — xem EnterpriseActivationCodeForm.tsx). Dùng
     // đúng giá trị này (thay vì "R1" trước đây) để test phản ánh đúng
     // thực tế — đã từng có bug thật do "" bị coi là falsy ở
     // loadEnterpriseActivation(), chỉ phát hiện được khi test dùng đúng

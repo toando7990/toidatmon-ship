@@ -2,8 +2,8 @@
 // routes/platform-report.js — máy sàn "Báo cáo sàn" (chỉ xem) và admin
 // ============================================================
 //   GET /platform/report/summary?days=7|30
-//     doanh số toàn sàn (đơn đã thanh toán), số đơn, đơn huỷ, quán có đơn,
-//     theo ngày (giờ VN), top quán, món bán chạy, giao hàng theo hãng.
+//     doanh số toàn sàn (đơn đã thanh toán), số đơn, đơn huỷ, cửa hàng có đơn,
+//     theo ngày (giờ VN), top cửa hàng, sản phẩm bán chạy, giao hàng theo hãng.
 // ============================================================
 
 const express = require('express');
@@ -77,7 +77,7 @@ router.get('/platform/report/summary', requirePlatform(['viewer']), async (req, 
     try {
       names = new Map((await canister.listActiveTenants()).map((t) => [t.tenantId, t]));
     } catch {
-      /* bỏ qua tên quán */
+      /* bỏ qua tên cửa hàng */
     }
     s.topTenants = s.topTenants.map((t) => ({
       ...t,

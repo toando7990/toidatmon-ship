@@ -1,14 +1,14 @@
-// CounterOrder — app quầy cho nhân viên đặt món hộ khách đến trực tiếp
+// CounterOrder — app quầy cho nhân viên đặt hàng hộ khách đến trực tiếp
 // (walk-in). Cài đặt cố định theo thiết bị (kích hoạt 1 lần, gắn với 1 nhà
 // hàng cụ thể — dùng chung cơ chế activateDevice với "Hàng đợi thanh toán",
 // vai trò 'cashier'). Không xác thực email, không có bước "Mã nhận hàng"
 // (khách đứng ngay tại quầy) — đặt xong hiện QR thanh toán ngay lập tức.
 //
-// GIÁ MÓN: dùng useMenuForRestaurant(restaurantId) — áp dụng ĐÚNG giá
-// override riêng của nhà hàng gắn với thiết bị (setRestaurantPriceOverride,
+// GIÁ SẢN PHẨM: dùng useMenuForRestaurant(restaurantId) — áp dụng ĐÚNG giá
+// override riêng của cửa hàng gắn với thiết bị (setRestaurantPriceOverride,
 // PriceOverrideEditor.tsx), KHÁC useMenus() (giá chung, không override) mà
 // CreateOrder.tsx (đặt online) đang dùng — đúng mục đích: phân biệt được
-// giá bán online và giá bán tại quầy của cùng 1 món, theo từng nhà hàng.
+// giá bán online và giá bán tại quầy của cùng 1 sản phẩm, theo từng cửa hàng.
 //
 // GIAO DIỆN DESKTOP (15-21 inch, theo mockup đã duyệt) — bố cục 2 cột:
 // menu bên trái (toàn bộ 4 danh mục, groupByCategory — không giới hạn chỉ
@@ -21,7 +21,7 @@
 // MenuPicker, nút Máy in đứng riêng 1 hàng) — dùng externalQuery/
 // onExternalQueryChange để MenuPicker uỷ quyền search state ra ngoài,
 // tự ẩn ô tìm kiếm nội bộ của nó. Banner Giờ Vàng thu gọn còn 1 dòng
-// khi đang active — nhường không gian dọc cho lưới món.
+// khi đang active — nhường không gian dọc cho lưới sản phẩm.
 //
 // Banner Giờ Vàng ở đầu trang (dùng usePromotionCountdown/useCurrentPromotion
 // đã có sẵn) — ĐƠN GIẢN HƠN PromotionBanner.tsx: KHÔNG có phần nhắc xác
@@ -99,7 +99,7 @@ function formatVnd(n: number): string {
 // Banner Giờ Vàng — bản rút gọn cho quầy (không có phần xác thực email,
 // khác PromotionBanner.tsx dùng ở trang đặt online). Thu gọn còn 1 DÒNG
 // khi đang active (tên chương trình + các mức giảm + đếm ngược trên
-// cùng 1 hàng) — nhường thêm không gian dọc cho lưới món, giảm cuộn.
+// cùng 1 hàng) — nhường thêm không gian dọc cho lưới sản phẩm, giảm cuộn.
 // Giữ dạng đầy đủ (2 dòng) khi "sắp tới" (chưa active) — ít xảy ra hơn,
 // không cần thu gọn.
 function CounterGoldenHourBanner() {
@@ -203,7 +203,7 @@ export default function CounterOrder() {
       setDeviceHeader({
         name: deviceName,
         id: deviceId,
-        pageTitle: "Đặt món tại quầy",
+        pageTitle: "Đặt hàng tại quầy",
       });
     }
     return () => setDeviceHeader(null);
@@ -211,7 +211,7 @@ export default function CounterOrder() {
   const { data: menuAll, isLoading: menuLoading } = useMenuForRestaurant(
     restaurantId ?? undefined,
   );
-  // Ẩn món chủ quán/nhân viên báo "Hết hôm nay" (trang /quan-ly).
+  // Ẩn sản phẩm chủ cửa hàng/nhân viên báo "Hết hôm nay" (trang /quan-ly).
   const { data: soldOutToday } = useSoldOutToday(restaurantId);
   const menu = useMemo(() => {
     if (!menuAll || !soldOutToday?.length) return menuAll;
@@ -253,11 +253,11 @@ export default function CounterOrder() {
     toast.success("Thiết bị quầy đã sẵn sàng nhận đơn");
   }
 
-  // Món "Dụng cụ đựng đồ ăn" — KHÁC CreateOrder.tsx (đặt online, vẫn tự
-  // động tính theo số lượng món chính): tại quầy, món này LUÔN hiện sẵn
-  // trong giỏ hàng (kể cả số lượng = 0, khác mọi món khác chỉ hiện khi
+  // Sản phẩm "Dụng cụ đựng đồ ăn" — KHÁC CreateOrder.tsx (đặt online, vẫn tự
+  // động tính theo số lượng sản phẩm chính): tại quầy, sản phẩm này LUÔN hiện sẵn
+  // trong giỏ hàng (kể cả số lượng = 0, khác mọi sản phẩm khác chỉ hiện khi
   // > 0), có nút +/- bình thường, và số lượng KHÔNG còn phụ thuộc vào
-  // món chính — nhân viên tự quyết định (theo yêu cầu đã xác nhận).
+  // sản phẩm chính — nhân viên tự quyết định (theo yêu cầu đã xác nhận).
   const utensilItem = useMemo(
     () =>
       menu?.find(
@@ -324,7 +324,7 @@ export default function CounterOrder() {
 
   async function handleSubmit() {
     if (mainDishLines.length === 0) {
-      toast.error("Vui lòng chọn ít nhất một món chính.");
+      toast.error("Vui lòng chọn ít nhất một sản phẩm chính.");
       return;
     }
     if (!restaurantId || !actor) return;
@@ -412,8 +412,8 @@ export default function CounterOrder() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm món ăn…"
-              aria-label="Tìm món ăn"
+              placeholder="Tìm sản phẩm…"
+              aria-label="Tìm sản phẩm"
               data-ocid="counter.search_input"
               className="h-10 rounded-full pl-9"
             />
@@ -454,12 +454,12 @@ export default function CounterOrder() {
             <div className="rounded-2xl border border-border bg-card p-4 shadow-lg">
               <p className="mb-2 flex items-center gap-2 font-display text-base font-bold">
                 <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-                Giỏ hàng — {itemCount} món
+                Giỏ hàng — {itemCount} sản phẩm
               </p>
 
-              {/* Không còn trạng thái "Chưa chọn món nào" ẩn hẳn danh sách
+              {/* Không còn trạng thái "Chưa chọn sản phẩm nào" ẩn hẳn danh sách
                   — "Dụng cụ đựng đồ ăn" LUÔN hiện sẵn (kể cả số lượng 0)
-                  để nhân viên có thể +/- ngay từ đầu, không phụ thuộc món
+                  để nhân viên có thể +/- ngay từ đầu, không phụ thuộc sản phẩm
                   chính đã chọn hay chưa (theo yêu cầu đã xác nhận). */}
               <div data-ocid="counter.cart_lines">
                 {displayCartLines.map((l) => {
@@ -562,7 +562,9 @@ export default function CounterOrder() {
         <div className="sticky bottom-0 -mx-4 mt-4 border-t border-border bg-card px-4 py-3 md:-mx-6 md:px-6 lg:hidden">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm text-muted-foreground">{itemCount} món</p>
+              <p className="text-sm text-muted-foreground">
+                {itemCount} sản phẩm
+              </p>
               <p className="font-display text-2xl font-bold text-foreground">
                 {formatVnd(itemsTotal - estimatedDiscount)}
               </p>

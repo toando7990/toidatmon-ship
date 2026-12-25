@@ -84,7 +84,7 @@ function formatHm(hour, minute) {
 }
 
 async function sendKmNotifyEmails(db, tenant, promotion, slot, slotIndex) {
-  // Chỉ khách đã bật nhận tin VÀ từng đặt ở đúng quán này.
+  // Chỉ khách đã bật nhận tin VÀ từng đặt ở đúng cửa hàng này.
   const rows = db.prepare(
     `SELECT DISTINCT c.email FROM customers c
      JOIN orders o ON o.receiver_email = c.email
@@ -102,7 +102,7 @@ async function sendKmNotifyEmails(db, tenant, promotion, slot, slotIndex) {
     `<p>${promotion.name} sắp bắt đầu lúc ${timeStr} (còn 15 phút nữa), ` +
     `kéo dài ${slot.durationMinutes} phút.</p>` +
     `<p>Mức khuyến mại:<br/>${tierLines}</p>` +
-    `<p>Đặt món ngay trong khung giờ để nhận ưu đãi!</p><p>${tenant.name}</p>`;
+    `<p>Đặt hàng ngay trong khung giờ để nhận ưu đãi!</p><p>${tenant.name}</p>`;
 
   const hmac = hmacLib.signSendKmNotifyEmails(process.env.VPS_SECRET, emails, subject);
   try {

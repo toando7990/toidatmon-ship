@@ -131,7 +131,7 @@ export interface CreateOrderPayload {
    * online, hành vi cũ không đổi. */
   isCounterOrder?: boolean;
   /** Đơn tại quầy: thẻ xác thực của máy quầy ("deviceId~khoá") — VPS kiểm
-   * máy thuộc đúng quán, đúng vai trò và quán còn gói bán quầy. */
+   * máy thuộc đúng cửa hàng, đúng vai trò và cửa hàng còn gói bán quầy. */
   deviceCredential?: string;
 }
 
@@ -157,7 +157,7 @@ export type RequestQrResponse =
       expireAt: number;
       reused: boolean;
       /** 'auto' = Tingee tự xác nhận; 'photo' = QR ngân hàng thường, xác
-       * nhận bằng ảnh chuyển khoản (quán chưa có Tingee). */
+       * nhận bằng ảnh chuyển khoản (cửa hàng chưa có Tingee). */
       confirm?: "auto" | "photo";
     }
   | { ok: false; retryable: boolean; message: string };
@@ -215,7 +215,7 @@ export interface AnalyticsResponse {
     orders: number;
     revenue: number;
   }>;
-  // Món bán chạy nhất trong khoảng thời gian, top 10 theo số lượng. Loại
+  // Sản phẩm bán chạy nhất trong khoảng thời gian, top 10 theo số lượng. Loại
   // đơn đã huỷ (booking_status='cancelled').
   topItems: Array<{
     itemId: string;
@@ -259,7 +259,7 @@ export interface Customer {
 
 // Địa chỉ nhận hàng đã lưu — tab "Địa chỉ nhận hàng" trong mục "Tôi".
 // lat/lng do khách tự ghim trên bản đồ (MapPicker.tsx), không phải gõ
-// tay — dùng cho Lalamove "Get Quotation" + tính nhà hàng gần nhất.
+// tay — dùng cho Lalamove "Get Quotation" + tính cửa hàng gần nhất.
 export interface CustomerAddress {
   id: number;
   email: string;
@@ -280,7 +280,7 @@ export type PaymentMode = "driver" | "customer";
 // receiverEmail — VPS không trả các field này cho endpoint lịch sử.
 export interface VpsHistoryOrder {
   orderId: string;
-  /** Quán của đơn (VPS nhiều đối tác). */
+  /** Cửa hàng của đơn (VPS nhiều đối tác). */
   tenantId?: string;
   restaurantId: string;
   cusName: string;
@@ -299,7 +299,7 @@ export interface VpsHistoryOrder {
   // Hình thức thanh toán: "cash" | "transfer" | "" (chưa thanh toán, hoặc đơn
   // cũ trước khi hệ thống ghi nhận hình thức — không suy đoán được).
   paymentMethod: string;
-  // Trạng thái hoá đơn Bkav ("none" | "invoiced" | "failed") — cấp nhà hàng
+  // Trạng thái hoá đơn Bkav ("none" | "invoiced" | "failed") — cấp cửa hàng
   // dùng để bật nút "In lại phiếu" chỉ khi đã phát hành hoá đơn.
   invoiceStatus?: string;
   createdAt: number;
@@ -327,7 +327,7 @@ export type RestaurantHistoryPeriod = "today" | "week" | "month";
 
 // VPS enterprise-history record — GET /orders/enterprise-history?deviceId=&
 // from=&to=&status=. Dùng cho trang "Quản lý thiết bị doanh nghiệp" (Kế
-// toán/Báo cáo bán hàng & KM) — KHÔNG giới hạn theo 1 nhà hàng (toàn bộ
+// toán/Báo cáo bán hàng & KM) — KHÔNG giới hạn theo 1 cửa hàng (toàn bộ
 // chuỗi), khác VpsHistoryOrder/VpsRestaurantHistory ở trên. Không có
 // `items` (không cần cho mục đích đối soát/lọc danh sách), có thêm
 // invoiceStatus (kế toán cần biết đã phát hành hoá đơn chưa).

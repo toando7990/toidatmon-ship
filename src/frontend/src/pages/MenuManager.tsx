@@ -1,4 +1,4 @@
-// MenuManager — trang /admin/menu: tiêu đề Quản lý menu, nút Thêm món mở Dialog
+// MenuManager — trang /admin/menu: tiêu đề Quản lý menu, nút Thêm sản phẩm mở Dialog
 // chứa MenuItemForm, render MenuItemTable từ useMenus, loading/error/empty states,
 // edit callback. UI tiếng Việt.
 
@@ -16,7 +16,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useMenus } from "@/hooks/useQueries";
-import { Pencil, Plus, UtensilsCrossed } from "lucide-react";
+import { Pencil, Plus, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 
 export function MenuManager() {
@@ -53,7 +53,8 @@ export function MenuManager() {
             Quản lý menu
           </h1>
           <p className="text-sm text-muted-foreground">
-            Thêm, sửa, ẩn hoặc xóa món. Khách chỉ thấy các món đang hiển thị.
+            Thêm, sửa, ẩn hoặc xóa sản phẩm. Khách chỉ thấy các sản phẩm đang
+            hiển thị.
           </p>
         </div>
         <Button
@@ -63,7 +64,7 @@ export function MenuManager() {
           className="w-full sm:w-auto"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
-          Thêm món
+          Thêm sản phẩm
         </Button>
       </div>
 
@@ -74,7 +75,7 @@ export function MenuManager() {
           <StateScreen
             layout="inline"
             variant="error"
-            title="Không tải được danh sách món"
+            title="Không tải được danh sách sản phẩm"
             description={
               (menusQuery.error as Error)?.message ?? "Vui lòng thử lại sau."
             }
@@ -90,11 +91,11 @@ export function MenuManager() {
           <StateScreen
             layout="inline"
             variant="empty"
-            icon={UtensilsCrossed}
-            title="Chưa có món nào"
-            description="Bắt đầu bằng cách thêm món đầu tiên cho nhà hàng."
+            icon={ShoppingBag}
+            title="Chưa có sản phẩm nào"
+            description="Bắt đầu bằng cách thêm sản phẩm đầu tiên cho cửa hàng."
             primaryAction={{
-              label: "Thêm món",
+              label: "Thêm sản phẩm",
               icon: Plus,
               onClick: handleOpenCreate,
               ocid: "menu.empty.add_button",
@@ -122,19 +123,19 @@ export function MenuManager() {
               {editing ? (
                 <>
                   <Pencil className="h-4 w-4 text-primary" aria-hidden="true" />
-                  Sửa món
+                  Sửa sản phẩm
                 </>
               ) : (
                 <>
                   <Plus className="h-4 w-4 text-primary" aria-hidden="true" />
-                  Thêm món
+                  Thêm sản phẩm
                 </>
               )}
             </DialogTitle>
             <DialogDescription>
               {editing
-                ? "Cập nhật thông tin món. Bấm “Lưu thay đổi” để áp dụng."
-                : "Điền thông tin món mới. Bấm “Thêm món” để tạo."}
+                ? "Cập nhật thông tin sản phẩm. Bấm “Lưu thay đổi” để áp dụng."
+                : "Điền thông tin sản phẩm mới. Bấm “Thêm sản phẩm” để tạo."}
             </DialogDescription>
           </DialogHeader>
           <MenuItemForm

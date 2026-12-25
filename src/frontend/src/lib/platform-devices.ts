@@ -1,4 +1,4 @@
-// Thiết bị cấp sàn (máy nhân viên Tôi Đặt Món) — facade gọi canister + lưu
+// Thiết bị cấp sàn (máy nhân viên AnaShop) — facade gọi canister + lưu
 // thẻ máy trên trình duyệt. Hàm canister mới chỉ có trong bindings sau lần
 // build Caffeine kế tiếp → gọi qua kiểu cục bộ + ép kiểu.
 //
@@ -48,11 +48,11 @@ export const ROLE_INFO: Record<PlatformRole, RoleInfo> = {
   ops: {
     name: "Điều phối vận hành",
     icon: Radar,
-    color: "#9a3426",
-    bg: "#f6e9e6",
+    color: "#1e3a5f",
+    bg: "#e8eef7",
     description:
-      "Theo dõi đơn toàn sàn theo thời gian thực, tài xế Lalamove/Ahamove, đặt lại tài xế khi bị huỷ, gọi quán/khách.",
-    can: ["Đơn toàn sàn", "Tài xế", "Liên hệ quán"],
+      "Theo dõi đơn toàn sàn theo thời gian thực, tài xế Lalamove/Ahamove, đặt lại tài xế khi bị huỷ, gọi cửa hàng/khách.",
+    can: ["Đơn toàn sàn", "Tài xế", "Liên hệ cửa hàng"],
   },
   support: {
     name: "Chăm sóc khách hàng",
@@ -60,7 +60,7 @@ export const ROLE_INFO: Record<PlatformRole, RoleInfo> = {
     color: "#2563eb",
     bg: "#e8effd",
     description:
-      "Tra đơn theo SĐT/mã đơn ở mọi quán, ghi nhận khiếu nại, hoàn phiếu giảm giá, đánh dấu khách bỏ đơn.",
+      "Tra đơn theo SĐT/mã đơn ở mọi cửa hàng, ghi nhận khiếu nại, hoàn phiếu giảm giá, đánh dấu khách bỏ đơn.",
     can: ["Tra cứu đơn", "Khiếu nại", "Hoàn phiếu"],
   },
   accounting: {
@@ -78,8 +78,8 @@ export const ROLE_INFO: Record<PlatformRole, RoleInfo> = {
     color: "#b45309",
     bg: "#fbefdc",
     description:
-      "Xem và sơ duyệt đơn đăng ký (yêu cầu bổ sung), hỗ trợ quán cài đặt — xem thực đơn, chi nhánh, thiết bị của quán.",
-    can: ["Đơn đăng ký", "Xem quán (chỉ đọc)"],
+      "Xem và sơ duyệt đơn đăng ký (yêu cầu bổ sung), hỗ trợ cửa hàng cài đặt — xem danh mục sản phẩm, chi nhánh, thiết bị của cửa hàng.",
+    can: ["Đơn đăng ký", "Xem cửa hàng (chỉ đọc)"],
   },
   moderator: {
     name: "Kiểm duyệt nội dung",
@@ -87,8 +87,8 @@ export const ROLE_INFO: Record<PlatformRole, RoleInfo> = {
     color: "#7c3aed",
     bg: "#efe8fd",
     description:
-      "Quản lý nhóm món chung, xếp món vào nhóm, ẩn món/ảnh vi phạm khỏi trang chủ Tôi Đặt Món.",
-    can: ["Nhóm món chung", "Ẩn món trang chủ"],
+      "Quản lý nhóm sản phẩm chung, xếp sản phẩm vào nhóm, ẩn sản phẩm/ảnh vi phạm khỏi trang chủ AnaShop.",
+    can: ["Nhóm sản phẩm chung", "Ẩn sản phẩm trang chủ"],
   },
   viewer: {
     name: "Báo cáo sàn",
@@ -96,7 +96,7 @@ export const ROLE_INFO: Record<PlatformRole, RoleInfo> = {
     color: "#3f4a12",
     bg: "#e9f0c9",
     description:
-      "Chỉ xem: doanh số toàn sàn, số đơn, quán hoạt động, món bán chạy. Dùng cho ban giám đốc / màn hình TV.",
+      "Chỉ xem: doanh số toàn sàn, số đơn, cửa hàng hoạt động, sản phẩm bán chạy. Dùng cho ban giám đốc / màn hình TV.",
     can: ["Báo cáo (chỉ xem)"],
   },
 };

@@ -1,4 +1,4 @@
-// Coverage cho PromotionBanner (trang / — đặt món từ xa) — xác nhận:
+// Coverage cho PromotionBanner (trang / — đặt hàng từ xa) — xác nhận:
 // chỉ hiện khi chương trình đang active THEO GIỜ (usePromotionCountdown
 // != hidden) VÀ enabledOnline=true. enabledOnline=false thì KHÔNG hiện
 // gì cả, dù đang đúng khung giờ — tránh khách thấy khuyến mại nhưng
@@ -46,7 +46,7 @@ const BASE_PROMOTION = {
   endDate: "20261231",
 };
 
-describe("PromotionBanner (trang đặt món từ xa)", () => {
+describe("PromotionBanner (trang đặt hàng từ xa)", () => {
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();

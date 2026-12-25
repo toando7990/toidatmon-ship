@@ -391,7 +391,7 @@ export function PaymentQueue({
                         shippingFee luôn = 0, nhưng từ khi tích hợp
                         Lalamove thật (Phần 4/6) shippingFee có giá trị
                         thật khác 0, phép trừ này khiến số tiền hiện ra
-                        THẤP HƠN số thật tài xế cần trả cho quán). Khớp
+                        THẤP HƠN số thật tài xế cần trả cho cửa hàng). Khớp
                         với số trên màn QR. */}
                         <span className="num ml-auto text-xl font-bold text-primary sm:ml-0">
                           {formatVnd(order.amount)}

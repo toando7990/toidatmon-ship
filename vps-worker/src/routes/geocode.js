@@ -3,7 +3,7 @@
 // ============================================================
 // Tự động lấy toạ độ (lat/lng) theo địa chỉ chữ — trang Quản lý nhà
 // hàng (RestaurantForm.tsx). Chỉ dùng cho admin, gọi 1 lần khi bấm nút
-// (KHÔNG gọi tự động theo mỗi ký tự gõ) — nhà hàng thêm/sửa không
+// (KHÔNG gọi tự động theo mỗi ký tự gõ) — cửa hàng thêm/sửa không
 // thường xuyên nên không cần tối ưu tốc độ.
 //
 // Dùng Nominatim (OpenStreetMap) — dịch vụ tra cứu địa chỉ MIỄN PHÍ,
@@ -14,7 +14,7 @@
 //     User-Agent mặc định của axios/curl — Nominatim có thể chặn).
 //   - Giới hạn tối đa 1 request/giây cho toàn hệ thống — rate-limit ở
 //     đây chỉ chặn spam từ 1 IP, không đảm bảo giới hạn toàn cục, nhưng
-//     đủ dùng vì tần suất thêm/sửa nhà hàng rất thấp trong thực tế.
+//     đủ dùng vì tần suất thêm/sửa cửa hàng rất thấp trong thực tế.
 //   - KHÔNG dùng cho auto-complete/gợi ý theo từng ký tự — chỉ gọi 1
 //     lần khi admin chủ động bấm nút.
 // ============================================================

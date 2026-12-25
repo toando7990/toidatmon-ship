@@ -22,11 +22,11 @@ export interface Ctx {
   device: ConsoleDevice;
   role: ConsoleRole;
   settings: PartnerSettings | undefined;
-  /** Tham số Tôi Đặt Món áp dụng cho đối tác (phí, liên hệ…). */
+  /** Tham số AnaShop áp dụng cho đối tác (phí, liên hệ…). */
   params: EffectiveParam[];
   /** Hạn gói bán quầy (ns), 0 = không hạn / chưa có. */
   counterPlanUntil: bigint;
-  /** true = admin Tôi Đặt Món đang làm thay (Hỗ trợ đối tác). */
+  /** true = admin AnaShop đang làm thay (Hỗ trợ đối tác). */
   support: boolean;
   /** Quyền gọi API VPS của trang đối tác. */
   partnerAuth: () => Promise<PartnerAuth>;
@@ -43,7 +43,7 @@ export async function logSupport(ctx: Ctx, action: string, detail: string) {
   await logSupportAction(await ctx.partnerAuth(), action, detail);
 }
 
-/** Nhà hàng của đối tác (cả đang ẩn) — dùng chung các tab. */
+/** Cửa hàng của đối tác (cả đang ẩn) — dùng chung các tab. */
 export function useConsoleRestaurants(ctx: Ctx) {
   const { actor, isFetching } = useCanister();
   return useQuery({

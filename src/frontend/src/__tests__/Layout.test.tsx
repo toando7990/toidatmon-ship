@@ -244,12 +244,12 @@ describe("Layout device header (used by /counter, /driver)", () => {
         <DeviceHeaderSetter
           name="Quầy 1"
           id="dev-abc-123"
-          pageTitle="Đặt món tại quầy"
+          pageTitle="Đặt hàng tại quầy"
         />
       </Layout>,
     );
     const title = screen.getByTestId("nav.device_page_title");
-    expect(title).toHaveTextContent("Đặt món tại quầy");
+    expect(title).toHaveTextContent("Đặt hàng tại quầy");
   });
 
   it("does not render a page title element when none is provided", () => {

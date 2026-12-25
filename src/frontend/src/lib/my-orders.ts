@@ -1,5 +1,5 @@
-// Đơn đã đặt từ trình duyệt này (mọi quán) — nguồn cho "Theo dõi đơn" ở trang
-// chính Tôi Đặt Món. Ghi ngay khi đặt đơn thành công (CreateOrder.tsx). Không
+// Đơn đã đặt từ trình duyệt này (mọi cửa hàng) — nguồn cho "Theo dõi đơn" ở trang
+// chính AnaShop. Ghi ngay khi đặt đơn thành công (CreateOrder.tsx). Không
 // cần đăng nhập; khách đổi máy thì tra lại ở "Lịch sử" (theo email).
 
 const KEY = "tdm_my_orders";
@@ -51,7 +51,7 @@ export function findMyOrder(orderId: string): MyOrder | null {
   return listMyOrders().find((o) => o.orderId === orderId) ?? null;
 }
 
-/** Mã đơn ngắn để đọc cho quán/tài xế. */
+/** Mã đơn ngắn để đọc cho cửa hàng/tài xế. */
 export function shortOrderCode(orderId: string): string {
   return orderId
     .replace(/[^A-Za-z0-9]/g, "")

@@ -13,7 +13,7 @@ import Types "../types/partner-profile";
 // Hồ sơ ĐỐI TÁC (pháp nhân) — xem types/partner-profile.mo.
 //   - Admin: sửa hồ sơ (loại hình, số ĐKKD, người đại diện, người liên hệ,
 //     email). Tên pháp lý / MST / địa chỉ trụ sở / SĐT sửa qua updateTenant.
-//   - Admin + mọi máy cấp sàn: đọc hồ sơ mọi đối tác, đếm số nhà hàng.
+//   - Admin + mọi máy cấp sàn: đọc hồ sơ mọi đối tác, đếm số cửa hàng.
 mixin (
   accessControlState : AccessControl.AccessControlState,
   partnerProfiles : Types.ProfileStore,
@@ -64,7 +64,7 @@ mixin (
     #ok(partnerProfiles.entries().toArray());
   };
 
-  /// Số nhà hàng / chi nhánh của từng đối tác (đang hiển thị + đang ẩn).
+  /// Số cửa hàng / chi nhánh của từng đối tác (đang hiển thị + đang ẩn).
   public query func countRestaurantsByTenant() : async [(Text, Nat)] {
     let m = Map.empty<Text, Nat>();
     for (r in restaurants.values()) {

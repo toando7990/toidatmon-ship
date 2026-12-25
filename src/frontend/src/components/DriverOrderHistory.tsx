@@ -1,5 +1,5 @@
 // DriverOrderHistory — nội dung 1 trong 3 mốc lịch sử (Hôm nay/Tuần này/
-// Tháng này) trên /driver. Cho nhân viên xem lại đơn của ĐÚNG nhà hàng
+// Tháng này) trên /driver. Cho nhân viên xem lại đơn của ĐÚNG cửa hàng
 // mình đang trực — không cần đăng nhập admin, chỉ cần thiết bị đã kích
 // hoạt (đã biết restaurantId).
 //
@@ -60,7 +60,7 @@ export function DriverOrderHistory({
   period: RestaurantHistoryPeriod;
 }) {
   const [searchQuery, setSearchQuery] = useState("");
-  // Lọc theo hình thức thanh toán (cấp nhà hàng) — lọc trên dữ liệu gốc từ
+  // Lọc theo hình thức thanh toán (cấp cửa hàng) — lọc trên dữ liệu gốc từ
   // VPS vì toOrder() không mang paymentMethod.
   const [methodFilter, setMethodFilter] = useState<PaymentMethodFilter>("all");
   const tenantId = useTenantId();

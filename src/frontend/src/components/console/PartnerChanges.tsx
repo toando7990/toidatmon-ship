@@ -1,6 +1,6 @@
 // Mục "Đối tác" (Cài đặt) — giai đoạn 2: thông tin đối tác + "Gửi yêu cầu
 // thay đổi". Tài khoản nhận tiền, pháp nhân, thương hiệu, gói bán tại quầy
-// KHÔNG tự sửa được: đối tác gửi yêu cầu, Tôi Đặt Món kiểm tra rồi áp dụng
+// KHÔNG tự sửa được: đối tác gửi yêu cầu, AnaShop kiểm tra rồi áp dụng
 // (admin: /admin/yeu-cau-thay-doi). Đối tác thấy trạng thái + lý do từ chối.
 
 import {
@@ -141,7 +141,7 @@ function RequestSheet({
       return r;
     },
     onSuccess: () => {
-      toast.success("Đã gửi yêu cầu — Tôi Đặt Món sẽ kiểm tra rồi áp dụng");
+      toast.success("Đã gửi yêu cầu — AnaShop sẽ kiểm tra rồi áp dụng");
       qc.invalidateQueries({ queryKey: ["console", "changes"] });
       onClose();
     },
@@ -265,13 +265,13 @@ function RequestSheet({
               ))}
             </div>
             <p className="text-[13px] text-muted-foreground">
-              Chuyển phí gói theo hướng dẫn của Tôi Đặt Món; gói bật sau khi sàn
-              xác nhận đã nhận phí.
+              Chuyển phí gói theo hướng dẫn của AnaShop; gói bật sau khi sàn xác
+              nhận đã nhận phí.
             </p>
           </div>
         )}
         <label className="flex flex-col gap-1.5 text-sm font-bold">
-          Ghi chú cho Tôi Đặt Món
+          Ghi chú cho AnaShop
           <textarea
             value={note}
             onChange={(e) => setNote(e.target.value)}
@@ -282,7 +282,7 @@ function RequestSheet({
           />
         </label>
         <p className="text-[13px] text-muted-foreground">
-          Tôi Đặt Món kiểm tra (gọi xác minh nếu cần) rồi áp dụng.
+          AnaShop kiểm tra (gọi xác minh nếu cần) rồi áp dụng.
           {kind === "bank" &&
             " Phiếu đối soát đang chờ chuyển vẫn dùng tài khoản cũ."}
         </p>
@@ -365,7 +365,7 @@ export function PartnerCard({ ctx }: { ctx: Ctx }) {
           ? [["Mã số thuế", tenant.taxCode] as [string, string]]
           : []),
         ["Thương hiệu", tenant.name],
-        ["Nhà hàng", String(restQ.data?.length ?? "…")],
+        ["Cửa hàng", String(restQ.data?.length ?? "…")],
         ...(bank
           ? [
               [
@@ -397,7 +397,7 @@ export function PartnerCard({ ctx }: { ctx: Ctx }) {
         ) : (
           <p className="text-[13px] text-muted-foreground">
             Đổi tên pháp nhân, mã số thuế, thương hiệu, logo hay tài khoản nhận
-            tiền: liên hệ Tôi Đặt Món.
+            tiền: liên hệ AnaShop.
           </p>
         )}
         {hasContact && <ContactLinks params={ctx.params} />}

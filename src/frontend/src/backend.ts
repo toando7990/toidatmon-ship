@@ -923,7 +923,7 @@ export interface backendInterface {
     cleanupExpiredActivations(): Promise<bigint>;
     cleanupOrderByDevice(tenantId: string, deviceId: string, orderId: string): Promise<Result>;
     /**
-     * / Số nhà hàng / chi nhánh của từng đối tác (đang hiển thị + đang ẩn).
+     * / Số cửa hàng / chi nhánh của từng đối tác (đang hiển thị + đang ẩn).
      */
     countRestaurantsByTenant(): Promise<Array<[string, bigint]>>;
     countVouchersByProgram(tenantId: string, programCode: string): Promise<bigint>;
@@ -949,7 +949,7 @@ export interface backendInterface {
      */
     decideChangeRequest(requestId: string, approve: boolean, adminNote: string): Promise<Result_7>;
     /**
-     * / Admin: xoá nhóm (bỏ luôn các món đã gán tay vào nhóm đó).
+     * / Admin: xoá nhóm (bỏ luôn các sản phẩm đã gán tay vào nhóm đó).
      */
     deleteDishGroup(groupId: string, credential: string): Promise<Result_8>;
     deleteItem(tenantId: TenantId, deviceId: DeviceId, itemId: string): Promise<Result_8>;
@@ -969,7 +969,7 @@ export interface backendInterface {
      */
     getCanisterIdText(): Promise<string>;
     /**
-     * / Tài khoản nhận tiền QR tại quầy của quán (VPS đọc khi tạo QR; null = chưa có).
+     * / Tài khoản nhận tiền QR tại quầy của cửa hàng (VPS đọc khi tạo QR; null = chưa có).
      */
     getCounterPaymentAccount(tenantId: TenantId): Promise<CounterPaymentAccount | null>;
     /**
@@ -984,7 +984,7 @@ export interface backendInterface {
     getCurrentRegistrationPromo(tenantId: TenantId): Promise<RegistrationPromo | null>;
     getCurrentSalesPromo(tenantId: TenantId): Promise<SalesPromo | null>;
     /**
-     * / Phí đơn online của quán: phiên bản chung + riêng quán của các khoá phí.
+     * / Phí đơn online của cửa hàng: phiên bản chung + riêng cửa hàng của các khoá phí.
      */
     getFeeParamsForVps(tenantId: TenantId, hmac: string): Promise<Result_27>;
     getItemImage(itemId: string): Promise<Uint8Array | null>;
@@ -1004,20 +1004,20 @@ export interface backendInterface {
     }>;
     getPartnerApplicationStatus(applicationId: string, contactEmail: string): Promise<ApplicationStatusView | null>;
     /**
-     * / Tài khoản của 1 đối tác: admin, Kế toán sàn, máy Chủ quán hoặc Kế toán của đối tác đó.
+     * / Tài khoản của 1 đối tác: admin, Kế toán sàn, máy Chủ cửa hàng hoặc Kế toán của đối tác đó.
      */
     getPartnerBank(tenantId: TenantId, credential: string): Promise<PartnerBank | null>;
     /**
      * / Thông tin thiết bị (vai trò, đối tác, chi nhánh) — để trang quản lý biết
-     * / hiện giao diện Chủ quán hay Nhân viên. null nếu không có / đã bị gỡ.
+     * / hiện giao diện Chủ cửa hàng hay Nhân viên. null nếu không có / đã bị gỡ.
      */
     getPartnerDevice(deviceId: DeviceId): Promise<Device | null>;
     /**
-     * / Tham số áp dụng cho 1 quán. Admin hoặc máy Chủ quán / Nhân viên của quán.
+     * / Tham số áp dụng cho 1 cửa hàng. Admin hoặc máy Chủ cửa hàng / Nhân viên của cửa hàng.
      */
     getPartnerParams(tenantId: TenantId, credential: string): Promise<Array<EffectiveParam>>;
     /**
-     * / Cài đặt quán (công khai: trang đặt món cần biết quán có tạm nghỉ không).
+     * / Cài đặt cửa hàng (công khai: trang đặt hàng cần biết cửa hàng có tạm nghỉ không).
      * / counterPlan trả về là trạng thái ĐANG HIỆU LỰC (đã tính hạn gói).
      */
     getPartnerSettings(tenantId: TenantId): Promise<PartnerSettings>;
@@ -1035,7 +1035,7 @@ export interface backendInterface {
     getPromotionByCode(tenantId: TenantId, code: string): Promise<Promotion | null>;
     /**
      * / Trạng thái hiện tại (đang nhận đơn / tạm nghỉ / ngoài giờ) của mọi nhà
-     * / hàng thuộc đối tác (cả nhà hàng đang ẩn).
+     * / hàng thuộc đối tác (cả cửa hàng đang ẩn).
      */
     getRestaurantStatuses(tenantId: TenantId): Promise<Array<RestaurantStatus>>;
     getRestaurants(tenantId: TenantId): Promise<Array<Restaurant>>;
@@ -1066,13 +1066,13 @@ export interface backendInterface {
     isPromotionUsed(tenantId: TenantId, deviceId: string, code: string): Promise<Result_36>;
     isRegistrationPromoUsed(tenantId: TenantId, deviceId: string, code: string): Promise<Result_36>;
     /**
-     * / Nhà hàng có đang nhận đơn không (VPS gọi khi tạo đơn online).
+     * / Cửa hàng có đang nhận đơn không (VPS gọi khi tạo đơn online).
      */
     isRestaurantOpen(tenantId: TenantId, restaurantId: string): Promise<boolean>;
     isSalesPromoUsed(tenantId: TenantId, deviceId: string, code: string): Promise<Result_36>;
     /**
      * / Đối tác còn nhận đơn không: đang không tạm nghỉ toàn bộ VÀ có ít nhất 1
-     * / nhà hàng đang hiện cho khách đang nhận đơn. Đối tác chưa có nhà hàng nào
+     * / cửa hàng đang hiện cho khách đang nhận đơn. Đối tác chưa có cửa hàng nào
      * / hiện thì dùng giờ chung như cũ.
      */
     isStoreOpen(tenantId: TenantId): Promise<boolean>;
@@ -1090,12 +1090,12 @@ export interface backendInterface {
      */
     listDishGroupAssignments(): Promise<Array<[string, string]>>;
     /**
-     * / Mọi nhóm món, xếp theo sortOrder (trang chủ chỉ dùng nhóm active).
+     * / Mọi nhóm sản phẩm, xếp theo sortOrder (trang chủ chỉ dùng nhóm active).
      */
     listDishGroups(): Promise<Array<DishGroup>>;
     listHomeHidden(): Promise<Array<[string, HiddenItem]>>;
     /**
-     * / Ghi chú bếp các đơn trong 2 ngày gần nhất của 1 đối tác.
+     * / Ghi chú chuẩn bị các đơn trong 2 ngày gần nhất của 1 đối tác.
      */
     listKitchenNotes(tenantId: TenantId): Promise<Array<KitchenNote>>;
     listMenus(tenantId: TenantId): Promise<Array<MenuItem>>;
@@ -1105,7 +1105,7 @@ export interface backendInterface {
     listMyChangeRequests(tenantId: TenantId, credential: string): Promise<Array<ChangeRequest>>;
     listMyVouchers(tenantId: TenantId, email: string): Promise<Array<Voucher>>;
     /**
-     * / Trạng thái bếp các đơn trong 2 ngày gần nhất của 1 đối tác.
+     * / Trạng thái chuẩn bị các đơn trong 2 ngày gần nhất của 1 đối tác.
      */
     listOrderPrep(tenantId: TenantId): Promise<Array<OrderPrep>>;
     listOrders(tenantId: string, deviceId: string): Promise<Array<Order>>;
@@ -1142,29 +1142,29 @@ export interface backendInterface {
      */
     listPlatformFundedPromos(): Promise<Array<[string, bigint]>>;
     /**
-     * / Admin: mọi tham số (chung + riêng từng quán) kèm lịch sử.
+     * / Admin: mọi tham số (chung + riêng từng cửa hàng) kèm lịch sử.
      */
     listPlatformParams(): Promise<Result_27>;
     listPromotions(tenantId: TenantId, deviceId: string): Promise<Result_26>;
     listRegistrationPromos(tenantId: TenantId, deviceId: string): Promise<Result_25>;
     /**
-     * / Giờ riêng + tạm nghỉ của các nhà hàng thuộc đối tác (nhà hàng chưa cài
+     * / Giờ riêng + tạm nghỉ của các cửa hàng thuộc đối tác (cửa hàng chưa cài
      * / gì thì không có trong danh sách — dùng giờ chung).
      */
     listRestaurantOps(tenantId: TenantId): Promise<Array<[string, RestaurantOps]>>;
     listRestaurants(tenantId: TenantId): Promise<Array<Restaurant>>;
     listSalesPromos(tenantId: TenantId, deviceId: string): Promise<Result_24>;
     /**
-     * / itemId các món báo hết hôm nay (công khai: trang đặt món ẩn các món này).
+     * / itemId các sản phẩm báo hết hôm nay (công khai: trang đặt hàng ẩn các sản phẩm này).
      */
     listSoldOutToday(tenantId: TenantId): Promise<Array<string>>;
     /**
-     * / Món hết hôm nay kèm nhà hàng (công khai: trang đặt món / bán quầy ẩn
-     * / món hết ở nhà hàng đang chọn).
+     * / Sản phẩm hết hôm nay kèm cửa hàng (công khai: trang đặt hàng / bán quầy ẩn
+     * / sản phẩm hết ở cửa hàng đang chọn).
      */
     listSoldOutTodayAt(tenantId: TenantId): Promise<Array<SoldOutEntry>>;
     /**
-     * / Xem (chỉ đọc) máy của 1 quán để hỗ trợ cài đặt.
+     * / Xem (chỉ đọc) máy của 1 cửa hàng để hỗ trợ cài đặt.
      */
     listTenantDevicesAs(credential: string, tenantId: TenantId): Promise<Result_23>;
     /**
@@ -1173,7 +1173,7 @@ export interface backendInterface {
      */
     listTenants(activeOnly: boolean): Promise<Array<Tenant>>;
     /**
-     * / Bếp báo "Làm xong món" (#ready) hoặc "Đã đưa cho tài xế / khách" (#handed).
+     * / Khu chuẩn bị báo "Làm xong sản phẩm" (#ready) hoặc "Đã đưa cho tài xế / khách" (#handed).
      */
     markOrderPrep(tenantId: TenantId, deviceId: DeviceId, orderId: string, stage: PrepStage): Promise<Result_22>;
     markPaymentExpired(orderId: string, hmac: string): Promise<Result>;
@@ -1218,11 +1218,11 @@ export interface backendInterface {
     sendKmNotifyEmails(emails: Array<string>, subject: string, htmlBody: string, hmac: Hmac): Promise<Result_8>;
     sendVerificationCode(email: Email): Promise<SendCodeResult>;
     /**
-     * / Admin: đặt tài khoản nhận tiền QR tại quầy cho quán.
+     * / Admin: đặt tài khoản nhận tiền QR tại quầy cho cửa hàng.
      */
     setCounterPaymentAccount(tenantId: TenantId, bankBin: string, bankName: string, vaAccountNumber: string, accountName: string, merchantId: string, enabled: boolean): Promise<Result_16>;
     /**
-     * / Bật/tắt gói bán tại quầy. CHỈ admin Tôi Đặt Món (sau khi quán trả phí).
+     * / Bật/tắt gói bán tại quầy. CHỈ admin AnaShop (sau khi cửa hàng trả phí).
      */
     setCounterPlan(tenantId: TenantId, enabled: boolean): Promise<Result_12>;
     /**
@@ -1230,33 +1230,33 @@ export interface backendInterface {
      */
     setCounterPlanUntil(tenantId: TenantId, enabled: boolean, until: Timestamp): Promise<Result_8>;
     /**
-     * / Admin: gán tay 1 món vào nhóm. groupId "" = bỏ gán tay (về tự động),
+     * / Admin: gán tay 1 sản phẩm vào nhóm. groupId "" = bỏ gán tay (về tự động),
      * / "-" = không xếp vào nhóm nào.
      */
     setDishGroupAssignment(tenantId: TenantId, itemId: string, groupId: string, credential: string): Promise<Result_8>;
     setHomeHidden(tenantId: TenantId, itemId: string, hidden: boolean, reason: string, credential: string): Promise<Result_8>;
     /**
-     * / Báo hết / còn món TẠI 1 nhà hàng (restaurantId "" = mọi nhà hàng).
-     * / Chủ đối tác: mọi nhà hàng. Nhân viên: chỉ nhà hàng của máy (máy không
-     * / gắn nhà hàng thì như cũ — mọi nhà hàng).
+     * / Báo hết / còn sản phẩm TẠI 1 cửa hàng (restaurantId "" = mọi cửa hàng).
+     * / Chủ đối tác: mọi cửa hàng. Nhân viên: chỉ cửa hàng của máy (máy không
+     * / gắn cửa hàng thì như cũ — mọi cửa hàng).
      */
     setItemSoldOutAt(tenantId: TenantId, deviceId: DeviceId, itemId: string, restaurantId: string, soldOut: boolean): Promise<Result_8>;
     /**
-     * / Báo món hết trong hôm nay / còn lại. Chủ quán hoặc Nhân viên.
+     * / Báo sản phẩm hết trong hôm nay / còn lại. Chủ cửa hàng hoặc Nhân viên.
      */
     setItemSoldOutToday(tenantId: TenantId, deviceId: DeviceId, itemId: string, soldOut: boolean): Promise<Result_8>;
     setItemVisible(tenantId: TenantId, deviceId: DeviceId, itemId: string, visible: boolean): Promise<Result_5>;
     /**
-     * / Tham gia khuyến mại chung. CHỈ Chủ quán.
+     * / Tham gia khuyến mại chung. CHỈ Chủ cửa hàng.
      */
     setJoinPlatformPromo(tenantId: TenantId, deviceId: DeviceId, join: boolean): Promise<Result_12>;
     /**
-     * / Chủ đối tác: lưu thứ tự món hiện cho khách (itemId lạ / của đối tác
+     * / Chủ đối tác: lưu thứ tự sản phẩm hiện cho khách (itemId lạ / của đối tác
      * / khác bị bỏ qua). Áp dụng cho listMenus / getMenu / getMenuForRestaurant.
      */
     setMenuOrder(tenantId: TenantId, credential: string, itemIds: Array<string>): Promise<Result_8>;
     /**
-     * / Máy quầy ghi "Ăn tại quán / Mang về" + ghi chú bếp cho đơn vừa tạo.
+     * / Máy quầy ghi "Dùng tại chỗ / Mang về" + ghi chú chuẩn bị cho đơn vừa tạo.
      */
     setOrderKitchenNote(tenantId: TenantId, deviceId: DeviceId, orderId: string, dineIn: boolean, note: string): Promise<Result_15>;
     /**
@@ -1267,12 +1267,12 @@ export interface backendInterface {
     /**
      * / Admin: nhập / sửa tài khoản nhận tiền của đối tác. 1 tài khoản dùng cho
      * / CẢ đối soát (sàn chuyển tiền) VÀ chuyển khoản tại quầy (khách quét QR ở
-     * / bất kỳ nhà hàng nào của đối tác → tiền về tài khoản đối tác).
+     * / bất kỳ cửa hàng nào của đối tác → tiền về tài khoản đối tác).
      * / bankBin: mã BIN VietQR của ngân hàng; counterQr: dùng cho QR tại quầy.
      */
     setPartnerBank(tenantId: TenantId, bankBin: string, bankName: string, accountNumber: string, accountHolder: string, branch: string, counterQr: boolean): Promise<Result_13>;
     /**
-     * / Tạm nghỉ / nhận đơn lại (mọi nhà hàng của đối tác). CHỈ Chủ đối tác.
+     * / Tạm nghỉ / nhận đơn lại (mọi cửa hàng của đối tác). CHỈ Chủ đối tác.
      */
     setPartnerPaused(tenantId: TenantId, deviceId: DeviceId, paused: boolean): Promise<Result_12>;
     setPartnerProfile(tenantId: TenantId, businessType: BusinessType, registrationNumber: string, representativeName: string, contactName: string, contactEmail: string): Promise<Result_11>;
@@ -1284,7 +1284,7 @@ export interface backendInterface {
      */
     setPaymentMode(tenantId: TenantId, mode: string): Promise<Result_8>;
     /**
-     * / Admin: đặt giá trị. scope "" = chung, tenantId = riêng quán đó.
+     * / Admin: đặt giá trị. scope "" = chung, tenantId = riêng cửa hàng đó.
      * / effectiveFrom (ns) trong quá khứ = áp dụng ngay. value "" = bỏ giá trị.
      */
     setPlatformParam(scope: string, key: string, value: string, effectiveFrom: Timestamp, note: string): Promise<Result_10>;
@@ -1294,13 +1294,13 @@ export interface backendInterface {
      */
     setPromoPlatformFunded(tenantId: TenantId, code: string, funded: boolean): Promise<Result_8>;
     /**
-     * / Đặt giờ nhận đơn theo ngày cho 1 nhà hàng. hasHours = false → dùng giờ
+     * / Đặt giờ nhận đơn theo ngày cho 1 cửa hàng. hasHours = false → dùng giờ
      * / chung của đối tác.
      */
     setRestaurantHours(tenantId: TenantId, credential: string, restaurantId: string, hasHours: boolean, week: Array<DayHours>): Promise<Result_9>;
     setRestaurantPriceOverride(tenantId: TenantId, deviceId: DeviceId, restaurantId: string, itemId: string, price: bigint): Promise<Result_8>;
     /**
-     * / Tạm nghỉ / mở lại 1 hoặc nhiều nhà hàng. until: ns (0 = đến khi mở lại).
+     * / Tạm nghỉ / mở lại 1 hoặc nhiều cửa hàng. until: ns (0 = đến khi mở lại).
      * / Mở lại (paused = false) cũng bỏ tạm nghỉ toàn bộ đối tác nếu máy là Chủ.
      */
     setRestaurantsPaused(tenantId: TenantId, credential: string, restaurantIds: Array<string>, paused: boolean, until: bigint): Promise<Result_8>;
@@ -1312,7 +1312,7 @@ export interface backendInterface {
      */
     setStoreHours(tenantId: TenantId, hours: StoreHours): Promise<Result_8>;
     /**
-     * / Giờ mở cửa do Chủ quán tự đặt (setStoreHours cũ chỉ cho admin).
+     * / Giờ mở cửa do Chủ cửa hàng tự đặt (setStoreHours cũ chỉ cho admin).
      */
     setStoreHoursByDevice(tenantId: TenantId, deviceId: DeviceId, hours: StoreHours): Promise<Result_8>;
     /**

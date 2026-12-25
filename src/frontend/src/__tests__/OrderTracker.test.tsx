@@ -105,7 +105,7 @@ function delivery(overrides: Partial<DeliveryInfo> = {}): DeliveryInfo {
     provider: "lalamove",
     providerName: "Lalamove",
     status: "to_pickup",
-    statusLabel: "Tài xế đang đến quán",
+    statusLabel: "Tài xế đang đến cửa hàng",
     step: 1,
     driver: null,
     shareLink: "",
@@ -193,7 +193,7 @@ describe("OrderStatusView — QR nhận hàng", () => {
     expect(screen.getByTestId("delivery.provider.ahamove")).toBeInTheDocument();
     expect(
       screen.getByTestId("order_tracker.delivery_status"),
-    ).toHaveTextContent("Tài xế đang đến quán");
+    ).toHaveTextContent("Tài xế đang đến cửa hàng");
     expect(
       screen.getByTestId("order_tracker.delivery_driver"),
     ).toHaveTextContent("29B1-123.45");
@@ -276,7 +276,7 @@ describe("OrderStatusView — QR nhận hàng", () => {
   });
 });
 
-describe("OrderStatusView — nút 'Đặt nhầm nhà hàng? Chuyển sang nhà hàng khác'", () => {
+describe("OrderStatusView — nút 'Đặt nhầm cửa hàng? Chuyển sang cửa hàng khác'", () => {
   afterEach(() => {
     cleanup();
   });

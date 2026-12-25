@@ -20,7 +20,7 @@ vi.mock("@/lib/vps-client", () => ({
 
 function fillRequiredTextFields() {
   fireEvent.change(screen.getByTestId("restaurant.form.name_input"), {
-    target: { value: "Nhà hàng A" },
+    target: { value: "Cửa hàng A" },
   });
   fireEvent.change(screen.getByTestId("restaurant.form.address_input"), {
     target: { value: "123 Le Loi" },
@@ -88,7 +88,7 @@ describe("RestaurantForm — toạ độ (lat/lng)", () => {
     const initial: Restaurant = {
       restaurantId: "R1",
       tenantId: "t1",
-      name: "Nhà hàng A",
+      name: "Cửa hàng A",
       address: "123 Le Loi",
       phone: "0901234567",
       visible: true,
@@ -176,7 +176,7 @@ describe("RestaurantForm — toạ độ (lat/lng)", () => {
 
     render(<RestaurantForm onSubmit={vi.fn()} />);
     fireEvent.change(screen.getByTestId("restaurant.form.address_input"), {
-      target: { value: "quán bún bò gần chợ" },
+      target: { value: "cửa hàng bún bò gần chợ" },
     });
     fireEvent.click(screen.getByTestId("restaurant.form.geocode_button"));
 

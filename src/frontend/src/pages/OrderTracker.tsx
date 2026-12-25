@@ -1,6 +1,6 @@
 // OrderTracker — poll getOrderStatus canister 5s, hiển thị trạng thái realtime.
 // Khách tự đặt tài xế bằng app ngoài nên trang này chỉ cung cấp thông tin để dán
-// vào app ngoài: địa chỉ nhà hàng + tổng tiền (nút copy), trạng thái "Thanh toán"
+// vào app ngoài: địa chỉ cửa hàng + tổng tiền (nút copy), trạng thái "Thanh toán"
 // và tiến trình 2 bước (Chờ tài xế thanh toán -> Tài xế đã thanh toán và
 // nhận hàng). Không có
 // nút "Thanh toán" cho khách. Nút "Theo dõi hành trình" mở Ahamove shared_link.
@@ -128,7 +128,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   );
 }
 
-/** shopName: đang xem từ trang chính Tôi Đặt Món — tiêu đề là tên quán. */
+/** shopName: đang xem từ trang chính AnaShop — tiêu đề là tên cửa hàng. */
 export default function OrderTracker({ shopName }: { shopName?: string } = {}) {
   const { orderId } = useParams({ strict: false }) as { orderId?: string };
   const {
@@ -141,9 +141,9 @@ export default function OrderTracker({ shopName }: { shopName?: string } = {}) {
     dataUpdatedAt,
   } = useOrderStatus(orderId);
   // Full Order (createdAt/amount/restaurantId/...) — OrderStatus không mang các
-  // trường này, cần để hiển thị địa chỉ nhà hàng và tổng tiền.
+  // trường này, cần để hiển thị địa chỉ cửa hàng và tổng tiền.
   const { data: order } = useGetOrder(orderId);
-  // Tra cứu địa chỉ nhà hàng theo restaurantId của đơn.
+  // Tra cứu địa chỉ cửa hàng theo restaurantId của đơn.
   const { data: restaurants } = useRestaurants();
   // Hành trình giao Lalamove / Ahamove (VPS lib/delivery.js) — poll 10s
   // (VPS tự làm mới từ hãng tối đa 20 giây/lần; webhook Ahamove tức thì).
@@ -399,7 +399,7 @@ export function OrderStatusView({
         </div>
       </div>
 
-      {/* Thông tin để dán vào app ngoài — địa chỉ nhà hàng + tổng tiền */}
+      {/* Thông tin để dán vào app ngoài — địa chỉ cửa hàng + tổng tiền */}
       {order && (
         <div
           className="rounded-lg border border-border bg-card p-5 shadow-sm"
@@ -414,7 +414,7 @@ export function OrderStatusView({
 
           <div className="mt-4 space-y-4">
             {/* Mã nhận hàng — báo cho tài xế bằng cách của bạn (gọi điện,
-                nhắn tin...); tài xế đọc lại cho nhân viên quán khi đến lấy
+                nhắn tin...); tài xế đọc lại cho nhân viên cửa hàng khi đến lấy
                 hàng để xác nhận thanh toán. Ẩn sau khi đã thanh toán xong. */}
             {order.pickupCode && payment !== PaymentStatus.paid && (
               <div className="flex items-start justify-between gap-3 rounded-md border border-primary/30 bg-primary/5 p-3">
@@ -442,7 +442,7 @@ export function OrderStatusView({
 
             {/* QR "nhận hàng" — mã hoá 1 ĐƯỜNG LINK trỏ về /driver kèm
                 orderId + pickupCode (thay vì JSON thuần trước đây) —
-                cho phép NHÂN VIÊN QUÁN dùng CAMERA GỐC của điện thoại
+                cho phép NHÂN VIÊN CỬA HÀNG dùng CAMERA GỐC của điện thoại
                 (không phải camera trong trình duyệt, hay bị từ chối
                 quyền trên 1 số thiết bị) quét trực tiếp: điện thoại tự
                 nhận diện đây là link, mở thẳng /driver và tự động hiện
@@ -457,7 +457,7 @@ export function OrderStatusView({
                 data-ocid="order_tracker.pickup_qr"
               >
                 <p className="text-xs text-muted-foreground">
-                  QR nhận hàng — đưa cho tài xế mang tới quán
+                  QR nhận hàng — đưa cho tài xế mang tới cửa hàng
                 </p>
                 <div className="overflow-hidden rounded-lg border border-border">
                   <QRCodeCanvas
@@ -469,12 +469,12 @@ export function OrderStatusView({
               </div>
             )}
 
-            {/* Địa chỉ nhà hàng */}
+            {/* Địa chỉ cửa hàng */}
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  Địa chỉ nhà hàng
+                  Địa chỉ cửa hàng
                 </p>
                 <p
                   className="mt-1 break-words text-sm font-medium text-foreground"
@@ -486,7 +486,7 @@ export function OrderStatusView({
               {restaurantAddress && (
                 <CopyButton
                   value={restaurantAddress}
-                  label="Sao chép địa chỉ nhà hàng"
+                  label="Sao chép địa chỉ cửa hàng"
                 />
               )}
             </div>
@@ -504,7 +504,7 @@ export function OrderStatusView({
                   data-ocid="order_tracker.change_restaurant_button"
                   className="self-start text-xs font-semibold text-primary underline underline-offset-2"
                 >
-                  Đặt nhầm nhà hàng? Chuyển sang nhà hàng khác
+                  Đặt nhầm cửa hàng? Chuyển sang cửa hàng khác
                 </button>
               )}
 

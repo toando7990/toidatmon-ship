@@ -1,7 +1,7 @@
 // NearestRestaurantDisplay — thay cho RestaurantSelect.tsx (dropdown cũ)
 // trong CreateOrder.tsx sau khi tái cấu trúc: khách KHÔNG còn tự chọn nhà
-// hàng, app tự tính nhà hàng gần nhất theo địa chỉ nhận hàng đã chọn
-// (xem lib/geo.ts). Chỉ hiển thị (read-only) tên + địa chỉ nhà hàng đã
+// hàng, app tự tính cửa hàng gần nhất theo địa chỉ nhận hàng đã chọn
+// (xem lib/geo.ts). Chỉ hiển thị (read-only) tên + địa chỉ cửa hàng đã
 // tự chọn, cùng chỗ hiển thị thời gian giao hàng dự kiến (Phần 4/6 —
 // Lalamove "Get Quotation" — điền thật; hiện tại là placeholder).
 
@@ -12,8 +12,8 @@ interface NearestRestaurantDisplayProps {
   restaurantName: string | null;
   restaurantAddress: string | null;
   isLoading: boolean;
-  // Không có địa chỉ nhận hàng hợp lệ hoặc không có nhà hàng nào đã cấu
-  // hình toạ độ — chưa tính được nhà hàng gần nhất.
+  // Không có địa chỉ nhận hàng hợp lệ hoặc không có cửa hàng nào đã cấu
+  // hình toạ độ — chưa tính được cửa hàng gần nhất.
   hasNoResult: boolean;
   // Phí ship + thời gian giao dự kiến từ Lalamove "Get Quotation" (Phần
   // 4/6) — null khi đang tải hoặc chưa đủ dữ liệu để gọi (VD giỏ hàng
@@ -22,15 +22,15 @@ interface NearestRestaurantDisplayProps {
   shippingFee: number | null;
   estimatedDeliveryMinutes: number | null;
   isQuoteLoading: boolean;
-  // Nhà hàng đang hiện là nhà hàng YÊU THÍCH khách đã chọn (Profile.tsx)
-  // — ưu tiên hơn nhà hàng gần nhất. false = đang dùng nhà hàng gần nhất
+  // Cửa hàng đang hiện là cửa hàng YÊU THÍCH khách đã chọn (Profile.tsx)
+  // — ưu tiên hơn cửa hàng gần nhất. false = đang dùng cửa hàng gần nhất
   // như hành vi mặc định cũ.
   isFavorite: boolean;
-  // Có nhà hàng gần nhất khác đang dùng (yêu thích) không — gợi ý cho
+  // Có cửa hàng gần nhất khác đang dùng (yêu thích) không — gợi ý cho
   // khách biết có lựa chọn khác gần hơn, KHÔNG tự động đổi.
   nearestIsDifferentFromFavorite: boolean;
-  // Giai đoạn 3: nhà hàng yêu thích / gần nhất đang tạm nghỉ hoặc ngoài giờ
-  // → đã tự chuyển sang nhà hàng khác đang nhận đơn.
+  // Giai đoạn 3: cửa hàng yêu thích / gần nhất đang tạm nghỉ hoặc ngoài giờ
+  // → đã tự chuyển sang cửa hàng khác đang nhận đơn.
   notice?: string | null;
 }
 
@@ -61,7 +61,7 @@ export function NearestRestaurantDisplay({
         className="rounded-lg border border-dashed border-border bg-card/50 p-3 text-sm text-muted-foreground"
         data-ocid="nearest_restaurant.no_result_state"
       >
-        Chưa xác định được nhà hàng gần bạn — vui lòng chọn địa chỉ nhận hàng ở
+        Chưa xác định được cửa hàng gần bạn — vui lòng chọn địa chỉ nhận hàng ở
         trên.
       </div>
     );
@@ -105,14 +105,14 @@ export function NearestRestaurantDisplay({
           <span className="line-clamp-1">{restaurantAddress}</span>
         </span>
       )}
-      {/* Gợi ý (không ép buộc) — có nhà hàng gần hơn nhà hàng yêu thích
-          đang dùng. Đổi nhà hàng yêu thích vẫn phải qua trang "Tôi". */}
+      {/* Gợi ý (không ép buộc) — có cửa hàng gần hơn cửa hàng yêu thích
+          đang dùng. Đổi cửa hàng yêu thích vẫn phải qua trang "Tôi". */}
       {isFavorite && nearestIsDifferentFromFavorite && (
         <span
           className="pl-6 text-xs text-muted-foreground"
           data-ocid="nearest_restaurant.nearer_hint"
         >
-          Có nhà hàng khác gần bạn hơn — đổi nhà hàng yêu thích ở mục "Tôi" nếu
+          Có cửa hàng khác gần bạn hơn — đổi cửa hàng yêu thích ở mục "Tôi" nếu
           muốn.
         </span>
       )}
@@ -120,7 +120,7 @@ export function NearestRestaurantDisplay({
           (Phần 4/6). Đang tải khi khách vừa đổi địa chỉ/giỏ hàng; chưa
           xác định khi Lalamove chưa trả kết quả (chưa đủ dữ liệu hoặc
           lỗi tạm thời — routes/quote.js tự fallback, không chặn đặt
-          món). */}
+          sản phẩm). */}
       <span
         className="flex items-center gap-1 pl-6 text-xs text-muted-foreground"
         data-ocid="nearest_restaurant.delivery_time"

@@ -27,9 +27,9 @@
 }
 
 /* =========================================================================
-   Tôi Đặt Món — ONE brand system for every area
+   AnaShop — ONE brand system for every area (cùng bảng màu AnaSystem)
    (storefront /<slug>, platform home, /quan-ly, /san, /admin).
-   Đỏ gạch #9A3426 = primary · Xanh lime #BACF50 = accent.
+   Xanh dương #2563EB = primary · Navy #1E3A5F = chữ nhấn · Xanh nhạt #DBEAFE = accent.
    ========================================================================= */
 @layer base {
   :root {
@@ -41,26 +41,26 @@
     --radius: 0.75rem;
 
     /* Neutrals — warm paper with a faint lime cast */
-    --background: 0.975 0.008 100;
-    --foreground: 0.235 0.028 60;
+    --background: 0.984 0.003 247.9;
+    --foreground: 0.208 0.04 265.8;
     --card: 1 0 0;
-    --card-foreground: 0.235 0.028 60;
+    --card-foreground: 0.208 0.04 265.8;
     --popover: 1 0 0;
-    --popover-foreground: 0.235 0.028 60;
+    --popover-foreground: 0.208 0.04 265.8;
 
-    /* Đỏ gạch #9A3426 */
-    --primary: 0.472 0.139 30.7;
-    --primary-foreground: 0.99 0.004 90;
+    /* Xanh dương AnaSystem #2563EB */
+    --primary: 0.546 0.215 262.9;
+    --primary-foreground: 0.99 0.004 262;
 
     /* Lime-soft surface with olive ink */
-    --secondary: 0.952 0.035 114;
-    --secondary-foreground: 0.33 0.07 120;
-    --muted: 0.955 0.008 95;
-    --muted-foreground: 0.5 0.022 70;
+    --secondary: 0.966 0.016 262.8;
+    --secondary-foreground: 0.346 0.074 256.0;
+    --muted: 0.968 0.007 247.9;
+    --muted-foreground: 0.554 0.041 257.4;
 
-    /* Xanh lime #BACF50 — fills only; text on it uses deep olive */
-    --accent: 0.814 0.153 117.9;
-    --accent-foreground: 0.27 0.06 120;
+    /* Xanh nhạt #DBEAFE — nền nhấn; chữ trên nền này dùng navy */
+    --accent: 0.932 0.032 255.6;
+    --accent-foreground: 0.346 0.074 256.0;
 
     --destructive: 0.55 0.2 22;
     --destructive-foreground: 0.99 0.004 22;
@@ -73,39 +73,39 @@
     --info: 0.5 0.12 240;
     --info-foreground: 0.99 0.008 240;
 
-    --border: 0.905 0.014 95;
-    --input: 0.88 0.016 95;
-    --ring: 0.472 0.139 30.7;
+    --border: 0.929 0.013 255.5;
+    --input: 0.869 0.02 252.9;
+    --ring: 0.546 0.215 262.9;
 
-    --chart-1: 0.472 0.139 30.7;
-    --chart-2: 0.72 0.15 118;
-    --chart-3: 0.5 0.12 240;
+    --chart-1: 0.546 0.215 262.9;
+    --chart-2: 0.754 0.139 232.7;
+    --chart-3: 0.346 0.074 256.0;
     --chart-4: 0.77 0.15 72;
-    --chart-5: 0.4 0.07 120;
+    --chart-5: 0.62 0.1 250;
 
     --sidebar: 1 0 0;
-    --sidebar-foreground: 0.235 0.028 60;
-    --sidebar-primary: 0.472 0.139 30.7;
-    --sidebar-primary-foreground: 0.99 0.004 90;
-    --sidebar-accent: 0.952 0.035 114;
-    --sidebar-accent-foreground: 0.33 0.07 120;
-    --sidebar-border: 0.905 0.014 95;
-    --sidebar-ring: 0.472 0.139 30.7;
+    --sidebar-foreground: 0.208 0.04 265.8;
+    --sidebar-primary: 0.546 0.215 262.9;
+    --sidebar-primary-foreground: 0.99 0.004 262;
+    --sidebar-accent: 0.966 0.016 262.8;
+    --sidebar-accent-foreground: 0.346 0.074 256.0;
+    --sidebar-border: 0.929 0.013 255.5;
+    --sidebar-ring: 0.546 0.215 262.9;
 
     --gradient-primary: linear-gradient(
       135deg,
-      oklch(0.472 0.139 30.7),
-      oklch(0.53 0.14 36)
+      oklch(0.546 0.215 262.9),
+      oklch(0.488 0.217 264.4)
     );
     --gradient-subtle: linear-gradient(
       180deg,
       oklch(1 0 0),
-      oklch(0.965 0.012 105)
+      oklch(0.966 0.016 262.8)
     );
     --gradient-accent: linear-gradient(
       135deg,
-      oklch(0.814 0.153 117.9),
-      oklch(0.88 0.12 112)
+      oklch(0.932 0.032 255.6),
+      oklch(0.901 0.055 230.9)
     );
     --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -117,11 +117,11 @@
     --safe-top: env(safe-area-inset-top, 0px);
 
     /* Legacy brand aliases (kept so existing markup still resolves) */
-    --tdm-red: oklch(0.472 0.139 30.7);
-    --tdm-lime: oklch(0.814 0.153 117.9);
-    --tdm-lime-soft: oklch(0.952 0.035 114);
-    --tdm-olive: oklch(0.33 0.07 120);
-    --bbh-gold: 0.814 0.153 117.9;
+    --tdm-red: oklch(0.546 0.215 262.9);
+    --tdm-lime: oklch(0.932 0.032 255.6);
+    --tdm-lime-soft: oklch(0.966 0.016 262.8);
+    --tdm-olive: oklch(0.346 0.074 256.0);
+    --bbh-gold: 0.932 0.032 255.6;
 
     /* --- Tenant branding layer (multi-partner) ---------------------------
        Defaults alias the unified brand tokens; a partner may override
@@ -139,23 +139,23 @@
   }
 
   .dark {
-    --background: 0.17 0.012 60;
-    --foreground: 0.94 0.01 95;
-    --card: 0.21 0.014 60;
-    --card-foreground: 0.94 0.01 95;
-    --popover: 0.21 0.014 60;
-    --popover-foreground: 0.94 0.01 95;
+    --background: 0.17 0.02 262;
+    --foreground: 0.94 0.01 255;
+    --card: 0.21 0.025 262;
+    --card-foreground: 0.94 0.01 255;
+    --popover: 0.21 0.025 262;
+    --popover-foreground: 0.94 0.01 255;
 
-    --primary: 0.64 0.15 33;
-    --primary-foreground: 0.15 0.02 33;
+    --primary: 0.68 0.16 258;
+    --primary-foreground: 0.15 0.03 262;
 
-    --secondary: 0.27 0.035 118;
-    --secondary-foreground: 0.9 0.07 115;
-    --muted: 0.25 0.012 60;
-    --muted-foreground: 0.68 0.018 80;
+    --secondary: 0.27 0.04 260;
+    --secondary-foreground: 0.9 0.04 255;
+    --muted: 0.25 0.02 262;
+    --muted-foreground: 0.7 0.03 255;
 
-    --accent: 0.82 0.15 118;
-    --accent-foreground: 0.2 0.045 120;
+    --accent: 0.75 0.12 235;
+    --accent-foreground: 0.2 0.04 260;
 
     --destructive: 0.64 0.19 22;
     --destructive-foreground: 0.15 0.02 22;
@@ -167,45 +167,45 @@
     --info: 0.68 0.11 240;
     --info-foreground: 0.16 0.03 240;
 
-    --border: 0.31 0.014 60;
-    --input: 0.34 0.016 60;
-    --ring: 0.64 0.15 33;
+    --border: 0.31 0.02 262;
+    --input: 0.34 0.02 262;
+    --ring: 0.68 0.16 258;
 
-    --chart-1: 0.64 0.15 33;
-    --chart-2: 0.82 0.15 118;
-    --chart-3: 0.68 0.11 240;
+    --chart-1: 0.68 0.16 258;
+    --chart-2: 0.75 0.12 235;
+    --chart-3: 0.7 0.08 255;
     --chart-4: 0.8 0.15 72;
-    --chart-5: 0.6 0.09 120;
+    --chart-5: 0.6 0.09 250;
 
-    --sidebar: 0.19 0.013 60;
-    --sidebar-foreground: 0.94 0.01 95;
-    --sidebar-primary: 0.64 0.15 33;
-    --sidebar-primary-foreground: 0.15 0.02 33;
-    --sidebar-accent: 0.27 0.035 118;
-    --sidebar-accent-foreground: 0.9 0.07 115;
-    --sidebar-border: 0.31 0.014 60;
-    --sidebar-ring: 0.64 0.15 33;
+    --sidebar: 0.19 0.022 262;
+    --sidebar-foreground: 0.94 0.01 255;
+    --sidebar-primary: 0.68 0.16 258;
+    --sidebar-primary-foreground: 0.15 0.03 262;
+    --sidebar-accent: 0.27 0.04 260;
+    --sidebar-accent-foreground: 0.9 0.04 255;
+    --sidebar-border: 0.31 0.02 262;
+    --sidebar-ring: 0.68 0.16 258;
 
     --gradient-primary: linear-gradient(
       135deg,
-      oklch(0.64 0.15 33),
-      oklch(0.68 0.14 38)
+      oklch(0.68 0.16 258),
+      oklch(0.62 0.17 262)
     );
     --gradient-subtle: linear-gradient(
       180deg,
-      oklch(0.21 0.014 60),
-      oklch(0.17 0.012 60)
+      oklch(0.21 0.025 262),
+      oklch(0.17 0.02 262)
     );
     --gradient-accent: linear-gradient(
       135deg,
-      oklch(0.82 0.15 118),
-      oklch(0.86 0.12 112)
+      oklch(0.75 0.12 235),
+      oklch(0.68 0.13 245)
     );
 
-    --tdm-red: oklch(0.64 0.15 33);
-    --tdm-lime: oklch(0.82 0.15 118);
-    --tdm-lime-soft: oklch(0.27 0.035 118);
-    --tdm-olive: oklch(0.9 0.07 115);
+    --tdm-red: oklch(0.68 0.16 258);
+    --tdm-lime: oklch(0.75 0.12 235);
+    --tdm-lime-soft: oklch(0.27 0.04 260);
+    --tdm-olive: oklch(0.9 0.04 255);
 
     --brand-primary: oklch(var(--primary));
     --brand-primary-foreground: oklch(var(--primary-foreground));
@@ -247,7 +247,7 @@
 .bbh-verify-theme,
 .bbh-enterprise-theme,
 .tdm-theme {
-  --bbh-gold: 0.814 0.153 117.9;
+  --bbh-gold: 0.932 0.032 255.6;
 }
 
 @keyframes shimmer {

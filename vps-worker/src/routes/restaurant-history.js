@@ -2,7 +2,7 @@
 // routes/restaurant-history.js — GET /orders/restaurant-history
 // ============================================================
 // Dùng cho tab "Lịch sử đơn hàng" trên /driver — nhân viên (thiết bị đã
-// kích hoạt, KHÔNG phải admin đăng nhập) xem lại đơn của ĐÚNG nhà hàng
+// kích hoạt, KHÔNG phải admin đăng nhập) xem lại đơn của ĐÚNG cửa hàng
 // mình đang trực, theo 3 mốc: hôm nay / tuần này / tháng này.
 //
 // KHÔNG dùng canister listPendingPaymentOrders/listOrders vì canister chủ
@@ -13,8 +13,8 @@
 // BẢO MẬT (mục 7): trước đây chỉ cần biết restaurantId là đọc được toàn bộ
 // đơn (tên, SĐT khách) — nay BẮT BUỘC thẻ máy "deviceId~khoá" (query
 // deviceId, lib/device-credential.ts). VPS hỏi canister máy thuộc đối tác
-// nào, nhà hàng nào: máy trực quán (driver/cashier/paymentQueue/admin) chỉ
-// xem ĐÚNG nhà hàng của máy; Chủ quán/Kế toán/Báo cáo xem được mọi nhà
+// nào, cửa hàng nào: máy trực cửa hàng (driver/cashier/paymentQueue/admin) chỉ
+// xem ĐÚNG cửa hàng của máy; Chủ cửa hàng/Kế toán/Báo cáo xem được mọi nhà
 // hàng TRONG đối tác của mình. Dữ liệu luôn lọc thêm theo tenant_id.
 // totalOrders/orders: TẤT CẢ đơn trong khoảng (mọi trạng thái) — nhân viên
 // cần thấy toàn cảnh, kể cả đơn chưa thanh toán/đã huỷ. totalPaidAmount:
@@ -31,7 +31,7 @@ const UTC7_OFFSET_MS = 7 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_ORDERS = 300;
 
-// Máy trực quán: chỉ nhà hàng của máy. Vai trò quản lý: cả đối tác.
+// Máy trực cửa hàng: chỉ cửa hàng của máy. Vai trò quản lý: cả đối tác.
 const STAFF_ROLES = ['driver', 'cashier', 'paymentQueue', 'admin', 'restaurantManager'];
 const TENANT_WIDE_ROLES = ['tenantAdmin', 'accounting', 'salesPromoReporting'];
 
@@ -92,7 +92,7 @@ router.get('/orders/restaurant-history', async (req, res, next) => {
       TENANT_WIDE_ROLES.includes(device.role) || device.restaurantId === restaurantId
     );
     if (!allowed) {
-      return res.status(403).json({ ok: false, error: 'Thiết bị không có quyền xem lịch sử nhà hàng này.' });
+      return res.status(403).json({ ok: false, error: 'Thiết bị không có quyền xem lịch sử cửa hàng này.' });
     }
     const tenantId = device.tenantId;
 

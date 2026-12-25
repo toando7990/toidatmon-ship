@@ -1,5 +1,5 @@
 // Thẻ đơn phía KHÁCH: tách khuyến mại / phiếu (kèm tên), phí ship luôn hiện,
-// tổng = tiền món sau giảm + ship. Phía NHÂN VIÊN (staffView) giữ như cũ.
+// tổng = tiền sản phẩm sau giảm + ship. Phía NHÂN VIÊN (staffView) giữ như cũ.
 import type { Order } from "@/backend";
 import { OrderCard } from "@/components/OrderCard";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";

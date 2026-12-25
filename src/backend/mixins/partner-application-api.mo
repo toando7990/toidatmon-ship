@@ -8,7 +8,7 @@ import FinanceTypes "../types/partner-finance";
 import ProfileTypes "../types/partner-profile";
 
 // API đơn đăng ký đối tác.
-//   - submitPartnerApplication / getPartnerApplicationStatus: công khai (quán
+//   - submitPartnerApplication / getPartnerApplicationStatus: công khai (cửa hàng
 //     chưa có tài khoản). Tra cứu trạng thái cần mã đơn + email đã khai.
 //   - listPartnerApplications / reviewPartnerApplication: CHỈ admin trung tâm.
 mixin (

@@ -3,12 +3,12 @@
 // nút to, làm trên điện thoại.
 //
 // Đăng nhập bằng mã kích hoạt 6 ký tự (thiết bị gắn vai trò):
-//   - Chủ đối tác (#tenantAdmin): Đơn · Bán quầy · Món · Báo cáo · Cài đặt
-//   - Nhân viên  (#cashier):      Đơn · Bán quầy · Món (chỉ gạt Còn/Hết),
-//     chỉ đơn của nhà hàng mình, không tạm nghỉ được.
-// Admin Tôi Đặt Món mở cùng giao diện ở chế độ Hỗ trợ đối tác
+//   - Chủ đối tác (#tenantAdmin): Đơn · Bán quầy · Sản phẩm · Báo cáo · Cài đặt
+//   - Nhân viên  (#cashier):      Đơn · Bán quầy · Sản phẩm (chỉ gạt Còn/Hết),
+//     chỉ đơn của cửa hàng mình, không tạm nghỉ được.
+// Admin AnaShop mở cùng giao diện ở chế độ Hỗ trợ đối tác
 // (PartnerConsoleSupport, /admin/ho-tro-doi-tac).
-// Bán quầy là gói trả phí tháng — admin Tôi Đặt Món bật (counterPlan).
+// Bán quầy là gói trả phí tháng — admin AnaShop bật (counterPlan).
 
 import { StateScreen } from "@/components/AppStates";
 import { CounterSell } from "@/components/CounterSell";
@@ -83,16 +83,17 @@ import {
   Percent,
   ReceiptText,
   Settings,
+  ShoppingBag,
   Store,
   Truck,
-  UtensilsCrossed,
   Wallet,
 } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 
-// ---------- Tham số từ Tôi Đặt Món ----------
+import { PARTNER_ROOT_DOMAIN } from "@/lib/tenant";
+// ---------- Tham số từ AnaShop ----------
 
-/** Thông báo thay đổi sắp tới (phí, lịch trả tiền…) — chỉ máy Chủ quán. */
+/** Thông báo thay đổi sắp tới (phí, lịch trả tiền…) — chỉ máy Chủ cửa hàng. */
 function ParamNotices({ params }: { params: EffectiveParam[] }) {
   const upcoming = params.filter(
     (p) => p.upcoming && PARAM_BY_KEY[p.key]?.showPartner,
@@ -110,7 +111,7 @@ function ParamNotices({ params }: { params: EffectiveParam[] }) {
         <Megaphone className="h-4 w-4" />
       </span>
       <div className="flex min-w-0 flex-col gap-1.5">
-        <p className="font-display font-bold">Thông báo từ Tôi Đặt Món</p>
+        <p className="font-display font-bold">Thông báo từ AnaShop</p>
         {upcoming.map((p) => {
           const v = p.upcoming as NonNullable<EffectiveParam["upcoming"]>;
           return (
@@ -161,9 +162,9 @@ function LoginView({
     try {
       const d = recover
         ? await recoverOwner(actor, tenantId, code, name || "Máy Chủ đối tác")
-        : await activateConsoleDevice(actor, code, name || "Máy quán");
+        : await activateConsoleDevice(actor, code, name || "Máy cửa hàng");
       if (d.tenantId !== tenantId) {
-        throw new Error("Mã này thuộc quán khác");
+        throw new Error("Mã này thuộc cửa hàng khác");
       }
       if (!roleOf(d)) {
         throw new Error(
@@ -174,7 +175,7 @@ function LoginView({
         deviceId: d.deviceId,
         tenantId: d.tenantId,
         restaurantId: d.restaurantId,
-        name: d.name || name || "Máy quán",
+        name: d.name || name || "Máy cửa hàng",
       };
       saveConsoleDevice(cd);
       onDone(cd);
@@ -203,11 +204,13 @@ function LoginView({
       <StateScreen
         variant="signin"
         icon={recover ? KeyRound : MonitorSmartphone}
-        title={recover ? "Khôi phục máy Chủ đối tác" : "Vào trang quản lý quán"}
+        title={
+          recover ? "Khôi phục máy Chủ đối tác" : "Vào trang quản lý cửa hàng"
+        }
         description={
           recover
             ? "Nhập mã khôi phục 12 ký tự đã cất khi tạo. Máy này sẽ thành máy Chủ đối tác mới; mã cũ hết hiệu lực. Nhớ gỡ máy bị mất ở Cài đặt › Máy & nhân viên."
-            : "Nhập mã kích hoạt 6 ký tự. Mã do Tôi Đặt Món gửi khi duyệt quán, hoặc Chủ đối tác tạo ở Cài đặt › Máy & nhân viên. Mã dùng một lần, hết hạn sau 15 phút."
+            : "Nhập mã kích hoạt 6 ký tự. Mã do AnaShop gửi khi duyệt cửa hàng, hoặc Chủ đối tác tạo ở Cài đặt › Máy & nhân viên. Mã dùng một lần, hết hạn sau 15 phút."
         }
         className="min-h-0 flex-1 items-start pt-6"
         ocid="console.signin_state"
@@ -269,7 +272,7 @@ function LoginView({
         </form>
         {recover && (
           <p className="mt-4 text-center text-sm text-muted-foreground">
-            Không còn mã? Gọi Tôi Đặt Món để xác minh và cấp lại.
+            Không còn mã? Gọi AnaShop để xác minh và cấp lại.
           </p>
         )}
         <button
@@ -304,10 +307,10 @@ function CounterTab({ ctx }: { ctx: Ctx }) {
           <MonitorSmartphone className="h-7 w-7" />
         </span>
         <h2 className="font-display text-2xl font-bold">
-          Bán cho khách đến quán ngay trên máy này
+          Bán cho khách đến cửa hàng ngay trên máy này
         </h2>
         <ul className="flex flex-col gap-2 text-[15px]">
-          <li>✓ Chạm món là thêm, vài bước là xong đơn</li>
+          <li>✓ Chạm sản phẩm là thêm, vài bước là xong đơn</li>
           <li>✓ Khách quét QR chuyển khoản, tiền về tự xác nhận</li>
           <li>✓ Tự in phiếu, giờ vàng tự trừ tiền</li>
           <li>✓ Khách quét QR tích điểm, lần sau đặt online</li>
@@ -332,8 +335,8 @@ function CounterTab({ ctx }: { ctx: Ctx }) {
           )}
           <p className="text-sm text-muted-foreground">
             {ctx.role === "owner"
-              ? "Liên hệ Tôi Đặt Món để đăng ký, gói được bật ngay sau khi xác nhận."
-              : "Nhờ chủ quán đăng ký gói với Tôi Đặt Món."}
+              ? "Liên hệ AnaShop để đăng ký, gói được bật ngay sau khi xác nhận."
+              : "Nhờ chủ cửa hàng đăng ký gói với AnaShop."}
           </p>
           {ctx.role === "owner" && <ContactLinks params={ctx.params} />}
         </Card>
@@ -345,7 +348,7 @@ function CounterTab({ ctx }: { ctx: Ctx }) {
 
 const BRANCH_KEY = "tdm_counter_branch";
 
-/** Máy Chủ quán không gắn chi nhánh → chọn chi nhánh bán (nhớ trên máy). */
+/** Máy Chủ cửa hàng không gắn chi nhánh → chọn chi nhánh bán (nhớ trên máy). */
 function CounterBranch({ ctx }: { ctx: Ctx }) {
   const { actor, isFetching } = useCanister();
   const fixed = ctx.device.restaurantId;
@@ -391,7 +394,7 @@ function CounterBranch({ ctx }: { ctx: Ctx }) {
             variant="empty"
             icon={Store}
             layout="inline"
-            title="Quán chưa có chi nhánh nào đang mở."
+            title="Cửa hàng chưa có chi nhánh nào đang mở."
             ocid="console.branch_empty_state"
           />
         )}
@@ -445,11 +448,11 @@ const TAB_DEF: Record<Tab, { label: string; icon: ReactNode }> = {
     label: "Bán quầy",
     icon: <MonitorSmartphone className="h-5 w-5" />,
   },
-  menu: { label: "Món", icon: <UtensilsCrossed className="h-5 w-5" /> },
+  menu: { label: "Sản phẩm", icon: <ShoppingBag className="h-5 w-5" /> },
   promo: { label: "Khuyến mại", icon: <Percent className="h-5 w-5" /> },
   report: { label: "Báo cáo", icon: <BarChart3 className="h-5 w-5" /> },
   settings: { label: "Cài đặt", icon: <Settings className="h-5 w-5" /> },
-  restaurant: { label: "Nhà hàng", icon: <Store className="h-5 w-5" /> },
+  restaurant: { label: "Cửa hàng", icon: <Store className="h-5 w-5" /> },
   driver: { label: "Tài xế", icon: <Truck className="h-5 w-5" /> },
   history: { label: "Lịch sử", icon: <History className="h-5 w-5" /> },
   invoices: { label: "Hoá đơn", icon: <FileText className="h-5 w-5" /> },
@@ -672,9 +675,7 @@ export default function PartnerConsole() {
   useTdmTheme();
   const { tenant, isLoading: tenantLoading } = useTenant();
   usePageTitle(
-    tenant
-      ? `Quản lý ${tenant.name} · Tôi Đặt Món`
-      : "Quản lý đối tác · Tôi Đặt Món",
+    tenant ? `Quản lý ${tenant.name} · AnaShop` : "Quản lý đối tác · AnaShop",
   );
   const { actor, isFetching } = useCanister();
   const tenantId = tenant?.tenantId ?? "";
@@ -735,7 +736,7 @@ export default function PartnerConsole() {
         variant="notFound"
         icon={Store}
         title="Mở trang này từ đường dẫn của thương hiệu"
-        description="Ví dụ: toidatmon.vn/ten-thuong-hieu/quan-ly"
+        description={`Ví dụ: ${PARTNER_ROOT_DOMAIN}/ten-thuong-hieu/quan-ly`}
         className="min-h-screen bg-background"
         ocid="console.no_tenant_state"
       />
@@ -785,7 +786,7 @@ export default function PartnerConsole() {
 }
 
 /**
- * Chế độ Hỗ trợ đối tác (admin Tôi Đặt Món, /admin/ho-tro-doi-tac): mở đúng
+ * Chế độ Hỗ trợ đối tác (admin AnaShop, /admin/ho-tro-doi-tac): mở đúng
  * trang quản lý của đối tác đang chọn, quyền như Chủ đối tác. Canister nhận
  * admin qua Internet Identity (thẻ máy rỗng); VPS nhận vé admin + tenantId.
  * Mọi thao tác làm thay được ghi nhật ký (đối tác xem được).
@@ -803,7 +804,7 @@ export function PartnerConsoleSupport({ banner }: { banner?: ReactNode }) {
       deviceId: "",
       tenantId,
       restaurantId: "",
-      name: "Tôi Đặt Món",
+      name: "AnaShop",
     },
     role: "owner",
     ...data,

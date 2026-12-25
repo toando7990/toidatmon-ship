@@ -29,7 +29,7 @@ test('mức góp riêng của đối tác thắng mức chung', () => {
   assert.equal(p.subsidyFor(order({ km_discount_amount: 10000, km_platform_funded: 1 }), own, 'phoba'), 10000);
 });
 
-test('tổng hợp: cần trả đối tác = thu hộ − phí + sàn hỗ trợ KM (gộp mọi quán)', () => {
+test('tổng hợp: cần trả đối tác = thu hộ − phí + sàn hỗ trợ KM (gộp mọi cửa hàng)', () => {
   const s = p.summarize([
     order({ order_id: 'A', km_discount_amount: 10000, km_platform_funded: 1 }),
     order({ order_id: 'B', payment_method: 'cash', payment_destination: 'platform' }),

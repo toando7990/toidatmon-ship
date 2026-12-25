@@ -8,7 +8,7 @@ import {
 import { describe, expect, it } from "vitest";
 
 describe("giai đoạn 2 trang đối tác", () => {
-  it("hết món theo nhà hàng: gồm món hết ở mọi nhà hàng + món hết tại đúng nhà hàng", () => {
+  it("hết hàng theo cửa hàng: gồm sản phẩm hết ở mọi cửa hàng + sản phẩm hết tại đúng cửa hàng", () => {
     const sold = [
       { itemId: "a", restaurantId: "" },
       { itemId: "b", restaurantId: "le-loi" },
@@ -16,7 +16,7 @@ describe("giai đoạn 2 trang đối tác", () => {
     ];
     expect(soldOutIdsAt(sold, "le-loi").sort()).toEqual(["a", "b"]);
     expect(soldOutIdsAt(sold, "nguyen-trai").sort()).toEqual(["a", "c"]);
-    // Chưa chọn nhà hàng: chỉ ẩn món hết ở mọi nhà hàng.
+    // Chưa chọn cửa hàng: chỉ ẩn sản phẩm hết ở mọi cửa hàng.
     expect(soldOutIdsAt(sold, "")).toEqual(["a"]);
   });
 

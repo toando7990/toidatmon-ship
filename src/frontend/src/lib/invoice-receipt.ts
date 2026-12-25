@@ -1,6 +1,6 @@
 // ============================================================
 // lib/invoice-receipt.ts — In PHIẾU HOÁ ĐƠN (đúng mẫu phiếu tại quầy) sau
-// khi hoá đơn Bkav đã phát hành — dùng ở /driver cho đơn đặt món từ xa.
+// khi hoá đơn Bkav đã phát hành — dùng ở /driver cho đơn đặt hàng từ xa.
 // ============================================================
 // Chế độ in theo "Cấu hình máy in" (lib/payment-slip.ts getPrintMode()):
 //   - "usb": gọi ĐÚNG printReceipt() của quầy (ESC/POS, lib/printer.ts).
@@ -69,8 +69,8 @@ ${co.address ? `<div>${esc(co.address)}</div>` : ""}${co.taxCode ? `<div>MST: ${
 <h2>PHIẾU THANH TOÁN</h2>
 <div>Mã đơn: ${esc(orderId)}</div>
 <div>Ngày tạo: ${dateTime(invoice.createdAt ?? Date.now())}</div>
-<hr><table><tr><th>Tên món</th><th class="r">SL</th><th class="r">T.Tiền</th></tr>${rows}</table><hr>
-<table><tr><td>Tổng SL món</td><td class="r">${totalQty}</td></tr>
+<hr><table><tr><th>Tên sản phẩm</th><th class="r">SL</th><th class="r">T.Tiền</th></tr>${rows}</table><hr>
+<table><tr><td>Tổng SL sản phẩm</td><td class="r">${totalQty}</td></tr>
 <tr><td>Tổng tiền thuế</td><td class="r">${vnd(invoice.taxTotal ?? 0)}</td></tr>
 <tr class="total"><td>TỔNG THANH TOÁN</td><td class="r">${vnd(invoice.amount ?? 0)}</td></tr></table>
 <p class="c">** Thông tin hoá đơn điện tử **</p>

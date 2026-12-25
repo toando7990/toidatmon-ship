@@ -1,6 +1,6 @@
-// Dữ liệu trang chủ nhiều quán: mọi đối tác đang hoạt động, kèm thực đơn,
+// Dữ liệu trang chủ nhiều cửa hàng: mọi đối tác đang hoạt động, kèm danh mục sản phẩm,
 // chi nhánh, trạng thái mở cửa và khuyến mại hôm nay của từng đối tác.
-// Mỗi đối tác là một nhóm truy vấn riêng (cache theo tenantId) để một quán
+// Mỗi đối tác là một nhóm truy vấn riêng (cache theo tenantId) để một cửa hàng
 // lỗi không làm hỏng cả trang.
 
 import {
@@ -27,10 +27,10 @@ import { getBestSellers } from "@/lib/vps-client";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
-// Món hệ thống tự thêm cho mọi đối tác (lib/menu-seed.mo) — không bán lẻ.
+// Sản phẩm hệ thống tự thêm cho mọi đối tác (lib/menu-seed.mo) — không bán lẻ.
 const HIDDEN_ITEM_NAMES = new Set(["dụng cụ đựng đồ ăn"]);
 
-/** includeHidden: trang kiểm duyệt cần thấy cả món đã bị ẩn khỏi trang chủ. */
+/** includeHidden: trang kiểm duyệt cần thấy cả sản phẩm đã bị ẩn khỏi trang chủ. */
 export function usePlatformCatalog(
   location: LatLng | null,
   { includeHidden = false }: { includeHidden?: boolean } = {},
@@ -49,8 +49,8 @@ export function usePlatformCatalog(
     [tenantsQ.data],
   );
 
-  // Nhóm món dùng chung + gán tay (canister) và món bán chạy 7 ngày (VPS).
-  // Lỗi/chưa có → trang chủ vẫn chạy (nhóm theo danh mục quán, không xếp hạng).
+  // Nhóm sản phẩm dùng chung + gán tay (canister) và sản phẩm bán chạy 7 ngày (VPS).
+  // Lỗi/chưa có → trang chủ vẫn chạy (nhóm theo danh mục cửa hàng, không xếp hạng).
   const groupsQ = useQuery({
     queryKey: ["platform", "dishGroups"],
     queryFn: () => (actor ? listDishGroups(actor) : Promise.resolve([])),
@@ -66,7 +66,7 @@ export function usePlatformCatalog(
     enabled: ready,
     staleTime: 10 * 60 * 1000,
   });
-  // Món bị ẩn khỏi trang chủ (máy sàn Kiểm duyệt nội dung / admin).
+  // Sản phẩm bị ẩn khỏi trang chủ (máy sàn Kiểm duyệt nội dung / admin).
   const hiddenQ = useQuery({
     queryKey: ["platform", "homeHidden"],
     queryFn: () => (actor ? listHomeHidden(actor) : Promise.resolve(new Map())),
@@ -134,7 +134,7 @@ export function usePlatformCatalog(
   });
 
   // useQueries trả mảng mới mỗi lần render — dùng dấu thời gian dữ liệu làm
-  // khoá để chỉ tính lại danh sách món khi có dữ liệu mới.
+  // khoá để chỉ tính lại danh sách sản phẩm khi có dữ liệu mới.
   const dataSig = per.map((q) => q.dataUpdatedAt).join(",");
   // biome-ignore lint/correctness/useExhaustiveDependencies: dataSig thay cho per
   const dishes = useMemo<FeedDish[]>(() => {
@@ -155,7 +155,7 @@ export function usePlatformCatalog(
       const visibleRests = (rests ?? []).filter(
         (r) => r.visible && !(r.lat === 0 && r.lng === 0),
       );
-      // Quán chưa có chi nhánh nào hiển thị thì chưa nhận đơn được → bỏ.
+      // Cửa hàng chưa có chi nhánh nào hiển thị thì chưa nhận đơn được → bỏ.
       if (rests && (rests ?? []).filter((r) => r.visible).length === 0) return;
       let distanceKm: number | null = null;
       if (location && visibleRests.length > 0) {

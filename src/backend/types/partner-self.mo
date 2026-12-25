@@ -3,13 +3,13 @@ import Common "common";
 
 // Giai đoạn 2 trang đối tác (/quan-ly): đối tác tự làm thêm việc mà trước
 // đây phải nhờ sàn.
-//   - Thứ tự món hiện cho khách (kéo thả trong tab Món).
+//   - Thứ tự sản phẩm hiện cho khách (kéo thả trong tab Sản phẩm).
 //   - Mã khôi phục Chủ đối tác: lấy lại quyền khi mất máy, không cần gọi sàn.
 //   - Yêu cầu thay đổi: thông tin quan trọng (tài khoản nhận tiền, pháp nhân,
 //     thương hiệu, gói bán tại quầy) đối tác KHÔNG tự sửa — gửi yêu cầu, sàn
 //     duyệt rồi áp dụng.
 module {
-  /// key = tenantId → itemId theo thứ tự hiện cho khách. Món không có trong
+  /// key = tenantId → itemId theo thứ tự hiện cho khách. Sản phẩm không có trong
   /// danh sách xếp cuối (theo thứ tự cũ).
   public type MenuOrderStore = Map.Map<Common.TenantId, [Text]>;
 

@@ -334,7 +334,7 @@ describe("QRDisplay driver Tingee QR payment flow", () => {
     // order.amount ĐÃ LÀ tiền hàng thuần (không bao giờ cộng shippingFee
     // vào từ đầu — xem routes/create.js) — trước đây màn hình này trừ
     // NHẦM order.shippingFee khỏi số hiện ra, khiến tài xế quét QR này
-    // chuyển khoản THIẾU tiền cho quán đúng bằng số phí ship của đơn.
+    // chuyển khoản THIẾU tiền cho cửa hàng đúng bằng số phí ship của đơn.
     mockRequestQr.mockResolvedValue({
       ok: true,
       qrCode: "00020101...",

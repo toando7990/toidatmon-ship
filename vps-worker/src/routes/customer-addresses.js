@@ -2,7 +2,7 @@
 // routes/customer-addresses.js — GET/POST/PUT/DELETE
 // /customers/:email/addresses[/:id]
 // ============================================================
-// Tái cấu trúc đặt món từ xa (Phần 2/6): khách PHẢI chọn 1 địa chỉ nhận
+// Tái cấu trúc đặt hàng từ xa (Phần 2/6): khách PHẢI chọn 1 địa chỉ nhận
 // hàng đã lưu trước khi đặt (không gõ tay mỗi lần như trước). Danh sách
 // địa chỉ hiện ở tab "Địa chỉ nhận hàng" trong mục "Tôi" (Profile.tsx).
 //

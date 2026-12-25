@@ -1,10 +1,10 @@
 // ============================================================
 // lib/partner-tingee.js — tài khoản Tingee RIÊNG của từng đối tác
 // ============================================================
-// Đơn tại quầy: khách quét QR → tiền về thẳng tài khoản của quán. Quán đăng
-// ký Tingee riêng (client id + secret + tài khoản ảo VA), Chủ quán nhập ở
+// Đơn tại quầy: khách quét QR → tiền về thẳng tài khoản của cửa hàng. Cửa hàng đăng
+// ký Tingee riêng (client id + secret + tài khoản ảo VA), Chủ cửa hàng nhập ở
 // /quan-ly. Secret được mã hoá (lib/secret-box.js), không bao giờ trả về
-// trình duyệt. Tingee của quán gửi webhook về /webhook/tingee/<tenantId>.
+// trình duyệt. Tingee của cửa hàng gửi webhook về /webhook/tingee/<tenantId>.
 // ============================================================
 
 const secretBox = require('./secret-box');
@@ -96,7 +96,7 @@ function remove(db, tenantId) {
 /**
  * Tham chiếu QR Tingee của 1 đơn (row SQLite có tenant_id, payment_destination,
  * tingee_qr_account, tingee_bill_id, tingee_merchant_id) để xoá/hỏi trạng thái.
- * Đơn có QR trên Tingee của quán → kèm creds của quán.
+ * Đơn có QR trên Tingee của cửa hàng → kèm creds của cửa hàng.
  */
 function refFor(db, row) {
   const ref = { qrAccount: row.tingee_qr_account, billId: row.tingee_bill_id };

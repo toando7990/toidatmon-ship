@@ -343,7 +343,7 @@ export async function cleanupExpiredActivations(
   return actor.cleanupExpiredActivations();
 }
 
-// Danh sách máy chỉ trả cho admin hoặc Chủ quán (credential của máy chủ quán).
+// Danh sách máy chỉ trả cho admin hoặc Chủ cửa hàng (credential của máy chủ cửa hàng).
 export async function listDevicesByRestaurant(
   actor: Backend,
   restaurantId: string,
@@ -427,7 +427,7 @@ export async function updateItem(
   );
 }
 
-// Bật/tắt hiển thị món CHỈ đổi field visible, KHÔNG đụng tới ảnh — dùng cho
+// Bật/tắt hiển thị sản phẩm CHỈ đổi field visible, KHÔNG đụng tới ảnh — dùng cho
 // MenuItemTable.tsx thay vì updateItem() để tránh gửi nhầm ảnh rỗng (item.image
 // từ listMenus() giờ luôn rỗng, xem getItemImage) đè lên ảnh thật đã lưu.
 export async function setItemVisible(
@@ -469,9 +469,9 @@ export async function getMenuForRestaurant(
   return actor.getMenuForRestaurant(tenantId, restaurantId);
 }
 
-// Ảnh món ăn lấy RIÊNG theo itemId — listMenus()/getMenu()/getMenuForRestaurant()
+// Ảnh sản phẩm lấy RIÊNG theo itemId — listMenus()/getMenu()/getMenuForRestaurant()
 // không còn kèm ảnh (tránh vượt giới hạn kích thước phản hồi IC 3MB khi
-// catalogue nhiều món). null nếu món không có ảnh hoặc không tìm thấy.
+// catalogue nhiều sản phẩm). null nếu sản phẩm không có ảnh hoặc không tìm thấy.
 export async function getItemImage(
   actor: Backend,
   itemId: string,
@@ -647,7 +647,7 @@ export async function getCurrentPromotion(
 }
 
 // Chương trình "Khuyến mại đăng ký" (chào mừng khách mới) đang có hiệu
-// lực hôm nay — hiện ở trang đặt món CHỈ khi khách chưa từng xác thực
+// lực hôm nay — hiện ở trang đặt hàng CHỈ khi khách chưa từng xác thực
 // email (kiểm tra qua getVerifiedEmail() localStorage, xem
 // RegistrationPromoBanner.tsx).
 export async function getCurrentRegistrationPromo(

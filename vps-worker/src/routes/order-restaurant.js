@@ -1,8 +1,8 @@
 // ============================================================
 // routes/order-restaurant.js — POST /order/:id/restaurant (Giai đoạn 4a)
 // ============================================================
-// Khách tự đổi nhà hàng của đơn CHƯA THANH TOÁN — trường hợp đặt tài xế
-// đến nhầm nhà hàng (các nhà hàng cùng 1 MST, không có rào cản pháp lý —
+// Khách tự đổi cửa hàng của đơn CHƯA THANH TOÁN — trường hợp đặt tài xế
+// đến nhầm cửa hàng (các cửa hàng cùng 1 MST, không có rào cản pháp lý —
 // đã xác nhận với người dùng). Gọi từ "Theo dõi đơn" (/track/:orderId),
 // KHÔNG cần đăng nhập — cùng mức tin cậy với các hành động tự phục vụ
 // khác theo orderId (routes/qr.js).
@@ -12,9 +12,9 @@
 // ở VPS SQLite chỉ để trả lỗi thân thiện nhanh hơn (không phải bước bảo
 // mật, canister vẫn tự kiểm tra lại độc lập).
 //
-// PHẠM VI CHƯA LÀM (để dành lần sau): cảnh báo nếu món trong đơn không có
-// ở nhà hàng đích — cần thêm 1 lượt gọi canister lấy menu nhà hàng đích để
-// so sánh, VPS SQLite không lưu menu/tình trạng hiển thị món theo nhà
+// PHẠM VI CHƯA LÀM (để dành lần sau): cảnh báo nếu sản phẩm trong đơn không có
+// ở cửa hàng đích — cần thêm 1 lượt gọi canister lấy menu cửa hàng đích để
+// so sánh, VPS SQLite không lưu menu/tình trạng hiển thị sản phẩm theo nhà
 // hàng (dữ liệu đó chỉ có ở canister).
 
 const express = require('express');
@@ -45,7 +45,7 @@ router.post('/order/:id/restaurant', async (req, res, next) => {
     if (row.payment_status !== 'unpaid') {
       return res.status(400).json({
         ok: false,
-        error: 'Đơn đã thanh toán hoặc đã huỷ, không thể đổi nhà hàng',
+        error: 'Đơn đã thanh toán hoặc đã huỷ, không thể đổi cửa hàng',
       });
     }
     if (row.restaurant_id === newRestaurantId) {

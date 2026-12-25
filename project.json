@@ -1,16 +1,16 @@
 {
-  "overview": "Nền tảng đặt món nhiều đối tác với trang khách, trang chủ nền tảng, bảng điều khiển đối tác, khu vực sàn và quản trị, dùng chung một giao diện thương hiệu.",
+  "overview": "AnaShop — nền tảng bán hàng nhiều cửa hàng (mọi loại hàng hóa), một lựa chọn của AnaSystem, với trang khách, trang chủ nền tảng, bảng điều khiển đối tác, khu vực sàn và quản trị, dùng chung một giao diện thương hiệu.",
   "features": [
-    "Một hệ màu thương hiệu đỏ gạch và xanh lime cho mọi khu vực",
+    "Một hệ màu thương hiệu xanh dương AnaSystem (#2563EB) và navy cho mọi khu vực",
     "Kiểu chữ, bo góc, đổ bóng và khoảng cách thống nhất",
     "Nút, thẻ, công tắc, ô nhập và thanh điều hướng cùng kiểu dáng",
     "Khung chờ khi đang tải nội dung",
     "Mẫu chung cho màn hình đăng nhập, không có quyền, trống và lỗi",
     "Giao diện điện thoại gọn gàng, không bị che bởi vùng an toàn"
   ],
-  "category": "food-ordering",
+  "category": "e-commerce",
   "tags": [
-    "restaurant",
+    "retail",
     "multi-partner",
     "vietnamese",
     "design-system",

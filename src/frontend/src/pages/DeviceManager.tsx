@@ -1,6 +1,6 @@
-// DeviceManager — trang /admin/devices: group thiết bị theo nhà hàng
+// DeviceManager — trang /admin/devices: group thiết bị theo cửa hàng
 // (useDevicesByRestaurant), filter role (dropdown), hiển thị DeviceTable,
-// nút Thu hồi. UI tiếng Việt: Quản lý thiết bị, Theo nhà hàng, Theo vai trò.
+// nút Thu hồi. UI tiếng Việt: Quản lý thiết bị, Theo cửa hàng, Theo vai trò.
 
 import { type Device, DeviceRole } from "@/backend";
 import { ActivationCodeForm } from "@/components/ActivationCodeForm";
@@ -99,7 +99,7 @@ export function DeviceManager() {
 
   const devicesQuery = useDevicesByRestaurant(selectedRestaurant || undefined);
   // Thiết bị doanh nghiệp (Kế toán/Báo cáo bán hàng & KM) KHÔNG gắn theo
-  // nhà hàng nào (restaurantId rỗng) — useDevicesByRestaurant() không bao
+  // cửa hàng nào (restaurantId rỗng) — useDevicesByRestaurant() không bao
   // giờ trả về chúng, cần useDevicesByRole() riêng cho từng vai trò rồi
   // gộp lại (canister chỉ nhận 1 role mỗi lần gọi, không nhận mảng).
   const accountingDevicesQuery = useDevicesByRole(DeviceRole.accounting);
@@ -175,7 +175,7 @@ export function DeviceManager() {
           Quản lý thiết bị
         </h1>
         <p className="text-sm text-muted-foreground">
-          Xem và thu hồi thiết bị đã kích hoạt theo nhà hàng và vai trò.
+          Xem và thu hồi thiết bị đã kích hoạt theo cửa hàng và vai trò.
         </p>
       </div>
 
@@ -189,7 +189,7 @@ export function DeviceManager() {
             htmlFor="device-restaurant"
             className="text-sm font-medium text-muted-foreground"
           >
-            Theo nhà hàng
+            Theo cửa hàng
           </label>
           {restaurantsLoading ? (
             <div aria-busy="true" data-ocid="device.restaurant_select">
@@ -206,14 +206,14 @@ export function DeviceManager() {
                 className="w-full sm:w-[260px]"
                 data-ocid="device.restaurant_select"
               >
-                <SelectValue placeholder="Tất cả nhà hàng" />
+                <SelectValue placeholder="Tất cả cửa hàng" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem
                   value="all"
                   data-ocid="device.restaurant_option.all"
                 >
-                  Tất cả nhà hàng
+                  Tất cả cửa hàng
                 </SelectItem>
                 {restaurants?.map((r) => (
                   <SelectItem
@@ -271,8 +271,8 @@ export function DeviceManager() {
             layout="inline"
             variant="empty"
             icon={Smartphone}
-            title="Chưa có nhà hàng"
-            description="Thêm nhà hàng trước khi quản lý thiết bị."
+            title="Chưa có cửa hàng"
+            description="Thêm cửa hàng trước khi quản lý thiết bị."
             ocid="device.empty_restaurant_state"
           />
         ) : (
@@ -314,7 +314,7 @@ export function DeviceManager() {
         <SectionCard
           icon={Building2}
           title="Tạo mã — Kế toán & Báo cáo doanh nghiệp"
-          description="Tạo mã kích hoạt cho vai trò Kế toán hoặc Báo cáo bán hàng & KM — không gắn theo nhà hàng cụ thể, số liệu tổng hợp toàn bộ chuỗi. Xem danh sách thiết bị đã kích hoạt bên dưới."
+          description="Tạo mã kích hoạt cho vai trò Kế toán hoặc Báo cáo bán hàng & KM — không gắn theo cửa hàng cụ thể, số liệu tổng hợp toàn bộ chuỗi. Xem danh sách thiết bị đã kích hoạt bên dưới."
           testId="device.enterprise_activation_card"
         >
           <EnterpriseActivationCodeForm />
@@ -402,7 +402,7 @@ export function DeviceManager() {
         <SectionCard
           icon={Building2}
           title="Thiết bị doanh nghiệp đã kích hoạt"
-          description="Danh sách thiết bị đang gắn vai trò Kế toán hoặc Báo cáo bán hàng & KM — không gắn theo nhà hàng cụ thể nào."
+          description="Danh sách thiết bị đang gắn vai trò Kế toán hoặc Báo cáo bán hàng & KM — không gắn theo cửa hàng cụ thể nào."
           testId="device.enterprise_devices_card"
         >
           <DeviceTable

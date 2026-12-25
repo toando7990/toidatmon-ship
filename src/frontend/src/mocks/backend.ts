@@ -307,7 +307,7 @@ const partnerFinanceMock = {
   countRestaurantsByTenant: async () => [],
 };
 
-// Giai đoạn 2 trang đối tác (mixins/partner-self-api.mo + hết món theo nhà hàng).
+// Giai đoạn 2 trang đối tác (mixins/partner-self-api.mo + hết hàng theo cửa hàng).
 const partnerSelfMock = {
   setMenuOrder: async () => ({ __kind__: "ok" as const, ok: null }),
   setItemSoldOutAt: async () => ({ __kind__: "ok" as const, ok: null }),
@@ -333,7 +333,7 @@ const partnerSelfMock = {
   }),
 };
 
-// Giai đoạn 3: giờ nhận đơn + tạm nghỉ từng nhà hàng (mixins/restaurant-ops-api.mo).
+// Giai đoạn 3: giờ nhận đơn + tạm nghỉ từng cửa hàng (mixins/restaurant-ops-api.mo).
 const restaurantOpsMock = {
   listRestaurantOps: async () => [],
   getRestaurantStatuses: async () => [],

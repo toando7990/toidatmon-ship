@@ -58,8 +58,8 @@ module {
     #accounting;
     #salesPromoReporting;
     #tenantAdmin;
-    // Quản lý 1 nhà hàng (giai đoạn 3): đơn, bán quầy, món, báo cáo, giờ /
-    // tạm nghỉ, máy Nhân viên / Giao nhận — CHỈ của nhà hàng gắn với máy.
+    // Quản lý 1 cửa hàng (giai đoạn 3): đơn, bán quầy, sản phẩm, báo cáo, giờ /
+    // tạm nghỉ, máy Nhân viên / Giao nhận — CHỈ của cửa hàng gắn với máy.
     #restaurantManager;
   };
 
@@ -89,7 +89,7 @@ module {
     // Mã 6 ký tự (chữ hoa + số, loại bỏ ký tự dễ nhầm 0/O 1/I), sinh ngẫu
     // nhiên phía VPS lúc tạo đơn. Khách xem/copy trong "Theo dõi đơn" và tự
     // báo cho tài xế (gọi điện, nhắn tin...) — tài xế đọc mã này cho nhân
-    // viên quán khi đến lấy hàng, thay cho việc nhân viên tự bấm "Thanh
+    // viên cửa hàng khi đến lấy hàng, thay cho việc nhân viên tự bấm "Thanh
     // toán" mà không chắc tài xế đã thực sự có mặt. listPendingPaymentOrders
     // (Hàng đợi thanh toán) PHẢI ẩn field này khỏi mọi caller không phải
     // admin — xem core-api.mo.
@@ -180,7 +180,7 @@ module {
   // upload, so it stays well under the 2MB canister message/storage limit.
   public type MenuItem = {
     itemId : Text;
-    // Đối tác sở hữu món — menu riêng cho từng đối tác.
+    // Đối tác sở hữu sản phẩm — menu riêng cho từng đối tác.
     tenantId : TenantId;
     name : Text;
     price : Nat;
@@ -194,17 +194,17 @@ module {
   // A restaurant (owned by a partner/tenant)
   public type Restaurant = {
     restaurantId : Text;
-    // Đối tác sở hữu nhà hàng.
+    // Đối tác sở hữu cửa hàng.
     tenantId : TenantId;
     name : Text;
     address : Text;
     phone : Text;
     visible : Bool;
-    // Toạ độ nhà hàng — admin nhập tay (xem RestaurantManager.tsx). Dùng để
-    // gọi Lalamove "Get Quotation" (cần toạ độ 2 đầu) và tính nhà hàng gần
+    // Toạ độ cửa hàng — admin nhập tay (xem RestaurantManager.tsx). Dùng để
+    // gọi Lalamove "Get Quotation" (cần toạ độ 2 đầu) và tính cửa hàng gần
     // nhất theo địa chỉ nhận hàng của khách (xem CreateOrder.tsx). 0.0/0.0
-    // (mặc định cho nhà hàng cũ chưa nhập) nghĩa là CHƯA CÓ toạ độ hợp lệ —
-    // frontend phải tự loại các nhà hàng này khỏi phép tính khoảng cách.
+    // (mặc định cho cửa hàng cũ chưa nhập) nghĩa là CHƯA CÓ toạ độ hợp lệ —
+    // frontend phải tự loại các cửa hàng này khỏi phép tính khoảng cách.
     lat : Float;
     lng : Float;
   };

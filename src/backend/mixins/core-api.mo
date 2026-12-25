@@ -222,11 +222,11 @@ mixin (
     };
   };
 
-  // changeOrderRestaurant — khách tự đổi nhà hàng của đơn CHƯA THANH TOÁN
-  // (Giai đoạn 4a, trường hợp đặt tài xế đến nhầm nhà hàng — các nhà hàng
+  // changeOrderRestaurant — khách tự đổi cửa hàng của đơn CHƯA THANH TOÁN
+  // (Giai đoạn 4a, trường hợp đặt tài xế đến nhầm cửa hàng — các cửa hàng
   // cùng 1 MST nên không có rào cản pháp lý, đã xác nhận với người dùng).
   // VPS gọi qua HMAC (payload "orderId|newRestaurantId") sau khi khách tự
-  // chọn nhà hàng đích trên "Theo dõi đơn" — không yêu cầu đăng nhập, cùng
+  // chọn cửa hàng đích trên "Theo dõi đơn" — không yêu cầu đăng nhập, cùng
   // mức tin cậy với các hành động tự phục vụ khác theo orderId (requestQr).
   public shared func changeOrderRestaurant(
     orderId : Text,
@@ -312,7 +312,7 @@ mixin (
   // số đơn vừa xoá. Việc 8/9: nút "Xoá các đơn hàng chưa thanh toán trước
   // ngày hiện tại" (VPS) giờ gọi thêm hàm này để đồng bộ NGAY cả 2 nơi —
   // trước đây chỉ xoá ở VPS SQLite, canister chỉ tự dọn khi CÓ ĐƠN MỚI
-  // được tạo (có thể trễ nhiều giờ nếu quán chưa nhận đơn mới), khiến 2
+  // được tạo (có thể trễ nhiều giờ nếu cửa hàng chưa nhận đơn mới), khiến 2
   // nguồn dữ liệu tạm thời không khớp nhau. Xoá TOÀN BỘ đơn ngày cũ (không
   // chỉ riêng đơn chưa thanh toán) — ĐÚNG THEO THIẾT KẾ GỐC của canister
   // (chỉ giữ đơn trong ngày, VPS mới là nơi lưu lịch sử lâu dài), không

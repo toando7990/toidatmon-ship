@@ -1,6 +1,6 @@
 // Coverage cho DeviceManager — tập trung vào phần mới thêm: bảng "Thiết bị
 // doanh nghiệp đã kích hoạt" (gộp useDevicesByRole cho accounting +
-// salesPromoReporting, vì thiết bị doanh nghiệp không gắn nhà hàng nào nên
+// salesPromoReporting, vì thiết bị doanh nghiệp không gắn cửa hàng nào nên
 // useDevicesByRestaurant() không bao giờ trả về chúng).
 
 import { DeviceManager } from "@/pages/DeviceManager";

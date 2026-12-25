@@ -73,11 +73,11 @@ function classifyTingeeError(err) {
 
 // POST /order/:id/qr
 // Body: { pickupCode?: string } — mã 6 ký tự khách báo cho tài xế, tài xế
-// đọc cho nhân viên quán khi đến lấy hàng.
+// đọc cho nhân viên cửa hàng khi đến lấy hàng.
 //
 // Endpoint này dùng CHUNG cho 2 luồng khác nhau (payment mode admin cấu
 // hình — xem AdminPanel "Chế độ thanh toán"):
-//   - "driver" mode: nhân viên quán bấm "Thanh toán" trên "Hàng đợi thanh
+//   - "driver" mode: nhân viên cửa hàng bấm "Thanh toán" trên "Hàng đợi thanh
 //     toán" (PaymentQueue/QRDisplay). Luồng này LUÔN gửi kèm pickupCode.
 //   - "customer" mode: chính khách tự bấm "Thanh toán" trên thẻ đơn của họ
 //     (QrPayment/OrderCard) để tự thanh toán — không có khái niệm "tài xế
@@ -134,12 +134,12 @@ router.post('/order/:id/qr', async (req, res, next) => {
       });
     }
 
-    // Đơn TẠI QUẦY: tiền về thẳng quán.
-    //   1. Quán có Tingee riêng → QR động trên Tingee của quán, tự xác nhận.
+    // Đơn TẠI QUẦY: tiền về thẳng cửa hàng.
+    //   1. Cửa hàng có Tingee riêng → QR động trên Tingee của cửa hàng, tự xác nhận.
     //   2. Chưa có Tingee nhưng có tài khoản ngân hàng (admin cài) → VietQR
     //      thường có sẵn số tiền; xác nhận bằng ảnh chuyển khoản hoặc tiền mặt.
     //   3. Chưa có gì → không tạo QR (thu tiền mặt).
-    // Đơn online: Tingee của Tôi Đặt Món.
+    // Đơn online: Tingee của AnaShop.
     const qrParams = { amount: Number(row.amount) || 0, expireInMinute: QR_EXPIRE_MINUTES };
     let destination = 'platform';
     let merchantId = '';
@@ -160,13 +160,13 @@ router.post('/order/:id/qr', async (req, res, next) => {
           acc = await canister.getCounterPaymentAccount(row.tenant_id);
         } catch (e) {
           console.error('[qr] getCounterPaymentAccount lỗi:', orderId, e.message);
-          return res.status(502).json({ ok: false, retryable: true, message: 'Không đọc được tài khoản nhận tiền của quán, vui lòng thử lại.' });
+          return res.status(502).json({ ok: false, retryable: true, message: 'Không đọc được tài khoản nhận tiền của cửa hàng, vui lòng thử lại.' });
         }
         if (!acc || !acc.enabled || !acc.vaAccountNumber || !acc.bankBin) {
           return res.status(400).json({
             ok: false,
             retryable: false,
-            message: 'Quán chưa cài tài khoản nhận tiền chuyển khoản. Vui lòng thu tiền mặt.',
+            message: 'Cửa hàng chưa cài tài khoản nhận tiền chuyển khoản. Vui lòng thu tiền mặt.',
           });
         }
         const qrCode = buildVietQr({
@@ -176,7 +176,7 @@ router.post('/order/:id/qr', async (req, res, next) => {
           info: `TDM ${orderId.replace(/[^A-Za-z0-9]/g, '').slice(-5).toUpperCase()}`,
         });
         const expireAtStatic = nowSec + 24 * 3600;
-        // tingee_qr_account = số tài khoản quán (để đối chiếu ảnh chuyển
+        // tingee_qr_account = số tài khoản cửa hàng (để đối chiếu ảnh chuyển
         // khoản); tingee_bill_id rỗng → không có Tingee nào để hỏi/xoá.
         db.prepare(
           `UPDATE orders SET tingee_qr_id = '', tingee_qr_account = ?, tingee_bill_id = '',

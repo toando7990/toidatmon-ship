@@ -3,7 +3,7 @@
 // ============================================================
 // Nguồn dữ liệu cho trang "Quản lý thiết bị doanh nghiệp" (Kế toán / Báo
 // cáo bán hàng & KM) — đã xác nhận với người dùng: 2 vai trò này KHÔNG gắn
-// theo 1 nhà hàng cụ thể, số liệu là TOÀN BỘ chuỗi. Canister không phù hợp
+// theo 1 cửa hàng cụ thể, số liệu là TOÀN BỘ chuỗi. Canister không phù hợp
 // làm nguồn (chỉ giữ đơn TRONG NGÀY, pruneOldOrders — xem lib/core.mo) —
 // VPS SQLite giữ đầy đủ lịch sử nhiều ngày, nên endpoint này đọc từ đây,
 // tương tự routes/order-history.js (nhưng KHÔNG cần email, và KHÔNG giới
@@ -33,7 +33,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_ORDERS = 500;
 const { authorizeDevice } = require('../lib/device-guard');
 
-// Kế toán / Báo cáo bán hàng & KM xem lịch sử đơn; Chủ quán cũng xem được
+// Kế toán / Báo cáo bán hàng & KM xem lịch sử đơn; Chủ cửa hàng cũng xem được
 // (cùng đối tác). Dữ liệu luôn giới hạn theo đối tác của máy.
 const HISTORY_ROLES = ['accounting', 'salesPromoReporting', 'tenantAdmin'];
 

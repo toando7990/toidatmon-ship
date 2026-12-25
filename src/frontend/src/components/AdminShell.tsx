@@ -1,10 +1,10 @@
-// AdminShell — khung trang quản trị Tôi Đặt Món (/admin/*, /enterprise/
+// AdminShell — khung trang quản trị AnaShop (/admin/*, /enterprise/
 // management): cột menu bên trái chia nhóm (máy tính), menu trượt từ trái
-// (điện thoại), thanh trên cùng có vị trí trang + "Trang đặt món" + "Đăng
+// (điện thoại), thanh trên cùng có vị trí trang + "Trang đặt hàng" + "Đăng
 // xuất". Thay thanh menu ngang cũ (~20 mục, tràn màn hình).
 //
-// Nhóm "Cửa hàng" áp dụng cho quán đang mở theo địa chỉ trang (tên miền
-// con hoặc /<slug>/…) — đổi quán = tải lại đúng trang đó dưới quán khác.
+// Nhóm "Cửa hàng" áp dụng cho cửa hàng đang mở theo địa chỉ trang (tên miền
+// con hoặc /<slug>/…) — đổi cửa hàng = tải lại đúng trang đó dưới cửa hàng khác.
 
 import { TdmIcon } from "@/components/TdmLogo";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -56,7 +56,7 @@ interface AdminGroup {
   items: AdminItem[];
 }
 
-// Giai đoạn 3: /admin chỉ còn việc của SÀN. Thực đơn, chi nhánh, máy quán,
+// Giai đoạn 3: /admin chỉ còn việc của SÀN. Danh mục sản phẩm, chi nhánh, máy cửa hàng,
 // khuyến mại riêng, báo cáo của từng thương hiệu do đối tác tự làm ở
 // /quan-ly; sàn làm thay qua "Hỗ trợ đối tác". Các trang cũ (/admin/menu,
 // /admin/restaurants, /admin/devices, /enterprise/management) vẫn mở được
@@ -105,7 +105,7 @@ export const ADMIN_GROUPS: AdminGroup[] = [
     title: "Vận hành sàn",
     items: [
       { to: "/admin/analytics", label: "Báo cáo toàn sàn", icon: BarChart3 },
-      { to: "/admin/nhom-mon", label: "Nhóm món chung", icon: Layers },
+      { to: "/admin/nhom-mon", label: "Nhóm sản phẩm chung", icon: Layers },
       { to: "/admin/giao-hang", label: "Giao hàng", icon: Truck },
       { to: "/admin/thiet-bi-san", label: "Thiết bị sàn", icon: MonitorCog },
     ],
@@ -120,7 +120,7 @@ export const ADMIN_GROUPS: AdminGroup[] = [
   },
 ];
 
-/** Đường dẫn trong app (bỏ tiền tố /<slug> khi quán lấy từ đường dẫn). */
+/** Đường dẫn trong app (bỏ tiền tố /<slug> khi cửa hàng lấy từ đường dẫn). */
 export function appPath(pathname: string): string {
   const t = resolveTenant();
   return t.source === "path" ? stripPartnerPrefix(pathname, t.slug) : pathname;
@@ -153,7 +153,7 @@ function norm(s: string): string {
     .toLowerCase();
 }
 
-/** Mở cùng trang quản trị dưới quán khác. */
+/** Mở cùng trang quản trị dưới cửa hàng khác. */
 function switchStore(slug: string, routerPath: string) {
   // 1 tên miền duy nhất: trang của thương hiệu là /<slug>/...
   window.location.assign(`/${slug}${routerPath}`);
@@ -164,14 +164,14 @@ function StoreSwitcher({ compact }: { compact?: boolean }) {
   const { data: tenants } = useTenants(false);
   const router = useRouterState();
   const [open, setOpen] = useState(false);
-  const name = tenant?.name ?? "Chưa chọn quán";
+  const name = tenant?.name ?? "Chưa chọn cửa hàng";
   return (
     <span className="relative">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-label={`Đổi quán đang quản lý (${name})`}
+        aria-label={`Đổi cửa hàng đang quản lý (${name})`}
         className={cn(
           "focus-ring flex max-w-[11rem] items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[11.5px] font-bold text-secondary-foreground transition-smooth hover:bg-secondary/80",
           compact && "max-w-[13rem]",
@@ -403,7 +403,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           >
             <TdmIcon className="h-8 w-8" />
             <span className="font-display text-[17px] font-bold text-primary">
-              Tôi Đặt Món
+              AnaShop
             </span>
             <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-bold text-secondary-foreground">
               Quản trị
@@ -434,7 +434,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             className="btn btn-outline hidden h-10 min-h-0 md:inline-flex"
           >
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            Trang đặt món
+            Trang đặt hàng
           </a>
           <button
             type="button"
@@ -466,7 +466,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <SheetTitle className="mb-2 flex items-center gap-2 px-1 pt-1">
             <TdmIcon className="h-8 w-8" />
             <span className="font-display text-lg font-bold text-primary">
-              Tôi Đặt Món
+              AnaShop
             </span>
           </SheetTitle>
           <AdminNav onNavigate={() => setOpen(false)} />
@@ -479,7 +479,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 className="h-[18px] w-[18px] text-muted-foreground"
                 aria-hidden="true"
               />
-              Về trang đặt món
+              Về trang đặt hàng
             </a>
             <button
               type="button"

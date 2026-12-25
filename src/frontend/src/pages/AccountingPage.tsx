@@ -1,7 +1,7 @@
 // AccountingPage — trang /enterprise/accounting (vai trò Kế toán).
-// 3 khả năng, số liệu TOÀN BỘ chuỗi nhà hàng (KHÔNG gắn theo 1 nhà hàng cụ
+// 3 khả năng, số liệu TOÀN BỘ chuỗi cửa hàng (KHÔNG gắn theo 1 cửa hàng cụ
 // thể — đã xác nhận: form tạo mã kích hoạt cho vai trò này không có bước
-// chọn nhà hàng, xem components/EnterpriseActivationCodeForm.tsx):
+// chọn cửa hàng, xem components/EnterpriseActivationCodeForm.tsx):
 //  1. Danh sách đơn theo khoảng ngày + trạng thái (Đã thanh toán/Đã huỷ) —
 //     đọc từ VPS (routes/enterprise-history.js, KHÔNG phải canister — canister
 //     chỉ giữ đơn trong ngày, không phù hợp cho khoảng ngày nhiều ngày).
@@ -441,7 +441,7 @@ export function AccountingPage() {
   const [statusFilter, setStatusFilter] = useState<
     "all" | "paid" | "cancelled"
   >("paid");
-  // Lọc thêm PHÍA TRÌNH DUYỆT (không cần gọi lại API) — dữ liệu nhà hàng/
+  // Lọc thêm PHÍA TRÌNH DUYỆT (không cần gọi lại API) — dữ liệu cửa hàng/
   // trạng thái hoá đơn đã có sẵn trong từng đơn trả về.
   const [filterRestaurantId, setFilterRestaurantId] = useState<string>("all");
   // Lọc theo hình thức thanh toán (Tiền mặt / Chuyển khoản) — chỉ áp dụng
@@ -615,7 +615,7 @@ export function AccountingPage() {
   function handleExportCsv() {
     const header = [
       "Mã đơn",
-      "Nhà hàng",
+      "Cửa hàng",
       "Khách hàng",
       "SĐT",
       "Tổng tiền",
@@ -734,7 +734,7 @@ export function AccountingPage() {
 
       {/* Bộ lọc + danh sách nằm thẳng trên nền trang (không panel), theo
           bản xem trước đã duyệt (accounting_filters_v4):
-            Hàng 1: Nhà hàng · Hôm nay/Tuần này/Tháng này · Từ–Đến ngày · ô tổng
+            Hàng 1: Cửa hàng · Hôm nay/Tuần này/Tháng này · Từ–Đến ngày · ô tổng
             Hàng 2: Trạng thái đơn hàng · Hình thức thanh toán · Trạng thái hoá đơn */}
       <div className="flex flex-col gap-4" data-ocid="accounting.lookup_card">
         <div
@@ -743,7 +743,7 @@ export function AccountingPage() {
         >
           <div className="col-span-2 flex min-w-0 flex-col gap-1.5">
             <Label htmlFor="restaurant-filter" className={FILTER_LABEL}>
-              Nhà hàng
+              Cửa hàng
             </Label>
             <select
               id="restaurant-filter"
@@ -752,7 +752,7 @@ export function AccountingPage() {
               data-ocid="accounting.restaurant_filter"
               className="h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-subtle outline-none transition-smooth focus:border-primary focus:ring-2 focus:ring-ring md:h-10 md:w-auto md:min-w-[160px]"
             >
-              <option value="all">Tất cả nhà hàng</option>
+              <option value="all">Tất cả cửa hàng</option>
               {(restaurants ?? []).map((r) => (
                 <option key={r.restaurantId} value={r.restaurantId}>
                   {r.name}
@@ -1075,7 +1075,7 @@ export function AccountingPage() {
                       </dd>
                     </div>
                     <div className="col-span-2 min-w-0">
-                      <dt className="section-label">Nhà hàng</dt>
+                      <dt className="section-label">Cửa hàng</dt>
                       <dd className="mt-0.5 break-words text-xs text-muted-foreground">
                         {restaurantName(restaurantNameById, order)}
                       </dd>
@@ -1127,7 +1127,7 @@ export function AccountingPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead className="ent-th">Mã đơn</TableHead>
-                  <TableHead className="ent-th">Nhà hàng</TableHead>
+                  <TableHead className="ent-th">Cửa hàng</TableHead>
                   <TableHead className="ent-th">Khách hàng</TableHead>
                   <TableHead className="ent-th">Tổng tiền</TableHead>
                   <TableHead className="ent-th">Trạng thái</TableHead>

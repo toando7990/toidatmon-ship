@@ -9,8 +9,8 @@ import PartnerConsoleLib "../lib/partner-console";
 import Lib "../lib/platform-params";
 import Types "../types/platform-params";
 
-// Tham số nền tảng (giai đoạn 2). Admin Tôi Đặt Món đặt giá trị chung hoặc
-// riêng từng quán, kèm ngày hiệu lực. Quán (máy Chủ quán / Nhân viên) chỉ xem
+// Tham số nền tảng (giai đoạn 2). Admin AnaShop đặt giá trị chung hoặc
+// riêng từng cửa hàng, kèm ngày hiệu lực. Cửa hàng (máy Chủ cửa hàng / Nhân viên) chỉ xem
 // giá trị áp dụng cho mình và thông báo thay đổi sắp tới.
 mixin (
   accessControlState : AccessControl.AccessControlState,
@@ -19,13 +19,13 @@ mixin (
   platformParams : Types.ParamStore,
   counterPayments : Types.CounterPaymentStore,
 ) {
-  /// Admin: mọi tham số (chung + riêng từng quán) kèm lịch sử.
+  /// Admin: mọi tham số (chung + riêng từng cửa hàng) kèm lịch sử.
   public query ({ caller }) func listPlatformParams() : async Result.Result<[Types.ParamEntry], Text> {
     if (not AccessControl.isAdmin(accessControlState, caller)) return #err("Admin only");
     #ok(Lib.listAll(platformParams));
   };
 
-  /// Admin: đặt giá trị. scope "" = chung, tenantId = riêng quán đó.
+  /// Admin: đặt giá trị. scope "" = chung, tenantId = riêng cửa hàng đó.
   /// effectiveFrom (ns) trong quá khứ = áp dụng ngay. value "" = bỏ giá trị.
   public shared ({ caller }) func setPlatformParam(
     scope : Text,
@@ -51,7 +51,7 @@ mixin (
     if (Lib.cancel(platformParams, scope, key, effectiveFrom)) #ok(()) else #err("Không tìm thấy thay đổi sắp tới");
   };
 
-  /// Tham số áp dụng cho 1 quán. Admin hoặc máy Chủ quán / Nhân viên của quán.
+  /// Tham số áp dụng cho 1 cửa hàng. Admin hoặc máy Chủ cửa hàng / Nhân viên của cửa hàng.
   public query ({ caller }) func getPartnerParams(
     tenantId : Common.TenantId,
     credential : Text,
@@ -64,12 +64,12 @@ mixin (
     Lib.effectiveFor(platformParams, tenantId);
   };
 
-  /// Tài khoản nhận tiền QR tại quầy của quán (VPS đọc khi tạo QR; null = chưa có).
+  /// Tài khoản nhận tiền QR tại quầy của cửa hàng (VPS đọc khi tạo QR; null = chưa có).
   public query func getCounterPaymentAccount(tenantId : Common.TenantId) : async ?Types.CounterPaymentAccount {
     counterPayments.get(tenantId);
   };
 
-  /// Admin: đặt tài khoản nhận tiền QR tại quầy cho quán.
+  /// Admin: đặt tài khoản nhận tiền QR tại quầy cho cửa hàng.
   public shared ({ caller }) func setCounterPaymentAccount(
     tenantId : Common.TenantId,
     bankBin : Text,

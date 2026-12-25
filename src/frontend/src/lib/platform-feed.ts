@@ -1,5 +1,5 @@
-// Trang chủ nhiều quán — trộn món, gợi ý theo bữa, lưu tìm kiếm gần đây và
-// chuyển giỏ sang trang quán để thanh toán. Thuần logic, không gọi mạng.
+// Trang chủ nhiều cửa hàng — trộn sản phẩm, gợi ý theo bữa, lưu tìm kiếm gần đây và
+// chuyển giỏ sang trang cửa hàng để thanh toán. Thuần logic, không gọi mạng.
 
 export interface FeedDish {
   key: string; // tenantId|itemId — duy nhất trên toàn nền tảng
@@ -12,9 +12,9 @@ export interface FeedDish {
   price: number;
   open: boolean;
   hasPromo: boolean;
-  /** km tới chi nhánh gần khách nhất của quán; null = chưa biết vị trí */
+  /** km tới chi nhánh gần khách nhất của cửa hàng; null = chưa biết vị trí */
   distanceKm: number | null;
-  /** Nhóm món dùng chung của nền tảng (null = chưa thuộc nhóm nào). */
+  /** Nhóm sản phẩm dùng chung của nền tảng (null = chưa thuộc nhóm nào). */
   groupId: string | null;
   /** Số phần đã bán 7 ngày qua (đơn đã thanh toán); 0 = chưa có số liệu. */
   sold: number;
@@ -23,11 +23,11 @@ export interface FeedDish {
 }
 
 /**
- * Trộn món để không quán nào chiếm hết trang: giữ thứ tự ưu tiên đã xếp,
- * nhưng (1) không để cùng một quán trong `gap` món liền trước (gap=2: trên
- * lưới 2 cột, cùng quán không nằm cạnh nhau theo hàng lẫn theo cột) khi còn
- * lựa chọn khác, và (2) mỗi quán tối đa `perWindow` món trong mỗi khối
- * `window` món. Món bị dời vẫn hiện, chỉ xuống sau.
+ * Trộn sản phẩm để không cửa hàng nào chiếm hết trang: giữ thứ tự ưu tiên đã xếp,
+ * nhưng (1) không để cùng một cửa hàng trong `gap` sản phẩm liền trước (gap=2: trên
+ * lưới 2 cột, cùng cửa hàng không nằm cạnh nhau theo hàng lẫn theo cột) khi còn
+ * lựa chọn khác, và (2) mỗi cửa hàng tối đa `perWindow` sản phẩm trong mỗi khối
+ * `window` sản phẩm. Sản phẩm bị dời vẫn hiện, chỉ xuống sau.
  */
 export function interleaveByStore<T extends { tenantId: string }>(
   items: T[],
@@ -48,7 +48,7 @@ export function interleaveByStore<T extends { tenantId: string }>(
     let pick = queue.findIndex((d) => !recent.has(d.tenantId) && underCap(d));
     if (pick < 0) pick = queue.findIndex(underCap);
     if (pick < 0) pick = queue.findIndex((d) => !recent.has(d.tenantId));
-    // Còn quá ít quán: lấy món đầu hàng đợi để không bỏ món nào.
+    // Còn quá ít cửa hàng: lấy sản phẩm đầu hàng đợi để không bỏ sản phẩm nào.
     if (pick < 0) pick = 0;
     out.push(queue.splice(pick, 1)[0]);
   }
@@ -72,7 +72,7 @@ export const MEAL_LABEL: Record<MealTime, string> = {
   toi: "bữa tối",
 };
 
-// Từ khoá gợi ý theo bữa — chỉ hiện từ nào có ít nhất 1 món khớp.
+// Từ khoá gợi ý theo bữa — chỉ hiện từ nào có ít nhất 1 sản phẩm khớp.
 export const MEAL_KEYWORDS: Record<MealTime, string[]> = {
   sang: ["bún", "phở", "bánh mì", "xôi", "cà phê"],
   trua: ["cơm", "bún", "phở", "mì", "gà"],
@@ -142,7 +142,7 @@ export function saveLocation(p: LatLng) {
   writeJson("local", LOCATION_KEY, p);
 }
 
-/** Giỏ chuyển từ trang chủ sang trang quán để thanh toán. */
+/** Giỏ chuyển từ trang chủ sang trang cửa hàng để thanh toán. */
 export interface CartHandoff {
   tenantSlug: string;
   items: Record<string, number>; // itemId → số lượng
@@ -153,7 +153,7 @@ export function saveCartHandoff(h: CartHandoff) {
   writeJson("session", HANDOFF_KEY, h);
 }
 
-/** Lấy (và xoá) giỏ chuyển sang cho đúng quán; hết hạn sau 30 phút. */
+/** Lấy (và xoá) giỏ chuyển sang cho đúng cửa hàng; hết hạn sau 30 phút. */
 export function takeCartHandoff(
   tenantSlug: string,
 ): Record<string, number> | null {

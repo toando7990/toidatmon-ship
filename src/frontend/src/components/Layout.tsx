@@ -1,14 +1,14 @@
 // Main layout with Vietnamese nav, responsive, admin-gated links.
 // Header: .app-header (bg-card, sticky, safe-top) + shadow-subtle. Main: bg-background.
 //
-// Giai đoạn "tối ưu trang đặt món cho di động" (theo bản xem trước HTML
+// Giai đoạn "tối ưu trang đặt hàng cho di động" (theo bản xem trước HTML
 // đã duyệt): BỎ HẲN chân trang cũ (SĐT/tên công ty/địa chỉ — thông tin
 // này giờ có đầy đủ ở /gioi-thieu, không cần lặp lại mọi trang). THAY
 // BẰNG thanh điều hướng CỐ ĐỊNH ở đáy màn hình (chỉ MOBILE, md:hidden —
 // desktop giữ nguyên nav ngang trên đầu như cũ) với đúng 4 mục theo thứ
-// tự yêu cầu, nhãn rút gọn: "Đặt món", "Theo dõi" (trước "Theo dõi
+// tự yêu cầu, nhãn rút gọn: "Đặt hàng", "Theo dõi" (trước "Theo dõi
 // đơn"), "Lịch sử" (trước "Lịch sử đặt đơn"), "Tôi" (trước "Thông tin
-// của bạn"). Các mục còn lại (Hướng dẫn Grab, Đối tác đặt món, Giới
+// của bạn"). Các mục còn lại (Hướng dẫn Grab, Đối tác đặt hàng, Giới
 // thiệu) vẫn nằm trong nút "Menu" như cũ trên mobile.
 
 import { AdminShell, isAdminShellPath } from "@/components/AdminShell";
@@ -38,11 +38,11 @@ import {
   Percent,
   Settings2,
   ShieldCheck,
+  ShoppingBag,
   Smartphone,
   Store,
   Truck,
   User,
-  UtensilsCrossed,
   Wallet,
   X,
 } from "lucide-react";
@@ -61,8 +61,8 @@ interface NavItem {
 const PRIMARY_NAV: NavItem[] = [
   {
     to: "/",
-    label: "Đặt món",
-    icon: UtensilsCrossed,
+    label: "Đặt hàng",
+    icon: ShoppingBag,
     hideOnPrefixes: ["/driver"],
   },
   {
@@ -90,7 +90,7 @@ const PRIMARY_NAV: NavItem[] = [
 // (mobile), dùng nhãn RÚT GỌN riêng (khác PRIMARY_NAV — desktop vẫn hiện
 // nhãn đầy đủ như cũ). Đúng thứ tự đã yêu cầu.
 const BOTTOM_NAV: NavItem[] = [
-  { to: "/", label: "Đặt món", icon: UtensilsCrossed },
+  { to: "/", label: "Đặt hàng", icon: ShoppingBag },
   { to: "/track", label: "Theo dõi", icon: Truck },
   { to: "/history", label: "Lịch sử", icon: History },
   { to: "/profile", label: "Tôi", icon: User },
@@ -216,7 +216,7 @@ function LayoutInner({ children }: { children: ReactNode }) {
   const { deviceHeader } = useDeviceHeader();
   const { isAuthenticated, isAdmin, clear } = useAuth();
   const { tenant, source } = useTenant();
-  usePageTitle(tenant ? `${tenant.name} – Đặt món online | Tôi Đặt Món` : null);
+  usePageTitle(tenant ? `${tenant.name} – Đặt hàng online | AnaShop` : null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const showAdmin = isAuthenticated && isAdmin;
   const router = useRouterState();
@@ -225,12 +225,12 @@ function LayoutInner({ children }: { children: ReactNode }) {
   // Partner branding: when a partner record is loaded its name/logo replace
   // the built-in Bunbohue65 lockup. With no partner (draft/preview domain) the
   // existing look is preserved.
-  const brandName = tenant?.name?.trim() || "Tôi Đặt Món";
+  const brandName = tenant?.name?.trim() || "AnaShop";
   const brandLogo = tenant?.logoUrl?.trim() || "";
   const brandStyle = tenantBrandStyle(tenant);
 
   // Lọc mục nav theo route hiện tại — ví dụ /driver (thiết bị nhân viên
-  // thanh toán) không cần thấy "Đặt món"/"Theo dõi đơn"/"Lịch sử đặt đơn".
+  // thanh toán) không cần thấy "Đặt hàng"/"Theo dõi đơn"/"Lịch sử đặt đơn".
   const visiblePrimaryNav = PRIMARY_NAV.filter(
     (item) =>
       !item.hideOnPrefixes?.some((p) => router.location.pathname.startsWith(p)),
@@ -266,7 +266,7 @@ function LayoutInner({ children }: { children: ReactNode }) {
   }
 
   // /admin khi chưa đăng nhập / chưa có quyền: chỉ hiện màn hình chặn dùng
-  // chung, KHÔNG bọc khung cửa hàng (header quán, link Theo dõi/Lịch sử).
+  // chung, KHÔNG bọc khung cửa hàng (header cửa hàng, link Theo dõi/Lịch sử).
   if (isAdminRoute && !showAdmin) {
     return (
       <div className="flex min-h-screen flex-col bg-background">
@@ -279,7 +279,7 @@ function LayoutInner({ children }: { children: ReactNode }) {
             >
               <TdmIcon className="h-9 w-9" />
               <span className="flex min-w-0 flex-col">
-                <span className="brand-name truncate">Tôi Đặt Món</span>
+                <span className="brand-name truncate">AnaShop</span>
                 <span className="brand-subname truncate">Quản trị</span>
               </span>
             </a>
@@ -298,8 +298,8 @@ function LayoutInner({ children }: { children: ReactNode }) {
       style={brandStyle}
     >
       <header className="app-header shadow-subtle">
-        {/* Khách vào quán từ trang chính (toidatmon.vn/ten-quan): đường quay
-            lại xem món các quán khác, theo dõi/lịch sử mọi quán. Nằm TRONG
+        {/* Khách vào cửa hàng từ trang chính (toidatmon.vn/ten-quan): đường quay
+            lại xem sản phẩm các cửa hàng khác, theo dõi/lịch sử mọi cửa hàng. Nằm TRONG
             header dính (một dòng mảnh, cắt chữ) để không đẩy hay chồng lên
             header trên màn hình nhỏ. */}
         {source === "path" && !deviceHeader && (
@@ -309,7 +309,7 @@ function LayoutInner({ children }: { children: ReactNode }) {
             data-ocid="nav.back_to_platform"
           >
             <span className="truncate">
-              ← Tôi Đặt Món · món ngon của mọi quán
+              ← AnaShop · sản phẩm của mọi cửa hàng
             </span>
           </a>
         )}
@@ -346,7 +346,7 @@ function LayoutInner({ children }: { children: ReactNode }) {
                   </span>
                 ) : (
                   <img
-                    src="/assets/images/logo-mark.png"
+                    src="/brand/anashop-icon.svg"
                     alt={brandName}
                     className="h-full w-full object-contain"
                   />
@@ -392,7 +392,7 @@ function LayoutInner({ children }: { children: ReactNode }) {
               )}
             </nav>
           )}
-          {/* Tiêu đề trang (VD "Đặt món tại quầy") — chỉ hiện khi có
+          {/* Tiêu đề trang (VD "Đặt hàng tại quầy") — chỉ hiện khi có
               deviceHeader, căn lề bên phải (justify-between đẩy ra khi
               nav ở giữa đã ẩn). */}
           {deviceHeader?.pageTitle && (

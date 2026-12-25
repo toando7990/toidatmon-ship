@@ -1,5 +1,5 @@
 // usePromotionCountdown — tính trạng thái + đếm ngược sống cho banner
-// khuyến mại (KM) trên trang đặt món, dựa trên promotion.timeSlots trả về
+// khuyến mại (KM) trên trang đặt hàng, dựa trên promotion.timeSlots trả về
 // từ getCurrentPromotion(). Chỉ tính CLIENT-SIDE (canister chỉ xác nhận
 // chương trình có hiệu lực HÔM NAY, không tính khớp khung giờ cụ thể/đếm
 // ngược — xem ghi chú getCurrentPromotion() ở lib/canister.ts).

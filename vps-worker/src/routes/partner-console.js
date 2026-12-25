@@ -4,7 +4,7 @@
 // Quyền: lib/partner-guard.js (máy của đối tác qua X-Device, hoặc admin ở
 // chế độ Hỗ trợ đối tác qua X-Admin-Ticket + tenantId).
 //
-//   GET  /partner/orders/live                đơn hôm nay: khách, nhà hàng,
+//   GET  /partner/orders/live                đơn hôm nay: khách, cửa hàng,
 //                                            kênh, đã nhận, giao hàng
 //   POST /partner/orders/:id/accept          nhận đơn (tắt chuông mọi máy)
 //   POST /partner/orders/:id/cancel {reason} huỷ đơn chưa thanh toán
@@ -15,7 +15,7 @@
 //   POST /partner/support-log {tenantId, action, detail}  admin ghi nhật ký
 //                                            thao tác làm thay trên canister
 //
-// Máy nhân viên (cashier/driver) chỉ thấy/làm với đơn của nhà hàng mình.
+// Máy nhân viên (cashier/driver) chỉ thấy/làm với đơn của cửa hàng mình.
 // ============================================================
 
 const express = require('express');
@@ -29,7 +29,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const UTC7 = 7 * 60 * 60 * 1000;
 const STAFF = ['cashier', 'driver'];
 const OPS_ROLES = ['tenantAdmin', 'restaurantManager', ...STAFF];
-// Quản lý nhà hàng: báo cáo CHỈ nhà hàng của máy (partner-guard gắn restaurantId).
+// Quản lý cửa hàng: báo cáo CHỈ cửa hàng của máy (partner-guard gắn restaurantId).
 const REPORT_ROLES = ['tenantAdmin', 'restaurantManager', 'accounting', 'salesPromoReporting'];
 
 function startOfTodayVn(now = Date.now()) {
@@ -41,7 +41,7 @@ function dayKey(ms) {
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
 }
 
-/** Đơn thuộc đối tác (và nhà hàng của máy nhân viên) — ngược lại null. */
+/** Đơn thuộc đối tác (và cửa hàng của máy nhân viên) — ngược lại null. */
 function ownOrder(db, req, orderId) {
   const o = db.prepare('SELECT * FROM orders WHERE order_id = ?').get(String(orderId || ''));
   if (!o || o.tenant_id !== req.partner.tenantId) return null;
@@ -56,7 +56,7 @@ function channelOf(o) {
 
 function actorName(req) {
   const a = req.partner.actor;
-  return req.partner.support ? 'Tôi Đặt Món (hỗ trợ)' : a.name || a.id;
+  return req.partner.support ? 'AnaShop (hỗ trợ)' : a.name || a.id;
 }
 
 // ---------- Đơn hôm nay ----------
@@ -120,7 +120,7 @@ router.post('/partner/orders/:id/cancel', requirePartner(OPS_ROLES), async (req,
       return res.status(409).json({
         ok: false,
         code: 'PAID',
-        error: 'Đơn đã thanh toán — gọi Tôi Đặt Món để huỷ và hoàn tiền cho khách.',
+        error: 'Đơn đã thanh toán — gọi AnaShop để huỷ và hoàn tiền cho khách.',
       });
     }
     const r = await canister.cancelOrder(o.order_id);
@@ -241,7 +241,7 @@ async function namesOf(tenantId) {
   }
 }
 
-/** Máy nhân viên chỉ xem nhà hàng của mình; chủ/kế toán chọn được. */
+/** Máy nhân viên chỉ xem cửa hàng của mình; chủ/kế toán chọn được. */
 function restaurantFilter(req) {
   return req.partner.restaurantId || String(req.query.restaurantId || '').trim();
 }
@@ -279,7 +279,7 @@ router.get('/partner/report.csv', requirePartner(REPORT_ROLES), async (req, res,
         items.set(it.order_id, `${items.get(it.order_id) ? `${items.get(it.order_id)}; ` : ''}${it.quantity}× ${it.name}`);
       }
     }
-    const head = ['Mã đơn', 'Ngày giờ', 'Nhà hàng', 'Kênh', 'Món', 'Tiền đơn', 'Thanh toán', 'Hình thức', 'Trạng thái', 'Lý do huỷ'];
+    const head = ['Mã đơn', 'Ngày giờ', 'Cửa hàng', 'Kênh', 'Sản phẩm', 'Tiền đơn', 'Thanh toán', 'Hình thức', 'Trạng thái', 'Lý do huỷ'];
     const fmt = (ms) => {
       const d = new Date(ms + UTC7);
       return `${dayKey(ms)} ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;

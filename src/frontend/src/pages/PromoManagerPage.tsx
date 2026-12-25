@@ -487,7 +487,7 @@ export function PromoManagerPage({
         {embedded ? (
           <p className="text-sm text-muted-foreground">
             Giờ vàng, quà đăng ký, thưởng doanh số. Chương trình có nhãn{" "}
-            <b className="text-foreground">Sàn tài trợ</b> do Tôi Đặt Món bù một
+            <b className="text-foreground">Sàn tài trợ</b> do AnaShop bù một
             phần tiền giảm khi đối soát.
           </p>
         ) : (

@@ -1,6 +1,6 @@
-// PlatformHistory — "Lịch sử" ở trang chính Tôi Đặt Món: đơn của khách ở MỌI
-// quán (theo email đã xác thực), lọc theo quán, nút "Đặt lại" chuyển đúng món
-// sang trang đặt của quán đó.
+// PlatformHistory — "Lịch sử" ở trang chính AnaShop: đơn của khách ở MỌI
+// cửa hàng (theo email đã xác thực), lọc theo cửa hàng, nút "Đặt lại" chuyển đúng sản phẩm
+// sang trang đặt của cửa hàng đó.
 
 import { StateScreen } from "@/components/AppStates";
 import { EmailVerificationDialog } from "@/components/EmailVerificationDialog";
@@ -94,7 +94,7 @@ export default function PlatformHistory() {
         data-ocid="platform_history.page"
       >
         <h1 className="flex items-center gap-2 text-xl font-extrabold">
-          <History className="h-5 w-5 text-primary" /> Lịch sử đặt món
+          <History className="h-5 w-5 text-primary" /> Lịch sử đặt hàng
         </h1>
 
         {!email ? (
@@ -103,7 +103,7 @@ export default function PlatformHistory() {
             variant="signin"
             icon={ShieldCheck}
             title="Xác thực email để xem lịch sử"
-            description="Nhập email bạn dùng khi đặt món, nhận mã qua email. Xem được đơn ở mọi quán, trên mọi máy."
+            description="Nhập email bạn dùng khi đặt hàng, nhận mã qua email. Xem được đơn ở mọi cửa hàng, trên mọi máy."
             primaryAction={{
               label: "Xác thực email",
               onClick: () => setVerifyOpen(true),
@@ -134,7 +134,7 @@ export default function PlatformHistory() {
                   >
                     {id
                       ? (tenantById.get(id)?.name ?? id)
-                      : `Tất cả quán · ${orders.length}`}
+                      : `Tất cả cửa hàng · ${orders.length}`}
                   </button>
                 ))}
               </div>
@@ -184,7 +184,7 @@ export default function PlatformHistory() {
                     <span className="flex min-w-0 flex-col">
                       <span className="flex items-center gap-1.5 truncate font-bold">
                         <Store className="h-4 w-4 shrink-0 text-primary" />
-                        {t?.name ?? "Quán"}
+                        {t?.name ?? "Cửa hàng"}
                       </span>
                       <span className="text-xs text-muted-foreground">
                         {dateLabel(o.createdAt)}

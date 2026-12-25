@@ -2,7 +2,7 @@
 // điều khoản khuyến mại. Dùng làm nội dung để dán vào ô "Link Điều khoản"
 // ở các trang quản lý khuyến mại (Hệ 1/Đăng ký/Doanh số).
 //
-// Chuỗi cửa hàng lấy THẬT từ danh sách nhà hàng trong hệ thống (useRestaurants)
+// Chuỗi cửa hàng lấy THẬT từ danh sách cửa hàng trong hệ thống (useRestaurants)
 // — KHÔNG hardcode số lượng chi nhánh. Trước đây từng có câu "Bún bò Huế 65
 // có 10 cơ sở tại Hà Nội" bị xoá (xem OrderingPartners.tsx) vì không xác
 // thực được — tránh lặp lại bằng cách hiện đúng dữ liệu thật, tự cập nhật
@@ -29,8 +29,8 @@ const TERMS: string[] = [
   "Mỗi đơn hàng chỉ áp dụng tối đa 1 phiếu giảm giá. Khuyến mại theo khung giờ và phiếu giảm giá có thể cộng dồn với nhau.",
   "Mỗi chương trình có giới hạn số lượt/ngày (tổng và theo từng khách hàng). Khi đạt giới hạn, khuyến mại tự động ngừng áp dụng cho các đơn tiếp theo trong ngày.",
   "Phiếu giảm giá không quy đổi thành tiền mặt, không áp dụng cho đơn đã đặt trước khi phiếu được phát hành.",
-  "Quán có quyền điều chỉnh hoặc chấm dứt chương trình khuyến mại bất kỳ lúc nào mà không cần báo trước, đối với các chương trình chưa có khách hàng sử dụng.",
-  "Quyết định của quán về các tranh chấp liên quan đến khuyến mại là quyết định cuối cùng.",
+  "Cửa hàng có quyền điều chỉnh hoặc chấm dứt chương trình khuyến mại bất kỳ lúc nào mà không cần báo trước, đối với các chương trình chưa có khách hàng sử dụng.",
+  "Quyết định của cửa hàng về các tranh chấp liên quan đến khuyến mại là quyết định cuối cùng.",
 ];
 
 export default function GioiThieu() {
@@ -50,7 +50,7 @@ export default function GioiThieu() {
     },
     {
       icon: Globe,
-      label: "Đặt món online",
+      label: "Đặt hàng online",
       value: site,
       href: site ? `https://${site}` : undefined,
     },
@@ -74,15 +74,15 @@ export default function GioiThieu() {
           Về chúng tôi
         </p>
         <h2 className="mb-2 font-display text-lg font-bold leading-snug text-foreground">
-          {tenant?.name ?? "Quán của chúng tôi"}
+          {tenant?.name ?? "Cửa hàng của chúng tôi"}
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Đặt món online qua Tôi Đặt Món: chọn món, tự gọi tài xế hoặc ghé quán
-          nhận món, thanh toán chuyển khoản QR.
+          Đặt hàng online qua AnaShop: chọn sản phẩm, tự gọi tài xế hoặc ghé cửa
+          hàng nhận sản phẩm, thanh toán chuyển khoản QR.
         </p>
       </div>
 
-      {/* Thông tin doanh nghiệp — của đúng quán (khai ở trang Đối tác) */}
+      {/* Thông tin doanh nghiệp — của đúng cửa hàng (khai ở trang Đối tác) */}
       <div className="mt-6" data-ocid="gioi_thieu.business_info">
         <h3 className="mb-3 flex items-center gap-1.5 font-display text-base font-bold text-foreground">
           <Building2 className="h-4 w-4 text-primary" aria-hidden="true" />

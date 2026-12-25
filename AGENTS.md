@@ -10,13 +10,13 @@
 - Full data isolation between partners
 - Central admin creates partners
 - Vietnamese language UI
-- Một hệ màu thương hiệu duy nhất: đỏ gạch #9A3426 và xanh lime #BACF50
+- Một hệ màu thương hiệu duy nhất: xanh dương AnaSystem #2563EB, navy #1E3A5F, nhấn xanh nhạt #DBEAFE (AnaShop — một lựa chọn của AnaSystem)
 - Kiểu chữ Plus Jakarta Sans và Space Grotesk, không dùng chữ có chân
 - Giữ nguyên mọi tính năng, dữ liệu, đường dẫn và nội dung tiếng Việt
 
 ## Accepted Requirements
 
-- Một hệ màu thương hiệu duy nhất cho mọi khu vực: đỏ gạch #9A3426 và xanh lime #BACF50
+- Một hệ màu thương hiệu duy nhất cho mọi khu vực: xanh dương AnaSystem #2563EB, navy #1E3A5F, nhấn xanh nhạt #DBEAFE (AnaShop — một lựa chọn của AnaSystem)
 - Thống nhất kiểu chữ Plus Jakarta Sans và Space Grotesk, không còn chữ có chân; bo góc, đổ bóng, khoảng cách dùng chung
 - Nút, thẻ, công tắc, ô nhập, thanh điều hướng dưới cùng hình dạng ở trang khách, trang chủ nền tảng, /quan-ly, /san và admin
 - Thay 'Đang tải…' bằng khung chờ (skeleton); màn hình đăng nhập, không có quyền, trống, lỗi dùng chung một mẫu
@@ -49,9 +49,11 @@
 - The draft canister has no menu/restaurant rows for the default partner bunbohue65, so the ordering page shows its empty state on the draft — a data condition, not a rendering bug.
 - Partner console phase 2: sold-out is per restaurant (soldOutItems key "tenantId|itemId|restaurantId", "" = all; listSoldOutTodayAt / setItemSoldOutAt), menu order is stored per tenant (menuOrder, applied in listMenus/getMenu/getMenuForRestaurant), owner recovery code stores only SHA-256 of the normalized 12-char code (recoverOwnerDevice), and partner change requests (bank/legal/brand/counterPlan) are applied by the admin page via existing admin APIs before decideChangeRequest marks them approved.
 - Partner console phase 3: per-restaurant hours/pause live in restaurantOps (mixins/restaurant-ops-api.mo; hasHours=false falls back to tenant StoreHours; pausedUntil 0 = until reopened); isStoreOpen moved there and means "tenant not paused and any visible restaurant open"; VPS create.js checks isRestaurantOpen for online orders. DeviceRole gained #restaurantManager (migration 20261016) and every role logs into /quan-ly (ROLE_TABS in PartnerConsole.tsx); /driver, /counter, /enterprise/management show MovedToConsole. Frontend maps keyed by DeviceRole must be Record<string,…> so new binding variants still compile.
-- Unified design system: index.css :root holds the single brick red + lime brand; legacy theme classes (.bbh-order-theme, .bbh-enterprise-theme, .tdm-theme) now inherit root tokens; --brand-* tokens wrap oklch(var(--x)) and tenantBrandStyle returns {} so partner brandColor no longer overrides the palette.
+- Unified design system: index.css :root holds the single AnaShop brand (AnaSystem blue #2563EB + navy; light-blue accent); legacy theme classes (.bbh-order-theme, .bbh-enterprise-theme, .tdm-theme) now inherit root tokens; --brand-* tokens wrap oklch(var(--x)) and tenantBrandStyle returns {} so partner brandColor no longer overrides the palette.
 - Shared UI: components/Skeletons.tsx (Skeleton, SkeletonLines, SkeletonCard, SkeletonList, SkeletonGrid, SkeletonTable, PageSkeleton) and components/AppStates.tsx StateScreen (variant signin|forbidden|empty|error|notFound|warning) replace inline loading text and gate screens; ErrorBoundary sits outside RouterProvider so its actions must be onClick.
-- --bbh-gold was remapped to lime; never use text-[oklch(var(--bbh-gold))] for text on white. foreground/card/background/border tokens have no <alpha-value>, so bg-card/95 or bg-foreground/90 break.
+- --bbh-gold was remapped to light blue (accent); never use text-[oklch(var(--bbh-gold))] for text on white. foreground/card/background/border tokens have no <alpha-value>, so bg-card/95 or bg-foreground/90 break.
 - Fixed bars: shared .bottom-nav is z-40 with safe-area; .fixed-bar sets bottom-0, lift it above the mobile nav with max-md:!bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom))]; mobile sheets inside main need z-50. index.html viewport has viewport-fit=cover.
 - Run frontend tests with npx vitest run --environment jsdom inside src/frontend; plain vitest fails with document/localStorage undefined.
 - ActivationCodeForm.tsx (~line 121) still shows a visible 'Dang tai' placeholder on its restaurant select.
+
+- 2026-12: Rebranded Tôi Đặt Món → AnaShop for all goods (not only food). Wording: sản phẩm/cửa hàng/đặt hàng. Data keys (category "Món chính"/"Món phụ", route paths, backend field names) were kept unchanged on purpose. Platform domain lives in lib/tenant.ts PARTNER_ROOT_DOMAIN (shop.anasys.vn); legacy toidatmon.vn/.com still resolve; REDIRECT_LEGACY_DOMAIN flips apex redirect once DNS is ready. api.toidatmon.vn (VPS worker) unchanged.

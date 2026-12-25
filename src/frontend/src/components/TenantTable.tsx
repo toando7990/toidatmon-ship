@@ -1,6 +1,6 @@
 // Bảng đối tác (tenant) — admin trung tâm.
 // Cột: ĐỐI TÁC (pháp nhân: tên pháp lý, loại hình, MST) · thương hiệu (logo,
-// tên, tên miền) · số nhà hàng · liên hệ của đối tác · trạng thái · thao tác.
+// tên, tên miền) · số cửa hàng · liên hệ của đối tác · trạng thái · thao tác.
 // Responsive: card list trên mobile, table trên md+.
 // UI tiếng Việt.
 
@@ -15,7 +15,7 @@ import { Building2, Eye, EyeOff, Pencil, Store } from "lucide-react";
 
 interface TenantTableProps {
   tenants: Tenant[];
-  /** Hồ sơ đối tác + số nhà hàng theo tenantId. */
+  /** Hồ sơ đối tác + số cửa hàng theo tenantId. */
   directory?: Map<string, PartnerEntry>;
   loading?: boolean;
   /** Đang đổi trạng thái cho tenantId nào (optional UX). */
@@ -150,7 +150,7 @@ export function TenantTable({
             Chưa có đối tác
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Thêm đối tác đầu tiên để cấp trang đặt món và không gian dữ liệu
+            Thêm đối tác đầu tiên để cấp trang đặt hàng và không gian dữ liệu
             riêng.
           </p>
         </div>
@@ -233,7 +233,7 @@ export function TenantTable({
                   Thương hiệu
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
-                  Nhà hàng
+                  Cửa hàng
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
                   Liên hệ

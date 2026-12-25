@@ -14,7 +14,7 @@ const d = (open: boolean, a = 480, b = 1320): DayHours => ({
   closeMin: BigInt(b),
 });
 
-describe("giờ nhận đơn + tạm nghỉ từng nhà hàng", () => {
+describe("giờ nhận đơn + tạm nghỉ từng cửa hàng", () => {
   it("đổi giờ ⇄ phút", () => {
     expect(minToHm(480n)).toBe("08:00");
     expect(minToHm(1320)).toBe("22:00");

@@ -103,7 +103,7 @@ actor Main {
   // đối tác mặc định 'bunbohue65' cho toàn bộ dữ liệu cũ.
   let tenants : TenantTypes.TenantStore;
 
-  // Đơn đăng ký làm đối tác (quán tự gửi, admin trung tâm duyệt). key =
+  // Đơn đăng ký làm đối tác (cửa hàng tự gửi, admin trung tâm duyệt). key =
   // applicationId. Supplied by migrations/20261005_000000.mo.
   let partnerApplications : PartnerApplicationTypes.ApplicationStore;
 
@@ -118,10 +118,10 @@ actor Main {
   let counterPlanUntil : PlatformParamsTypes.CounterPlanUntilStore;
   let counterPayments : PlatformParamsTypes.CounterPaymentStore;
   let kitchenNotes : PartnerConsoleTypes.KitchenNoteStore;
-  // Nhóm món dùng chung toàn nền tảng — supplied by migrations/20261011_000000.mo.
+  // Nhóm sản phẩm dùng chung toàn nền tảng — supplied by migrations/20261011_000000.mo.
   let dishGroups : DishGroupTypes.GroupStore;
   let dishGroupAssignments : DishGroupTypes.AssignmentStore;
-  // Thiết bị cấp sàn + món ẩn khỏi trang chủ — supplied by migrations/20261012_000000.mo.
+  // Thiết bị cấp sàn + sản phẩm ẩn khỏi trang chủ — supplied by migrations/20261012_000000.mo.
   let platformDevices : PlatformDeviceTypes.DeviceStore;
   let platformActivations : PlatformDeviceTypes.ActivationStore;
   let homeHidden : PlatformDeviceTypes.HiddenStore;
@@ -133,7 +133,7 @@ actor Main {
   let menuOrder : PartnerSelfTypes.MenuOrderStore;
   let ownerRecovery : PartnerSelfTypes.RecoveryStore;
   let changeRequests : PartnerSelfTypes.ChangeRequestStore;
-  // Giai đoạn 3: giờ nhận đơn + tạm nghỉ từng nhà hàng — migrations/20261016_000000.mo.
+  // Giai đoạn 3: giờ nhận đơn + tạm nghỉ từng cửa hàng — migrations/20261016_000000.mo.
   let restaurantOps : RestaurantOpsTypes.OpsStore;
 
   // Email OTP verification state — keyed by lower-cased email address. Supplied

@@ -1,7 +1,7 @@
 // lib/geo.ts — tính khoảng cách 2 điểm (công thức Haversine) và tìm nhà
 // hàng gần nhất theo địa chỉ nhận hàng của khách (Phần 3/6 tái cấu trúc
-// đặt món từ xa — khách không còn tự chọn nhà hàng, app tự chọn nhà hàng
-// gần nhất). Chỉ dùng để CHỌN nhà hàng ở phía trình duyệt — khoảng cách
+// đặt hàng từ xa — khách không còn tự chọn cửa hàng, app tự chọn cửa hàng
+// gần nhất). Chỉ dùng để CHỌN cửa hàng ở phía trình duyệt — khoảng cách
 // đường chim bay này KHÔNG dùng cho phí ship/thời gian giao (việc đó do
 // Lalamove "Get Quotation" tự tính theo đường đi thật, xem Phần 4).
 
@@ -36,7 +36,7 @@ interface HasCoordinates {
 // Chưa nhập toạ độ (giá trị mặc định cũ khi thêm field lat/lng — xem
 // Phần 1/6) — loại khỏi phép tính, không được coi là "gần nhất" một
 // cách sai lệch vì toạ độ 0,0 (ngoài khơi Tây Phi) không phải vị trí
-// thật của nhà hàng nào cả.
+// thật của cửa hàng nào cả.
 function hasValidCoordinates(r: HasCoordinates): boolean {
   return !(r.lat === 0 && r.lng === 0);
 }

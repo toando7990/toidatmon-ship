@@ -133,7 +133,7 @@ function signTingeeRequest(timestamp, body, secret = CLIENT_SECRET) {
 // Build headers cho request: dùng CÙNG một timestamp cho cả header và signature.
 // ------------------------------------------------------------
 // creds: { clientId, secret } của tài khoản Tingee RIÊNG của đối tác (đơn tại
-// quầy, tiền về thẳng quán). Không truyền = tài khoản Tingee của Tôi Đặt Món.
+// quầy, tiền về thẳng cửa hàng). Không truyền = tài khoản Tingee của AnaShop.
 function buildHeaders(body, creds) {
   const timestamp = getTingeeTimestamp();
   return {

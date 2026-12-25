@@ -174,7 +174,7 @@ mixin (
   };
 
   // Công khai — khách hàng (chưa xác thực email lần nào) xem để biết
-  // chương trình chào mừng đang có, hiển thị ở trang đặt món (Giai đoạn
+  // chương trình chào mừng đang có, hiển thị ở trang đặt hàng (Giai đoạn
   // "hiện KM đăng ký cho khách mới"). Cùng quy ước getCurrentPromotion()/
   // getCurrentSalesPromo() — không yêu cầu quyền admin, chỉ trả CHƯƠNG
   // TRÌNH ĐANG CÒN HIỆU LỰC (active + trong khoảng ngày) CỦA ĐỐI TÁC, null

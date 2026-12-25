@@ -1,4 +1,4 @@
-// TopItemsChart — biểu đồ thanh ngang xếp hạng món bán chạy nhất.
+// TopItemsChart — biểu đồ thanh ngang xếp hạng sản phẩm bán chạy nhất.
 // Nguồn: AnalyticsResponse.topItems (top 10 theo số lượng bán trong range).
 
 import { cn } from "@/lib/utils";
@@ -30,7 +30,7 @@ export function TopItemsChart({ data, testId }: TopItemsChartProps) {
         data-ocid={testId ?? "top_items_chart.empty_state"}
         className="flex h-[200px] items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground"
       >
-        Chưa có dữ liệu món ăn.
+        Chưa có dữ liệu sản phẩm.
       </div>
     );
   }
@@ -42,7 +42,7 @@ export function TopItemsChart({ data, testId }: TopItemsChartProps) {
       data-ocid={testId ?? "top_items_chart"}
       className="flex flex-col gap-3"
       role="img"
-      aria-label="Biểu đồ món bán chạy nhất"
+      aria-label="Biểu đồ sản phẩm bán chạy nhất"
     >
       {data.map((row, i) => {
         const pct = maxQuantity <= 0 ? 0 : (row.quantity / maxQuantity) * 100;

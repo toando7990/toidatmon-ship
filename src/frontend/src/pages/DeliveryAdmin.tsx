@@ -1,4 +1,4 @@
-// DeliveryAdmin — /admin/giao-hang (admin Tôi Đặt Món): cài đặt giao hàng 2
+// DeliveryAdmin — /admin/giao-hang (admin AnaShop): cài đặt giao hàng 2
 // hãng Lalamove + Ahamove dùng TÀI KHOẢN CHUNG của sàn cho mọi đối tác —
 // chọn hãng (tự động / xoay vòng / ưu tiên 1 hãng), số phút chuyển hãng,
 // tình trạng kết nối + webhook + thống kê 7 ngày (VPS lib/delivery.js).
@@ -19,7 +19,7 @@ export default function DeliveryAdmin() {
         </h1>
       </header>
       <p className="mb-5 text-sm text-muted-foreground">
-        Lalamove và Ahamove dùng chung tài khoản của Tôi Đặt Món cho mọi quán.
+        Lalamove và Ahamove dùng chung tài khoản của AnaShop cho mọi cửa hàng.
         Hệ thống tự báo giá, chọn hãng, và chuyển sang hãng kia khi quá lâu chưa
         có tài xế hoặc hãng huỷ đơn.
       </p>

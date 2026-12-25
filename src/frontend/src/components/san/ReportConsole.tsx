@@ -1,5 +1,5 @@
 // ReportConsole — máy sàn "Báo cáo sàn" (chỉ xem): doanh số toàn sàn, số
-// đơn, quán có đơn, theo ngày, top quán, món bán chạy, giao hàng theo hãng
+// đơn, cửa hàng có đơn, theo ngày, top cửa hàng, sản phẩm bán chạy, giao hàng theo hãng
 // (VPS routes/platform-report.js). Dùng được trên màn hình TV (tự làm mới 5 phút).
 
 import { formatVnd } from "@/lib/platform-feed";
@@ -88,7 +88,7 @@ export function ReportConsole({ auth }: { auth: string }) {
         { v: formatVnd(r.totals.revenue), l: "Doanh số (đơn đã thanh toán)" },
         { v: String(r.totals.paidOrders), l: "Đơn đã thanh toán" },
         { v: formatVnd(r.totals.avgOrder), l: "Giá trị TB / đơn" },
-        { v: String(r.totals.activeTenants), l: "Quán có đơn" },
+        { v: String(r.totals.activeTenants), l: "Cửa hàng có đơn" },
         { v: String(r.totals.cancelled), l: "Đơn huỷ" },
         { v: `${r.totals.onlineShare}%`, l: "Đơn online" },
       ]
@@ -157,7 +157,7 @@ export function ReportConsole({ auth }: { auth: string }) {
               </ol>
             </section>
             <section className="rounded-2xl border bg-card p-3.5">
-              <h3 className="mb-2 font-extrabold">Món bán chạy</h3>
+              <h3 className="mb-2 font-extrabold">Sản phẩm bán chạy</h3>
               <ol className="flex flex-col gap-1.5 text-sm">
                 {r.bestSellers.map((b, i) => (
                   <li key={`${b.tenantId}|${b.itemId}`} className="flex gap-2">

@@ -13,10 +13,10 @@ import Types "../types/partner-finance";
 import VoucherTypes "../types/voucher";
 
 // Tài chính của ĐỐI TÁC: tài khoản nhận tiền đối soát (1 tài khoản / đối tác,
-// dùng chung cho mọi quán của đối tác) + khuyến mại chung do sàn tài trợ.
+// dùng chung cho mọi cửa hàng của đối tác) + khuyến mại chung do sàn tài trợ.
 //   - Admin: nhập/sửa tài khoản, đánh dấu chương trình KM do sàn tài trợ.
 //   - Máy sàn Kế toán: xem tài khoản mọi đối tác (để chuyển tiền).
-//   - Máy Chủ quán của đối tác: xem tài khoản của chính mình.
+//   - Máy Chủ cửa hàng của đối tác: xem tài khoản của chính mình.
 mixin (
   accessControlState : AccessControl.AccessControlState,
   partnerBanks : Types.BankStore,
@@ -33,7 +33,7 @@ mixin (
 
   /// Admin: nhập / sửa tài khoản nhận tiền của đối tác. 1 tài khoản dùng cho
   /// CẢ đối soát (sàn chuyển tiền) VÀ chuyển khoản tại quầy (khách quét QR ở
-  /// bất kỳ nhà hàng nào của đối tác → tiền về tài khoản đối tác).
+  /// bất kỳ cửa hàng nào của đối tác → tiền về tài khoản đối tác).
   /// bankBin: mã BIN VietQR của ngân hàng; counterQr: dùng cho QR tại quầy.
   public shared ({ caller }) func setPartnerBank(
     tenantId : Common.TenantId,
@@ -97,7 +97,7 @@ mixin (
     #ok(partnerBanks.entries().toArray());
   };
 
-  /// Tài khoản của 1 đối tác: admin, Kế toán sàn, máy Chủ quán hoặc Kế toán của đối tác đó.
+  /// Tài khoản của 1 đối tác: admin, Kế toán sàn, máy Chủ cửa hàng hoặc Kế toán của đối tác đó.
   public query ({ caller }) func getPartnerBank(tenantId : Common.TenantId, credential : Text) : async ?Types.PartnerBank {
     let ok = financeIsAdmin(caller) or PlatformLib.hasRole(platformDevices, credential, [#accounting]) or PartnerConsoleLib.isOwner(devices, deviceAuth, credential, tenantId) or DevicesLib.deviceHasRole(devices, deviceAuth, credential, tenantId, #accounting);
     if (not ok) return null;

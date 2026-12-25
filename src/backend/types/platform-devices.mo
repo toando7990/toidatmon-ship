@@ -1,6 +1,6 @@
 import Map "mo:core/Map";
 
-// Thiết bị cấp sàn (máy của nhân viên Tôi Đặt Món, không thuộc quán nào).
+// Thiết bị cấp sàn (máy của nhân viên AnaShop, không thuộc cửa hàng nào).
 // Mỗi máy kích hoạt bằng mã dùng 1 lần do admin tạo; máy giữ khoá ngẫu nhiên,
 // canister chỉ lưu SHA-256(khoá). Máy gửi "deviceId~khoá" khi gọi API.
 module {
@@ -48,7 +48,7 @@ module {
   public type DeviceStore = Map.Map<Text, PlatformDevice>;
   public type ActivationStore = Map.Map<Text, PlatformActivation>;
 
-  /// Món bị ẩn khỏi trang chủ Tôi Đặt Món (Kiểm duyệt nội dung).
+  /// Sản phẩm bị ẩn khỏi trang chủ AnaShop (Kiểm duyệt nội dung).
   /// Khoá "tenantId|itemId".
   public type HiddenItem = {
     reason : Text;

@@ -1,9 +1,9 @@
 // ============================================================
 // routes/best-sellers.js — GET /platform/best-sellers
 // ============================================================
-// Xếp hạng món bán chạy cho trang chủ Tôi Đặt Món (mục 6). Đếm SỐ PHẦN đã
+// Xếp hạng sản phẩm bán chạy cho trang chủ AnaShop (mục 6). Đếm SỐ PHẦN đã
 // bán (order_items.quantity) của đơn ĐÃ THANH TOÁN trong N ngày gần nhất,
-// gộp theo (đối tác, món). Chỉ trả số liệu tổng — không có thông tin khách,
+// gộp theo (đối tác, sản phẩm). Chỉ trả số liệu tổng — không có thông tin khách,
 // nên để công khai. Nhớ kết quả 10 phút (trang chủ gọi nhiều).
 //
 // Query: days (1–30, mặc định 7), limit (1–200, mặc định 100),

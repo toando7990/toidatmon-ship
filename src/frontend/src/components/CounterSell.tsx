@@ -1,13 +1,13 @@
 // CounterSell — màn "Bán quầy" trong trang quản lý của đối tác (/quan-ly).
-// Thiết kế đã duyệt: điện thoại = lưới món 3 cột + thanh "Thanh toán" + giỏ
-// trượt lên; máy tính bảng / máy quầy = lưới món bên trái, giỏ cố định bên phải.
+// Thiết kế đã duyệt: điện thoại = lưới sản phẩm 3 cột + thanh "Thanh toán" + giỏ
+// trượt lên; máy tính bảng / máy quầy = lưới sản phẩm bên trái, giỏ cố định bên phải.
 //
-// Luồng: chạm món → chọn Ăn tại quán / Mang về (+ ghi chú bếp) → Chuyển khoản
+// Luồng: chạm sản phẩm → chọn Dùng tại chỗ / Mang về (+ ghi chú chuẩn bị) → Chuyển khoản
 // QR (tiền về tự xác nhận) hoặc Tiền mặt (máy tính tiền thối, nhân viên bấm
-// "Đã thu tiền") → in phiếu bếp → Đơn mới. "Khách trả sau" để đơn ở tab Đơn,
-// thu tiền mặt sau (ăn tại quán trả khi về).
+// "Đã thu tiền") → in phiếu chuẩn bị hàng → Đơn mới. "Khách trả sau" để đơn ở tab Đơn,
+// thu tiền mặt sau (dùng tại chỗ trả khi về).
 //
-// Giá món: giá riêng của chi nhánh (useMenuForRestaurant — giá tại quầy khác
+// Giá sản phẩm: giá riêng của chi nhánh (useMenuForRestaurant — giá tại quầy khác
 // giá online được). Không tính phí theo đơn tại quầy. VPS kiểm máy + gói quầy.
 
 import { type MenuItem, type Order, PaymentStatus } from "@/backend";
@@ -63,7 +63,7 @@ import {
   Minus,
   Plus,
   Search,
-  UtensilsCrossed,
+  ShoppingBag,
   X,
 } from "lucide-react";
 import { QRCodeCanvas } from "qrcode.react";
@@ -86,7 +86,7 @@ interface Props {
   restaurantId: string;
 }
 
-/** Đường dẫn gốc của quán ("/ten-quan" khi chạy dạng toidatmon.vn/ten-quan). */
+/** Đường dẫn gốc của cửa hàng ("/ten-quan" khi chạy dạng toidatmon.vn/ten-quan). */
 function basePath(): string {
   const p = window.location.pathname;
   const i = p.indexOf("/quan-ly");
@@ -97,7 +97,7 @@ function sleep(ms: number) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-// ---------- Ô món ----------
+// ---------- Ô sản phẩm ----------
 
 function Tile({
   item,
@@ -176,7 +176,7 @@ function CartPanel({
             onClick={onClose}
             className="min-h-[44px] rounded-md px-3 text-sm font-bold text-primary transition-smooth hover:bg-primary/10 focus-ring"
           >
-            Chọn thêm món
+            Chọn thêm sản phẩm
           </button>
         ) : (
           lines.length > 0 && (
@@ -194,7 +194,7 @@ function CartPanel({
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
         {lines.length === 0 && (
           <p className="py-8 text-center text-muted-foreground">
-            Chạm vào món để thêm
+            Chạm vào sản phẩm để thêm
           </p>
         )}
         {lines.map((l) => (
@@ -233,7 +233,7 @@ function CartPanel({
 
       <div className="grid grid-cols-2 gap-2">
         {[
-          { v: true, label: "Ăn tại quán" },
+          { v: true, label: "Dùng tại chỗ" },
           { v: false, label: "Mang về" },
         ].map((o) => (
           <button
@@ -256,14 +256,14 @@ function CartPanel({
         value={note}
         maxLength={200}
         onChange={(e) => onNote(e.target.value)}
-        placeholder="Ghi chú cho bếp (không bắt buộc)"
-        aria-label="Ghi chú cho bếp"
+        placeholder="Ghi chú chuẩn bị hàng (không bắt buộc)"
+        aria-label="Ghi chú chuẩn bị hàng"
         className="h-11 rounded-md border border-input bg-background px-3 text-[15px] focus-ring"
       />
 
       <dl className="flex flex-col gap-1 text-[15px]">
         <div className="flex justify-between">
-          <dt className="text-muted-foreground">Tiền món</dt>
+          <dt className="text-muted-foreground">Tiền hàng</dt>
           <dd className="num">{formatVnd(subtotal)}</dd>
         </div>
         {discount > 0 && (
@@ -281,7 +281,9 @@ function CartPanel({
         <button
           type="button"
           disabled={busy || lines.length === 0 || !qrEnabled}
-          title={qrEnabled ? undefined : "Quán chưa cài tài khoản nhận tiền"}
+          title={
+            qrEnabled ? undefined : "Cửa hàng chưa cài tài khoản nhận tiền"
+          }
           onClick={() => onPay("qr")}
           data-ocid="counter_sell.pay_qr"
           className={cn(
@@ -304,7 +306,7 @@ function CartPanel({
       </div>
       {!qrEnabled && (
         <p className="text-center text-xs text-muted-foreground">
-          Quán chưa cài tài khoản nhận chuyển khoản — chỉ thu tiền mặt.
+          Cửa hàng chưa cài tài khoản nhận chuyển khoản — chỉ thu tiền mặt.
         </p>
       )}
     </div>
@@ -329,7 +331,7 @@ export function CounterSell({
     promotion?.enabledCounter ? promotion : null,
   );
 
-  // Tài khoản nhận tiền QR tại quầy (tiền về thẳng quán). Chưa cài → chỉ
+  // Tài khoản nhận tiền QR tại quầy (tiền về thẳng cửa hàng). Chưa cài → chỉ
   // thu tiền mặt.
   // 'tingee' = QR tự xác nhận; 'bank' = QR ngân hàng, xác nhận bằng ảnh.
   const modeQ = useQuery({
@@ -450,7 +452,7 @@ export function CounterSell({
       res.orderId,
       dineIn,
       note,
-    ).catch(() => toast.warning("Chưa lưu được ghi chú bếp"));
+    ).catch(() => toast.warning("Chưa lưu được ghi chú chuẩn bị"));
     const p = { orderId: res.orderId, amount };
     setPlaced(p);
     return p;
@@ -511,8 +513,8 @@ export function CounterSell({
     };
   }, [step, placed, actor, device.deviceId, tenantId]);
 
-  // Quán chưa có Tingee: xác nhận bằng ảnh màn hình chuyển khoản của khách
-  // (VPS đọc ảnh, khớp số tiền + số tài khoản quán + giờ giao dịch).
+  // Cửa hàng chưa có Tingee: xác nhận bằng ảnh màn hình chuyển khoản của khách
+  // (VPS đọc ảnh, khớp số tiền + số tài khoản cửa hàng + giờ giao dịch).
   async function confirmPhoto(file: File) {
     if (!placed) return;
     setPhotoBusy(true);
@@ -550,7 +552,7 @@ export function CounterSell({
     }
   }
 
-  // In phiếu bếp tự động khi xong (nếu máy in đã nối).
+  // In phiếu chuẩn bị hàng tự động khi xong (nếu máy in đã nối).
   useEffect(() => {
     if (step === "done" && isPrinterConnected()) void printTicket();
   }, [step]);
@@ -732,7 +734,7 @@ export function CounterSell({
             </span>
             <p className="num text-3xl font-bold">Đã thu {formatVnd(total)}</p>
             <p className="text-[15px] text-muted-foreground">
-              Đơn #{code} · {dineIn ? "Ăn tại quán" : "Mang về"}
+              Đơn #{code} · {dineIn ? "Dùng tại chỗ" : "Mang về"}
               {paidBy === "cash" && givenValue > total
                 ? ` · trả lại ${formatVnd(change)}`
                 : ""}
@@ -758,7 +760,7 @@ export function CounterSell({
               onClick={printTicket}
               className="btn btn-outline btn-lg w-full"
             >
-              In phiếu bếp
+              In phiếu chuẩn bị hàng
             </button>
             <button
               type="button"
@@ -787,7 +789,7 @@ export function CounterSell({
     );
   }
 
-  // ---------- Chọn món ----------
+  // ---------- Chọn sản phẩm ----------
 
   const promoLine =
     countdown.kind === "active" && promotion
@@ -835,8 +837,8 @@ export function CounterSell({
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Tìm món, vd: bbh"
-              aria-label="Tìm món"
+              placeholder="Tìm sản phẩm, vd: bbh"
+              aria-label="Tìm sản phẩm"
               className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none"
               data-ocid="counter_sell.search_input"
             />
@@ -883,7 +885,7 @@ export function CounterSell({
             aria-busy="true"
             data-ocid="counter_sell.loading_state"
           >
-            <span className="sr-only">Đang tải món…</span>
+            <span className="sr-only">Đang tải sản phẩm…</span>
             {TILE_SKELETONS.map((id) => (
               <div
                 key={id}
@@ -900,9 +902,11 @@ export function CounterSell({
           <StateScreen
             variant="empty"
             layout="inline"
-            icon={query ? Search : UtensilsCrossed}
+            icon={query ? Search : ShoppingBag}
             title={
-              query ? "Không thấy món phù hợp." : "Chưa có món nào đang bán."
+              query
+                ? "Không thấy sản phẩm phù hợp."
+                : "Chưa có sản phẩm nào đang bán."
             }
             ocid="counter_sell.empty_state"
           />
@@ -942,7 +946,7 @@ export function CounterSell({
             style={{ height: "calc(var(--fixed-bar-h) - 1rem)" }}
           >
             <span className="num min-w-0 truncate font-semibold">
-              {count} món · {formatVnd(subtotal - discount)}
+              {count} sản phẩm · {formatVnd(subtotal - discount)}
             </span>
             <span className="shrink-0 font-display text-lg font-bold">
               Thanh toán

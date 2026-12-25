@@ -1,5 +1,5 @@
 // Tab "Báo cáo" của trang quản lý đối tác (Chủ đối tác): doanh thu theo khoảng
-// ngày, so với kỳ trước, theo ngày / nhà hàng / hình thức thanh toán, món bán
+// ngày, so với kỳ trước, theo ngày / cửa hàng / hình thức thanh toán, sản phẩm bán
 // chạy, giờ cao điểm, xuất Excel. Số liệu: VPS /partner/report (chỉ đơn của
 // đối tác này; đơn đã thanh toán, không tính đơn huỷ).
 
@@ -196,10 +196,10 @@ export function ReportTab({ ctx }: { ctx: Ctx }) {
           <select
             value={restaurantId}
             onChange={(e) => setRestaurantId(e.target.value)}
-            aria-label="Nhà hàng"
+            aria-label="Cửa hàng"
             className="h-11 flex-1 bg-transparent text-[15px] font-bold"
           >
-            <option value="">Tất cả nhà hàng ({rests.length})</option>
+            <option value="">Tất cả cửa hàng ({rests.length})</option>
             {rests.map((x) => (
               <option key={x.restaurantId} value={x.restaurantId}>
                 {x.name}
@@ -288,11 +288,11 @@ export function ReportTab({ ctx }: { ctx: Ctx }) {
 
           {!restaurantId && d.byRestaurant.length > 0 && (
             <Card>
-              <h2 className="text-base font-extrabold">Theo nhà hàng</h2>
+              <h2 className="text-base font-extrabold">Theo cửa hàng</h2>
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b text-left text-xs text-muted-foreground">
-                    <th className="py-1.5 font-bold">Nhà hàng</th>
+                    <th className="py-1.5 font-bold">Cửa hàng</th>
                     <th className="py-1.5 text-right font-bold">Đơn</th>
                     <th className="py-1.5 text-right font-bold">Doanh thu</th>
                   </tr>
@@ -350,7 +350,7 @@ export function ReportTab({ ctx }: { ctx: Ctx }) {
 
           {d.topItems.length > 0 && (
             <Card>
-              <h2 className="text-base font-extrabold">Món bán chạy</h2>
+              <h2 className="text-base font-extrabold">Sản phẩm bán chạy</h2>
               <ol className="flex flex-col">
                 {d.topItems.slice(0, 5).map((it, i) => (
                   <li

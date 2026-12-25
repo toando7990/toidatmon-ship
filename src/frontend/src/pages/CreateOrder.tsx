@@ -1,18 +1,18 @@
 // CreateOrder page — Đặt hàng.
 // Flow: chọn địa chỉ nhận hàng (BẮT BUỘC, từ danh sách đã lưu — xem
-//       DeliveryAddressSelector.tsx) → app tự chọn nhà hàng gần nhất
-//       (lib/geo.ts) → chọn món (MenuPicker) → hồ sơ khách hàng (tự điền
+//       DeliveryAddressSelector.tsx) → app tự chọn cửa hàng gần nhất
+//       (lib/geo.ts) → chọn sản phẩm (MenuPicker) → hồ sơ khách hàng (tự điền
 //       từ "Thông tin của bạn", xem Profile.tsx — không nhập lại trong giỏ)
 //       → đặt đơn (VPS /order/create).
 // Theme: bọc trong .bbh-order-theme (nay dùng chung token thương hiệu đỏ gạch / lime, xem index.css).
 // UI tiếng Việt. Mobile-first.
 //
-// TÁI CẤU TRÚC (Phần 3/6): trước đây khách tự chọn nhà hàng (dropdown) và
+// TÁI CẤU TRÚC (Phần 3/6): trước đây khách tự chọn cửa hàng (dropdown) và
 // tự đặt tài xế bằng app ngoài (không qua hệ thống này) nên KHÔNG cần
 // nhập địa chỉ giao hàng/tính phí ship. Giờ app tự động đặt tài xế
 // (Lalamove — Phần 4-6), cần địa chỉ nhận hàng THẬT của khách để tính
 // khoảng cách/phí ship/thời gian giao — BẮT BUỘC chọn 1 địa chỉ đã lưu
-// trước khi đặt món. Tổng tiền hiển thị = giá hàng (đã gồm VAT) + phí
+// trước khi đặt hàng. Tổng tiền hiển thị = giá hàng (đã gồm VAT) + phí
 // ship (Phần 4, hiện chưa tính — chỉ hiện giá hàng).
 //
 // Chỉ tạo đơn qua POST /order/create (VPS worker) — KHÔNG tạo QR tại thời điểm
@@ -74,10 +74,10 @@ import {
   Loader2,
   Receipt,
   RefreshCw,
+  ShoppingBag,
   ShoppingCart,
   Sparkles,
   User,
-  UtensilsCrossed,
   X,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -105,8 +105,8 @@ const EMPTY_CUSTOMER: CustomerFormValues = {
   receiverEmail: "",
 };
 
-// Ảnh thu nhỏ cho từng dòng trong giỏ hàng — giúp khách nhận diện món nhanh
-// hơn khi xem lại giỏ trước khi đặt. Món dụng cụ (không có ảnh) hiện icon mặc định.
+// Ảnh thu nhỏ cho từng dòng trong giỏ hàng — giúp khách nhận diện sản phẩm nhanh
+// hơn khi xem lại giỏ trước khi đặt. Sản phẩm dụng cụ (không có ảnh) hiện icon mặc định.
 // Ảnh lấy RIÊNG qua getItemImage(itemId) — item.image từ danh sách menu luôn
 // rỗng (tránh vượt giới hạn kích thước phản hồi IC 3MB).
 function CartLineThumbnail({ item }: { item: MenuItem }) {
@@ -134,7 +134,7 @@ function CartLineThumbnail({ item }: { item: MenuItem }) {
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-          <UtensilsCrossed className="h-4 w-4" aria-hidden="true" />
+          <ShoppingBag className="h-4 w-4" aria-hidden="true" />
         </div>
       )}
     </div>
@@ -147,8 +147,8 @@ export default function CreateOrder() {
   // gắn đúng đối tác phía VPS (xem lib/vps-client.ts).
   const tenantId = useTenantId();
   const { data: restaurants, isLoading: restaurantsLoading } = useRestaurants();
-  // Chỉ hiện nhà hàng ĐANG BẬT hiển thị (admin tự ẩn/hiện ở
-  // /admin/restaurants) trong dropdown chọn nhà hàng — PHÁT HIỆN khi điều
+  // Chỉ hiện cửa hàng ĐANG BẬT hiển thị (admin tự ẩn/hiện ở
+  // /admin/restaurants) trong dropdown chọn cửa hàng — PHÁT HIỆN khi điều
   // tra báo lỗi "bật/tắt hiển thị không có tác dụng": trước đây dropdown
   // này truyền THẲNG mảng restaurants chưa lọc, khiến nút ẩn/hiện của
   // admin hoàn toàn không có tác dụng gì với khách hàng (dù đã ẩn, khách
@@ -158,7 +158,7 @@ export default function CreateOrder() {
   // vỡ giao diện.
   const visibleRestaurants = (restaurants ?? []).filter((r) => r.visible);
   // A1: trạng thái mở/đóng cửa hàng (toàn cục). data===false → cửa hàng đang
-  // đóng → chặn đặt đơn và hiện màn hình chờ thay vì cho phép chọn món.
+  // đóng → chặn đặt đơn và hiện màn hình chờ thay vì cho phép chọn sản phẩm.
   const { data: storeOpen } = useIsStoreOpen();
   const storeClosed = storeOpen === false;
   const { data: storeHours } = useGetStoreHours();
@@ -171,7 +171,7 @@ export default function CreateOrder() {
 
   const [restaurantId, setRestaurantId] = useState<string>("");
   // Địa chỉ nhận hàng khách đã chọn (BẮT BUỘC — Phần 3/6 tái cấu trúc đặt
-  // món từ xa) — quyết định nhà hàng gần nhất VÀ được dùng làm cusAddress
+  // sản phẩm từ xa) — quyết định cửa hàng gần nhất VÀ được dùng làm cusAddress
   // khi submit thay vì khách gõ tay như trước.
   const [verifiedEmail] = useState<string | null>(() => {
     const v = getVerifiedEmail();
@@ -187,20 +187,20 @@ export default function CreateOrder() {
   const identityEmail = verifiedEmail ?? guestEmail;
   const [selectedAddress, setSelectedAddress] =
     useState<CustomerAddress | null>(null);
-  // Nhà hàng yêu thích của khách (Profile.tsx) — "" nếu chưa chọn. Ưu
-  // tiên chọn nhà hàng này khi đặt món từ xa, thay cho tự động chọn gần
-  // nhất — chỉ áp dụng nếu nhà hàng đó vẫn đang hiển thị (visible=true),
+  // Cửa hàng yêu thích của khách (Profile.tsx) — "" nếu chưa chọn. Ưu
+  // tiên chọn cửa hàng này khi đặt hàng từ xa, thay cho tự động chọn gần
+  // nhất — chỉ áp dụng nếu cửa hàng đó vẫn đang hiển thị (visible=true),
   // xem logic selectedRestaurant bên dưới.
   const [favoriteRestaurantId, setFavoriteRestaurantId] = useState("");
-  // Menu dùng chung cho toàn bộ chuỗi nhà hàng — hiện ngay từ đầu, không phụ thuộc
-  // vào việc đã chọn nhà hàng hay chưa. Chỉ chặn ở bước THÊM MÓN (xem handleQuantityChange).
+  // Menu dùng chung cho toàn bộ chuỗi cửa hàng — hiện ngay từ đầu, không phụ thuộc
+  // vào việc đã chọn cửa hàng hay chưa. Chỉ chặn ở bước THÊM SẢN PHẨM (xem handleQuantityChange).
   const {
     data: menuAll,
     isLoading: menuLoading,
     isError: menuError,
     refetch: refetchMenu,
   } = useMenus();
-  // Ẩn món chủ quán/nhân viên báo "Hết hôm nay" (trang /quan-ly).
+  // Ẩn sản phẩm chủ cửa hàng/nhân viên báo "Hết hôm nay" (trang /quan-ly).
   const { data: soldOutToday } = useSoldOutToday(restaurantId);
   const menu = useMemo(() => {
     if (!menuAll || !soldOutToday?.length) return menuAll;
@@ -212,8 +212,8 @@ export default function CreateOrder() {
   const [submitting, setSubmitting] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
 
-  // Giỏ chuyển từ trang chủ nhiều quán (PlatformHome) sang quán này: nạp
-  // một lần khi đã có thực đơn, chỉ giữ món còn bán, rồi mở giỏ để thanh toán.
+  // Giỏ chuyển từ trang chủ nhiều cửa hàng (PlatformHome) sang cửa hàng này: nạp
+  // một lần khi đã có danh mục sản phẩm, chỉ giữ sản phẩm còn bán, rồi mở giỏ để thanh toán.
   const currentTenant = useTenant().tenant;
   const tenantSlug = currentTenant?.slug ?? "";
   const handoffDone = useRef(false);
@@ -231,10 +231,10 @@ export default function CreateOrder() {
     if (Object.keys(next).length === 0) return;
     setCart(next);
     setCartOpen(true);
-    toast.success("Đã chuyển giỏ hàng — chọn địa chỉ nhận rồi đặt món.");
+    toast.success("Đã chuyển giỏ hàng — chọn địa chỉ nhận rồi đặt hàng.");
   }, [tenantSlug, menu]);
 
-  // Gợi ý gọi thêm — hiện 1 lần khi khách thêm món đầu tiên vào giỏ.
+  // Gợi ý gọi thêm — hiện 1 lần khi khách thêm sản phẩm đầu tiên vào giỏ.
   const [upsellItems, setUpsellItems] = useState<MenuItem[]>([]);
 
   const selectedRestaurant: Restaurant | undefined = restaurants?.find(
@@ -248,15 +248,15 @@ export default function CreateOrder() {
       .map((m) => ({ item: m, quantity: cart[m.itemId] }));
   }, [menu, cart]);
 
-  // A1: Món dụng cụ 'Dụng cụ đựng đồ ăn' (danh mục 'Khác') là món thật trong
-  // menu, được thêm tự động vào giỏ như món hàng bình thường (KHÔNG gọi là phí).
+  // A1: Sản phẩm dụng cụ 'Dụng cụ đựng đồ ăn' (danh mục 'Khác') là sản phẩm thật trong
+  // menu, được thêm tự động vào giỏ như sản phẩm hàng bình thường (KHÔNG gọi là phí).
   // Đây là trạng thái DERIVED — tính lại mỗi khi giỏ thay đổi, không persist riêng.
-  //   - mainDishLines: các dòng món chính (category === 'Món chính').
-  //   - utensilQty = tổng số lượng món chính trong giỏ.
-  //   - utensilLine: nếu món dụng cụ tồn tại trong menu VÀ utensilQty > 0 thì thêm
+  //   - mainDishLines: các dòng sản phẩm chính (category === 'Món chính').
+  //   - utensilQty = tổng số lượng sản phẩm chính trong giỏ.
+  //   - utensilLine: nếu sản phẩm dụng cụ tồn tại trong menu VÀ utensilQty > 0 thì thêm
   //     như một dòng bình thường { item, quantity: utensilQty }.
-  // Khi xoá hết món chính → utensilQty = 0 → dòng dụng cụ tự biến mất.
-  // Khi giảm số lượng món chính → utensilQty giảm theo.
+  // Khi xoá hết hàng chính → utensilQty = 0 → dòng dụng cụ tự biến mất.
+  // Khi giảm số lượng sản phẩm chính → utensilQty giảm theo.
   const mainDishLines = useMemo(
     () => cartLines.filter((l) => l.item.category === "Món chính"),
     [cartLines],
@@ -280,7 +280,7 @@ export default function CreateOrder() {
     return { item: utensilItem, quantity: utensilQty };
   }, [utensilItem, utensilQty]);
 
-  // Các dòng hiển thị trong giỏ (và gửi lên VPS): món đã chọn + dòng dụng cụ.
+  // Các dòng hiển thị trong giỏ (và gửi lên VPS): sản phẩm đã chọn + dòng dụng cụ.
   const displayCartLines = useMemo(() => {
     if (!utensilLine) return cartLines;
     return [...cartLines, utensilLine];
@@ -308,13 +308,13 @@ export default function CreateOrder() {
     customer.cusName.trim() && customer.cusPhone.trim(),
   );
   // useCallback: giữ tham chiếu hàm ổn định giữa các lần render để MenuPicker/
-  // MenuCard (React.memo) không phải re-render toàn bộ danh sách món mỗi khi
+  // MenuCard (React.memo) không phải re-render toàn bộ danh sách sản phẩm mỗi khi
   // component cha render lại (ví dụ khi gõ vào ô thông tin khách hàng).
   const handleQuantityChange = useCallback(
     (itemId: string, delta: number) => {
-      // Chưa chọn nhà hàng → chặn thêm món, nhắc khách chọn nhà hàng trước (bước 1).
+      // Chưa chọn cửa hàng → chặn thêm sản phẩm, nhắc khách chọn cửa hàng trước (bước 1).
       if (delta > 0 && !restaurantId) {
-        toast.error("Vui lòng chọn nhà hàng trước khi thêm món.");
+        toast.error("Vui lòng chọn cửa hàng trước khi thêm sản phẩm.");
         document
           .querySelector('[data-ocid="create_order.restaurant_card"]')
           ?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -331,8 +331,8 @@ export default function CreateOrder() {
         return copy;
       });
 
-      // Mỗi lần thêm MÓN CHÍNH mới (chưa có trong giỏ trước đó) → gợi ý món phụ.
-      // Lặp lại cho từng món chính khác nhau, không giới hạn 1 lần/phiên.
+      // Mỗi lần thêm SẢN PHẨM CHÍNH mới (chưa có trong giỏ trước đó) → gợi ý sản phẩm phụ.
+      // Lặp lại cho từng sản phẩm chính khác nhau, không giới hạn 1 lần/phiên.
       if (delta > 0 && prevQty === 0 && menu) {
         const addedItem = menu.find((m) => m.itemId === itemId);
         if (addedItem?.category === "Món chính") {
@@ -385,10 +385,10 @@ export default function CreateOrder() {
     };
   }, [identityEmail]);
 
-  // App tự chọn nhà hàng gần nhất theo địa chỉ nhận hàng khách đã chọn —
-  // khách KHÔNG còn tự chọn nhà hàng (bỏ handleRestaurantChange cũ, vốn
+  // App tự chọn cửa hàng gần nhất theo địa chỉ nhận hàng khách đã chọn —
+  // khách KHÔNG còn tự chọn cửa hàng (bỏ handleRestaurantChange cũ, vốn
   // chỉ dùng khi RestaurantSelect còn là dropdown cho khách chọn tay).
-  // Giai đoạn 3: bỏ qua nhà hàng đang tạm nghỉ / ngoài giờ khi tự chọn.
+  // Giai đoạn 3: bỏ qua cửa hàng đang tạm nghỉ / ngoài giờ khi tự chọn.
   const { data: statusMap } = useRestaurantStatusMap();
   const acceptsOrders = (r: Restaurant) => {
     const st = statusMap?.get(r.restaurantId);
@@ -401,8 +401,8 @@ export default function CreateOrder() {
   const nearestAny = selectedAddress
     ? findNearest(visibleRestaurants, selectedAddress.lat, selectedAddress.lng)
     : null;
-  // Nhà hàng yêu thích ƯU TIÊN hơn nhà hàng gần nhất — chỉ áp dụng khi
-  // nhà hàng đó vẫn đang hiển thị (không bị ẩn/xoá sau khi khách chọn
+  // Cửa hàng yêu thích ƯU TIÊN hơn cửa hàng gần nhất — chỉ áp dụng khi
+  // cửa hàng đó vẫn đang hiển thị (không bị ẩn/xoá sau khi khách chọn
   // làm yêu thích). Không hợp lệ (đã ẩn, hoặc chưa chọn) → dùng lại nhà
   // hàng gần nhất như hành vi cũ.
   const favoriteAny = favoriteRestaurantId
@@ -412,7 +412,7 @@ export default function CreateOrder() {
     : null;
   const favoriteRestaurant =
     favoriteAny && acceptsOrders(favoriteAny) ? favoriteAny : null;
-  // Nhà hàng khách thường đặt (yêu thích / gần nhất) đang không nhận đơn.
+  // Cửa hàng khách thường đặt (yêu thích / gần nhất) đang không nhận đơn.
   const skipped =
     favoriteAny && !favoriteRestaurant
       ? favoriteAny
@@ -421,37 +421,37 @@ export default function CreateOrder() {
         : null;
   const closedNotice = skipped
     ? `${skipped.name}: ${statusText(statusMap?.get(skipped.restaurantId)).toLowerCase()}${
-        nearestRestaurant ? " — đơn này do nhà hàng đang mở gần nhất làm" : ""
+        nearestRestaurant ? " — đơn này do cửa hàng đang mở gần nhất làm" : ""
       }`
     : null;
   const orderRestaurant = favoriteRestaurant ?? nearestRestaurant;
-  // Nhà hàng gần nhất khác nhà hàng yêu thích đang chọn — hiển thị gợi ý
+  // Cửa hàng gần nhất khác cửa hàng yêu thích đang chọn — hiển thị gợi ý
   // đổi cho khách biết có lựa chọn khác gần hơn (không tự động đổi).
   const nearestIsDifferentFromFavorite =
     !!favoriteRestaurant &&
     !!nearestRestaurant &&
     nearestRestaurant.restaurantId !== favoriteRestaurant.restaurantId;
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: chỉ cần chạy lại khi id nhà hàng đã chọn đổi, không cần theo dõi cả object
+  // biome-ignore lint/correctness/useExhaustiveDependencies: chỉ cần chạy lại khi id cửa hàng đã chọn đổi, không cần theo dõi cả object
   useEffect(() => {
     if (orderRestaurant && orderRestaurant.restaurantId !== restaurantId) {
       setRestaurantId(orderRestaurant.restaurantId);
-      // Đổi nhà hàng (VD khách đổi địa chỉ sang khu vực khác) → xoá giỏ
-      // hàng cũ, cùng hành vi đã có khi khách tự đổi nhà hàng trước đây.
+      // Đổi cửa hàng (VD khách đổi địa chỉ sang khu vực khác) → xoá giỏ
+      // hàng cũ, cùng hành vi đã có khi khách tự đổi cửa hàng trước đây.
       setCart({});
       setUpsellItems([]);
     }
   }, [orderRestaurant?.restaurantId]);
 
   // Phí ship + thời gian giao dự kiến — gọi Lalamove "Get Quotation" qua
-  // VPS (POST /quote). CHỈ gọi khi đổi nhà hàng/địa chỉ (Kế hoạch A) —
-  // KHÔNG gọi lại khi khách chỉ thêm/bớt món, vì phí ship/thời gian giao
-  // chỉ phụ thuộc khoảng cách 2 điểm, không phụ thuộc số món trong giỏ.
+  // VPS (POST /quote). CHỈ gọi khi đổi cửa hàng/địa chỉ (Kế hoạch A) —
+  // KHÔNG gọi lại khi khách chỉ thêm/bớt sản phẩm, vì phí ship/thời gian giao
+  // chỉ phụ thuộc khoảng cách 2 điểm, không phụ thuộc số sản phẩm trong giỏ.
   // Dùng hasItems (boolean) làm dependency thay vì cả mảng displayCartLines
-  // — mảng đổi reference mỗi lần đổi SỐ LƯỢNG món (dù restaurantId/địa chỉ
+  // — mảng đổi reference mỗi lần đổi SỐ LƯỢNG sản phẩm (dù restaurantId/địa chỉ
   // không đổi), còn boolean chỉ đổi giá trị khi giỏ hàng chuyển trạng thái
-  // rỗng ⇄ có món — đúng ý "tính ngay khi có địa chỉ + nhà hàng hợp lệ lần
-  // đầu, và tính lại khi có thay đổi địa chỉ + nhà hàng hợp lệ lần sau".
+  // rỗng ⇄ có sản phẩm — đúng ý "tính ngay khi có địa chỉ + cửa hàng hợp lệ lần
+  // đầu, và tính lại khi có thay đổi địa chỉ + cửa hàng hợp lệ lần sau".
   const [shipQuote, setShipQuote] = useState<{
     shippingFee: number;
     estimatedDeliveryMinutes: number;
@@ -471,9 +471,9 @@ export default function CreateOrder() {
   // biome-ignore lint/correctness/useExhaustiveDependencies: orderRestaurant là object mới mỗi lần render — chỉ cần theo dõi id/address cụ thể + hasItemsInCart (boolean) ở dependency list bên dưới
   useEffect(() => {
     if (!orderRestaurant || !selectedAddress || !hasItemsInCart) {
-      // Giỏ hàng tạm thời rỗng (khách vừa xoá hết món) mà nhà hàng/địa chỉ
+      // Giỏ hàng tạm thời rỗng (khách vừa xoá hết hàng) mà cửa hàng/địa chỉ
       // không đổi — giữ nguyên kết quả cũ thay vì xoá, đỡ phải tính lại
-      // ngay khi khách thêm món trở lại (vẫn cùng 2 điểm, số vẫn đúng).
+      // ngay khi khách thêm sản phẩm trở lại (vẫn cùng 2 điểm, số vẫn đúng).
       if (!orderRestaurant || !selectedAddress) setShipQuote(null);
       return;
     }
@@ -536,21 +536,21 @@ export default function CreateOrder() {
       toast.error('Vui lòng hoàn thành "Thông tin của bạn" trước khi đặt đơn.');
       return;
     }
-    // BẮT BUỘC chọn địa chỉ nhận hàng (Phần 3/6 tái cấu trúc đặt món từ
+    // BẮT BUỘC chọn địa chỉ nhận hàng (Phần 3/6 tái cấu trúc đặt hàng từ
     // xa) — không còn cho khách gõ tay/bỏ trống như trước.
     if (!selectedAddress) {
       toast.error("Vui lòng chọn địa chỉ nhận hàng trước khi đặt đơn.");
       return;
     }
     if (!restaurantId || cartLines.length === 0) {
-      toast.error("Vui lòng chọn nhà hàng và ít nhất một món.");
+      toast.error("Vui lòng chọn cửa hàng và ít nhất một sản phẩm.");
       return;
     }
-    // A1: Đơn chỉ hợp lệ khi giỏ có ít nhất 1 món chính. Nếu không có món chính
-    // (chỉ còn món dụng cụ hoặc giỏ trống) thì chặn đặt đơn với thông báo thân
+    // A1: Đơn chỉ hợp lệ khi giỏ có ít nhất 1 sản phẩm chính. Nếu không có sản phẩm chính
+    // (chỉ còn sản phẩm dụng cụ hoặc giỏ trống) thì chặn đặt đơn với thông báo thân
     // thiện bằng tiếng Việt — không hiện mã lỗi kỹ thuật.
     if (mainDishLines.length === 0) {
-      toast.error("Vui lòng chọn ít nhất một món chính để đặt đơn.");
+      toast.error("Vui lòng chọn ít nhất một sản phẩm chính để đặt đơn.");
       return;
     }
 
@@ -559,8 +559,8 @@ export default function CreateOrder() {
       // Lấy lại báo giá Lalamove MỚI NHẤT ngay trước khi tạo đơn thật —
       // BUG THẬT NGHIÊM TRỌNG đã sửa: quotation Lalamove chỉ có hiệu lực
       // khoảng 5 phút kể từ lúc gọi. Từ Kế hoạch A (chỉ gọi /quote 1 lần
-      // khi đổi địa chỉ/nhà hàng, KHÔNG gọi lại khi chọn món), nếu khách
-      // dành nhiều thời gian chọn món/điền thông tin trước khi bấm đặt
+      // khi đổi địa chỉ/cửa hàng, KHÔNG gọi lại khi chọn sản phẩm), nếu khách
+      // dành nhiều thời gian chọn sản phẩm/điền thông tin trước khi bấm đặt
       // đơn, shipQuote đang giữ có thể đã hết hạn — placeOrder() ở VPS
       // sẽ thất bại (Lalamove từ chối quotationId hết hạn), khiến tài
       // xế KHÔNG được gọi tự động dù mọi thứ khác đều đúng. Gọi lại
@@ -623,7 +623,7 @@ export default function CreateOrder() {
         // tham khảo/báo cáo, KHÔNG cộng vào amount (QR khách/tài xế
         // thanh toán vẫn chỉ là tiền hàng, xem routes/create.js). Có
         // thể chưa có (VD Lalamove tạm lỗi lúc đặt) — gửi 0/"" khi đó,
-        // VPS tự fallback, không chặn đặt món.
+        // VPS tự fallback, không chặn đặt hàng.
         shippingFee: freshShipQuote?.shippingFee ?? 0,
         ahamoveOrderId: freshShipQuote?.lalamoveQuotationId ?? "",
         lalamovePickupStopId: freshShipQuote?.lalamovePickupStopId,
@@ -653,7 +653,7 @@ export default function CreateOrder() {
       } catch {
         // bỏ qua nếu localStorage không khả dụng
       }
-      // Danh sách đơn dùng chung cho trang chính Tôi Đặt Món (mọi quán).
+      // Danh sách đơn dùng chung cho trang chính AnaShop (mọi cửa hàng).
       if (currentTenant) {
         recordMyOrder({
           orderId: res.orderId,
@@ -725,12 +725,12 @@ export default function CreateOrder() {
         </header>
 
         <div className="flex flex-col gap-6">
-          {/* Chọn nhà hàng + món — không còn bọc trong khung Card (đúng
-              theo bản xem trước đã duyệt: bỏ viền/bóng thừa, để món nằm
-              thẳng trên nền trang, hiện được nhiều món hơn). 1 đường kẻ
+          {/* Chọn cửa hàng + sản phẩm — không còn bọc trong khung Card (đúng
+              theo bản xem trước đã duyệt: bỏ viền/bóng thừa, để sản phẩm nằm
+              thẳng trên nền trang, hiện được nhiều sản phẩm hơn). 1 đường kẻ
               mảnh phân tách nhẹ với phần trên thay cho khung card cũ.
               Hành vi giữ nguyên: menu hiện sẵn ngay từ đầu, không phụ
-              thuộc đã chọn nhà hàng hay chưa — chỉ chặn ở bước THÊM MÓN
+              thuộc đã chọn cửa hàng hay chưa — chỉ chặn ở bước THÊM SẢN PHẨM
               (xem handleQuantityChange). */}
           <div data-ocid="create_order.menu_card">
             <hr className="mb-5 border-border" />
@@ -764,7 +764,7 @@ export default function CreateOrder() {
                 variant="error"
                 layout="inline"
                 className="surface-card"
-                title="Không tải được thực đơn"
+                title="Không tải được danh mục sản phẩm"
                 description="Vui lòng kiểm tra kết nối mạng rồi thử lại."
                 primaryAction={{
                   label: "Thử lại",
@@ -777,11 +777,11 @@ export default function CreateOrder() {
             ) : !menuLoading && !menu?.length ? (
               <StateScreen
                 variant="empty"
-                icon={UtensilsCrossed}
+                icon={ShoppingBag}
                 layout="inline"
                 className="surface-card"
-                title="Chưa có món trong menu"
-                description="Vui lòng chọn nhà hàng khác hoặc quay lại sau."
+                title="Chưa có sản phẩm trong menu"
+                description="Vui lòng chọn cửa hàng khác hoặc quay lại sau."
                 ocid="menu_picker.empty_state"
               />
             ) : (
@@ -871,7 +871,7 @@ export default function CreateOrder() {
                 >
                   <span className="flex flex-col items-start leading-tight">
                     <span className="text-xs font-medium opacity-90">
-                      {itemCount} món
+                      {itemCount} sản phẩm
                     </span>
                     <span className="num text-base font-bold">
                       {formatVnd(totalAmount + (shipQuote?.shippingFee ?? 0))}
@@ -924,7 +924,7 @@ export default function CreateOrder() {
                       </div>
                       {isUtensil ? (
                         // Dòng dụng cụ là trạng thái DERIVED — số lượng tự
-                        // đồng bộ theo món chính, không chỉnh sửa trực tiếp.
+                        // đồng bộ theo sản phẩm chính, không chỉnh sửa trực tiếp.
                         <span className="badge-lime shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold">
                           Tự động
                         </span>
@@ -1185,7 +1185,7 @@ export default function CreateOrder() {
                     // BUG THẬT rất có khả năng là nguyên nhân "không gọi
                     // được tài xế Lalamove" — trước đây nút này KHÔNG chờ
                     // shipQuoteLoading, khách có thể bấm đặt đơn ngay sau
-                    // khi thêm món đầu tiên, TRƯỚC khi /quote (debounce
+                    // khi thêm sản phẩm đầu tiên, TRƯỚC khi /quote (debounce
                     // 500ms + gọi Lalamove thật) kịp trả về kết quả —
                     // lalamovePickupStopId/lalamoveDropStopId khi đó vẫn
                     // rỗng, VPS không đủ điều kiện tự động gọi tài xế

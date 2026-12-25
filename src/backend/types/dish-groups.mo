@@ -1,9 +1,9 @@
 import Map "mo:core/Map";
 
-// Nhóm món dùng chung toàn nền tảng (mục 6) — admin Tôi Đặt Món tạo, trang
-// chủ dùng để gom món của mọi quán theo nhóm (Phở, Bún, Cơm, Đồ uống…).
-// Món tự vào nhóm theo từ khoá (khớp tên món, rồi tới danh mục của quán);
-// admin có thể gán tay từng món khi tự động xếp sai.
+// Nhóm sản phẩm dùng chung toàn nền tảng (mục 6) — admin AnaShop tạo, trang
+// chủ dùng để gom sản phẩm của mọi cửa hàng theo nhóm (Phở, Bún, Cơm, Đồ uống…).
+// Sản phẩm tự vào nhóm theo từ khoá (khớp tên sản phẩm, rồi tới danh mục của cửa hàng);
+// admin có thể gán tay từng sản phẩm khi tự động xếp sai.
 module {
   public type DishGroup = {
     groupId : Text;

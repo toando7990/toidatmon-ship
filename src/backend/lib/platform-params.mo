@@ -91,7 +91,7 @@ module {
     vs.sliceToArray(drop, vs.size());
   };
 
-  /// Các tham số áp dụng cho 1 quán: giá trị riêng (nếu có) ghi đè giá trị chung.
+  /// Các tham số áp dụng cho 1 cửa hàng: giá trị riêng (nếu có) ghi đè giá trị chung.
   public func effectiveFor(store : Types.ParamStore, tenantId : Text) : [Types.EffectiveParam] {
     let now = nowNat();
     let keys = Map.empty<Text, Bool>();

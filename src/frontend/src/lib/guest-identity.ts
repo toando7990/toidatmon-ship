@@ -1,8 +1,8 @@
-// guest-identity — cho phép khách MỚI đặt món từ xa mà KHÔNG cần xác
+// guest-identity — cho phép khách MỚI đặt hàng từ xa mà KHÔNG cần xác
 // thực email qua OTP. Mỗi trình duyệt được cấp 1 email "ngầm định" DUY
 // NHẤT, ngẫu nhiên, lưu trong localStorage (giống cơ chế
 // verification-storage.ts cho email đã xác thực) — dùng làm receiverEmail
-// khi gọi API đặt món, để khách vẫn được hưởng khuyến mại Hệ 1 và có hồ
+// khi gọi API đặt hàng, để khách vẫn được hưởng khuyến mại Hệ 1 và có hồ
 // sơ (tên/SĐT) được lưu lại giữa các lần ghé, KHÔNG lộ email thật.
 //
 // QUAN TRỌNG: đây phải là email DUY NHẤT theo từng trình duyệt, không
@@ -33,7 +33,7 @@ function randomToken(): string {
 }
 
 // Lấy email ngầm định của trình duyệt này — tạo mới và lưu lại nếu đây là
-// lần đầu (chưa từng đặt món hoặc đã xoá dữ liệu trình duyệt).
+// lần đầu (chưa từng đặt hàng hoặc đã xoá dữ liệu trình duyệt).
 export function getOrCreateGuestEmail(): string {
   try {
     const existing = localStorage.getItem(GUEST_EMAIL_KEY);
@@ -84,7 +84,7 @@ function writeGuestAddresses(addresses: GuestAddress[]): void {
   try {
     localStorage.setItem(GUEST_ADDRESSES_KEY, JSON.stringify(addresses));
   } catch {
-    // bỏ qua — best-effort, không chặn luồng đặt món
+    // bỏ qua — best-effort, không chặn luồng đặt hàng
   }
 }
 

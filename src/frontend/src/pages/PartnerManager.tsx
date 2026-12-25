@@ -28,6 +28,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Building2, Plus, X } from "lucide-react";
 import { useState } from "react";
 
+import { PARTNER_ROOT_DOMAIN } from "@/lib/tenant";
 type Mode =
   | { kind: "list" }
   | { kind: "add" }
@@ -139,8 +140,8 @@ export default function PartnerManager() {
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Đối tác là pháp nhân (VD: Công ty Gia Khánh Foods) sở hữu 1 thương
-            hiệu (VD: Bún Bò Huế 65) với 1 hoặc nhiều nhà hàng. Tôi Đặt Món làm
-            việc với đối tác theo thông tin pháp nhân.
+            hiệu (VD: Bún Bò Huế 65) với 1 hoặc nhiều cửa hàng. AnaShop làm việc
+            với đối tác theo thông tin pháp nhân.
           </p>
         </div>
         {mode.kind === "list" && (
@@ -292,8 +293,8 @@ export default function PartnerManager() {
       {mode.kind === "list" && tenants.length > 0 && (
         <p className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
           <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-          Mỗi đối tác có trang đặt món riêng (toidatmon.vn/đường-dẫn) và không
-          gian dữ liệu tách biệt hoàn toàn.
+          Mỗi đối tác có trang đặt hàng riêng ({PARTNER_ROOT_DOMAIN}/đường-dẫn)
+          và không gian dữ liệu tách biệt hoàn toàn.
         </p>
       )}
     </section>

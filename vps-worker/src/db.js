@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS orders (
   ahamove_order_id    TEXT NOT NULL DEFAULT '', -- tái dùng cho Lalamove quotationId (Phần 4/6)
   -- Phần 6/6 — kết quả gọi Lalamove Place Order THẬT (khác quotationId ở
   -- trên): rỗng nghĩa là CHƯA gọi/gọi thất bại (quotation hết hạn, tắt
-  -- LALAMOVE_AUTO_DISPATCH...) — nhà hàng tự đặt tài xế thủ công qua app
+  -- LALAMOVE_AUTO_DISPATCH...) — cửa hàng tự đặt tài xế thủ công qua app
   -- ngoài (phương án dự phòng), không ảnh hưởng gì tới đơn trong hệ thống.
   lalamove_order_id   TEXT NOT NULL DEFAULT '',
   lalamove_driver_id  TEXT NOT NULL DEFAULT '',
@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS orders (
   shared_link         TEXT NOT NULL DEFAULT '',
   invoice_id          TEXT NOT NULL DEFAULT '',
   pdf_url             TEXT NOT NULL DEFAULT '',        -- link PDF hóa đơn từ Bkav (CmdType 816)
-  pickup_code         TEXT NOT NULL DEFAULT '',        -- mã 6 ký tự khách báo tài xế đọc cho quán khi thanh toán
+  pickup_code         TEXT NOT NULL DEFAULT '',        -- mã 6 ký tự khách báo tài xế đọc cho cửa hàng khi thanh toán
   km_program_code     TEXT NOT NULL DEFAULT '',        -- mã chương trình KM đã áp dụng, rỗng nếu không có
   km_program_name     TEXT NOT NULL DEFAULT '',        -- TÊN chương trình KM (VD 'Giờ Vàng') — hiện trên thẻ đơn khách
   km_discount_amount  INTEGER NOT NULL DEFAULT 0,      -- tiền chiết khấu KM (đã gồm VAT, cùng đơn vị với amount)
@@ -96,18 +96,18 @@ CREATE TABLE IF NOT EXISTS customers (
   name        TEXT NOT NULL DEFAULT '',
   phone       TEXT NOT NULL DEFAULT '',
   km_notify_opt_in INTEGER NOT NULL DEFAULT 0, -- 1 = đã đăng ký nhận email nhắc KM Hệ 1 (Giai đoạn 4b)
-  favorite_restaurant_id TEXT NOT NULL DEFAULT '', -- nhà hàng yêu thích — ưu tiên chọn khi đặt món từ xa, thay cho tự động chọn gần nhất
+  favorite_restaurant_id TEXT NOT NULL DEFAULT '', -- cửa hàng yêu thích — ưu tiên chọn khi đặt hàng từ xa, thay cho tự động chọn gần nhất
   created_at  INTEGER NOT NULL,
   updated_at  INTEGER NOT NULL
 );
 
--- Địa chỉ nhận hàng đã lưu — tái cấu trúc đặt món từ xa (Phần 2/6): khách
+-- Địa chỉ nhận hàng đã lưu — tái cấu trúc đặt hàng từ xa (Phần 2/6): khách
 -- PHẢI chọn 1 địa chỉ đã lưu trước khi đặt (không gõ tay địa chỉ mỗi lần
 -- như trước). Khoá theo email ĐÃ XÁC THỰC (cùng cơ chế customers ở trên —
 -- không có tài khoản đăng nhập thật, email OTP là định danh khách duy
 -- nhất). lat/lng bắt buộc — khách tự ghim trên bản đồ (Leaflet/OSM, không
 -- cần geocoding riêng) khi lưu địa chỉ, dùng để gọi Lalamove "Get
--- Quotation" và tính nhà hàng gần nhất (xem routes/quote.js, Phần 3-4).
+-- Quotation" và tính cửa hàng gần nhất (xem routes/quote.js, Phần 3-4).
 CREATE TABLE IF NOT EXISTS customer_addresses (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   email       TEXT NOT NULL,
@@ -261,7 +261,7 @@ function initSchema(db) {
   db.exec("CREATE INDEX IF NOT EXISTS idx_orders_manual_payment_reference ON orders(manual_payment_reference)");
   // pickup_code: mã 6 ký tự (chữ hoa + số, không có 0/O 1/I) sinh lúc tạo
   // đơn. Khách xem trong "Theo dõi đơn", tự báo tài xế bằng ngoài luồng
-  // (gọi điện, nhắn tin...). Tài xế đọc mã này cho nhân viên quán khi đến
+  // (gọi điện, nhắn tin...). Tài xế đọc mã này cho nhân viên cửa hàng khi đến
   // lấy hàng — POST /order/:id/qr yêu cầu khớp mã này trước khi tạo QR
   // Tingee, để nhân viên không tự bấm "Thanh toán" khi tài xế chưa thực sự
   // có mặt. KHÔNG bao giờ trả field này qua listPendingPaymentOrders phía
@@ -331,7 +331,7 @@ function initSchema(db) {
     db.exec("ALTER TABLE orders ADD COLUMN invoice_error TEXT NOT NULL DEFAULT ''");
   }
 
-  // Phần 6/6 tái cấu trúc đặt món từ xa — kết quả gọi Lalamove Place
+  // Phần 6/6 tái cấu trúc đặt hàng từ xa — kết quả gọi Lalamove Place
   // Order thật, nếu DB cũ chưa có.
   if (!colNames.has('lalamove_order_id')) {
     db.exec("ALTER TABLE orders ADD COLUMN lalamove_order_id TEXT NOT NULL DEFAULT ''");
@@ -355,9 +355,9 @@ function initSchema(db) {
     );
   }
 
-  // Nhiều đối tác (Tôi Đặt Món): mỗi đơn thuộc 1 đối tác. Đơn cũ (trước khi
+  // Nhiều đối tác (AnaShop): mỗi đơn thuộc 1 đối tác. Đơn cũ (trước khi
   // VPS biết nhiều đối tác) gán cho đối tác mặc định. is_counter = đơn tại
-  // quầy (chỉ đơn này được máy quán xác nhận tiền mặt).
+  // quầy (chỉ đơn này được máy cửa hàng xác nhận tiền mặt).
   if (!colNames.has('tenant_id')) {
     db.exec("ALTER TABLE orders ADD COLUMN tenant_id TEXT NOT NULL DEFAULT ''");
     db.prepare("UPDATE orders SET tenant_id = ? WHERE tenant_id = ''")
@@ -368,7 +368,7 @@ function initSchema(db) {
     db.exec("UPDATE orders SET is_counter = 1 WHERE cus_name = 'Khách tại quầy'");
   }
   db.exec('CREATE INDEX IF NOT EXISTS idx_orders_tenant_created ON orders (tenant_id, created_at)');
-  // Đối soát / trả tiền cho quán (routes/payouts.js). payout_id: đơn đã nằm
+  // Đối soát / trả tiền cho cửa hàng (routes/payouts.js). payout_id: đơn đã nằm
   // trong 1 phiếu trả — không bị tính lại lần nữa.
   if (!colNames.has('payout_id')) {
     db.exec('ALTER TABLE orders ADD COLUMN payout_id INTEGER');
@@ -379,10 +379,10 @@ function initSchema(db) {
     period_from     INTEGER NOT NULL,
     period_to       INTEGER NOT NULL,
     order_count     INTEGER NOT NULL,
-    collected       INTEGER NOT NULL,  -- tiền Tôi Đặt Món đã thu hộ (chuyển khoản)
-    shop_cash       INTEGER NOT NULL,  -- tiền đơn online quán tự thu (tiền mặt)
+    collected       INTEGER NOT NULL,  -- tiền AnaShop đã thu hộ (chuyển khoản)
+    shop_cash       INTEGER NOT NULL,  -- tiền đơn online cửa hàng tự thu (tiền mặt)
     fee_total       INTEGER NOT NULL,  -- phí đơn online
-    net             INTEGER NOT NULL,  -- collected - fee_total (âm = quán cần nộp)
+    net             INTEGER NOT NULL,  -- collected - fee_total (âm = cửa hàng cần nộp)
     status          TEXT NOT NULL DEFAULT 'pending', -- pending | paid | cancelled
     paid_at         INTEGER,
     paid_ref        TEXT NOT NULL DEFAULT '',
@@ -400,8 +400,8 @@ function initSchema(db) {
     PRIMARY KEY (payout_id, order_id)
   )`);
   db.exec('CREATE INDEX IF NOT EXISTS idx_payouts_tenant ON payouts (tenant_id, created_at)');
-  // Tiền QR về đâu: 'platform' (tài khoản Tôi Đặt Món, mặc định) hoặc
-  // 'partner' (đơn tại quầy — tiền về thẳng tài khoản của quán).
+  // Tiền QR về đâu: 'platform' (tài khoản AnaShop, mặc định) hoặc
+  // 'partner' (đơn tại quầy — tiền về thẳng tài khoản của cửa hàng).
   if (!colNames.has('tingee_merchant_id')) {
     db.exec("ALTER TABLE orders ADD COLUMN tingee_merchant_id TEXT NOT NULL DEFAULT ''");
   }
@@ -544,7 +544,7 @@ function initSchema(db) {
   if (!customerColNames.has('km_notify_opt_in')) {
     db.exec('ALTER TABLE customers ADD COLUMN km_notify_opt_in INTEGER NOT NULL DEFAULT 0');
   }
-  // customers: thêm favorite_restaurant_id (tính năng "Nhà hàng yêu thích")
+  // customers: thêm favorite_restaurant_id (tính năng "Cửa hàng yêu thích")
   // nếu DB cũ chưa có.
   if (!customerColNames.has('favorite_restaurant_id')) {
     db.exec("ALTER TABLE customers ADD COLUMN favorite_restaurant_id TEXT NOT NULL DEFAULT ''");

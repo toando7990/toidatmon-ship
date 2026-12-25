@@ -4,8 +4,8 @@
 // 2 cách vào:
 //   - Máy của đối tác: header X-Device = "deviceId~khoá" (hoặc query
 //     deviceId — cách cũ). VPS hỏi canister máy thuộc đối tác nào, vai trò,
-//     nhà hàng nào (lib/device-guard.js, nhớ 5 phút).
-//   - Admin Tôi Đặt Món ở chế độ "Hỗ trợ đối tác": header X-Admin-Ticket +
+//     cửa hàng nào (lib/device-guard.js, nhớ 5 phút).
+//   - Admin AnaShop ở chế độ "Hỗ trợ đối tác": header X-Admin-Ticket +
 //     tenantId (query hoặc body). Mọi thao tác GHI ở chế độ này được ghi
 //     nhật ký (platform_audit, action "support.*", target = tenantId) và đối
 //     tác xem được.
@@ -13,13 +13,13 @@
 //   role: tenantAdmin | restaurantManager | cashier | driver | accounting
 //         | salesPromoReporting
 //         | support (admin làm thay — quyền như Chủ đối tác)
-//   restaurantId: "" = mọi nhà hàng của đối tác.
+//   restaurantId: "" = mọi cửa hàng của đối tác.
 // ============================================================
 
 const { authorizeDevice, deviceIdOf } = require('./device-guard');
 const { verifyTicket } = require('./admin-ticket');
 
-/** Vai trò xem được MỌI nhà hàng của đối tác. */
+/** Vai trò xem được MỌI cửa hàng của đối tác. */
 const TENANT_WIDE = ['tenantAdmin', 'accounting', 'salesPromoReporting', 'support'];
 
 function credentialOf(req) {
@@ -45,7 +45,7 @@ function requirePartner(roles, opts = {}) {
           role: 'support',
           restaurantId: '',
           support: true,
-          actor: { kind: 'admin', id: admin.principal, role: 'support', name: 'Admin Tôi Đặt Món' },
+          actor: { kind: 'admin', id: admin.principal, role: 'support', name: 'Admin AnaShop' },
         };
         return next();
       }

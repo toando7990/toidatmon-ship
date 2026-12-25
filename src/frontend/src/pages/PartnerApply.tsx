@@ -1,5 +1,5 @@
-// PartnerApply — trang công khai /dang-ky-doi-tac: quán tự đăng ký làm đối tác
-// của Tôi Đặt Món (4 bước), rồi tra cứu trạng thái bằng mã đơn + email.
+// PartnerApply — trang công khai /dang-ky-doi-tac: cửa hàng tự đăng ký làm đối tác
+// của AnaShop (4 bước), rồi tra cứu trạng thái bằng mã đơn + email.
 // Admin trung tâm duyệt ở /admin/partner-applications.
 
 import { TdmLogo, useTdmTheme } from "@/components/TdmLogo";
@@ -38,7 +38,7 @@ import {
 import { type ReactNode, useState } from "react";
 
 const STEPS = [
-  "Thương hiệu & nhà hàng",
+  "Thương hiệu & cửa hàng",
   "Thông tin đối tác",
   "Nhận tiền",
   "Điều khoản",
@@ -182,7 +182,7 @@ function StatusLookup() {
           </p>
           {result.adminNote && (
             <p className="mt-1 text-muted-foreground">
-              Ghi chú từ Tôi Đặt Món: {result.adminNote}
+              Ghi chú từ AnaShop: {result.adminNote}
             </p>
           )}
         </div>
@@ -193,7 +193,7 @@ function StatusLookup() {
 
 export default function PartnerApply() {
   useTdmTheme();
-  usePageTitle("Đăng ký làm đối tác · Tôi Đặt Món");
+  usePageTitle("Đăng ký làm đối tác · AnaShop");
   const { actor } = useCanister();
   const [step, setStep] = useState(0);
   const [d, setD] = useState<ApplicationDraft>(EMPTY_DRAFT);
@@ -257,7 +257,7 @@ export default function PartnerApply() {
               Đã nhận đơn đăng ký
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Tôi Đặt Món sẽ kiểm tra thông tin pháp lý và liên hệ qua{" "}
+              AnaShop sẽ kiểm tra thông tin pháp lý và liên hệ qua{" "}
               <span className="font-medium text-foreground">
                 {d.contactEmail}
               </span>
@@ -273,7 +273,7 @@ export default function PartnerApply() {
               Đăng ký đối tác
             </h1>
             <p className="mt-1 mb-6 text-sm text-muted-foreground">
-              Mất khoảng 5 phút. Thương hiệu của bạn được cấp trang đặt món
+              Mất khoảng 5 phút. Thương hiệu của bạn được cấp trang đặt hàng
               riêng tại{" "}
               <span className="font-medium text-foreground">
                 {partnerPath(d.desiredSlug || "ten-thuong-hieu")}
@@ -294,7 +294,7 @@ export default function PartnerApply() {
               {step === 0 && (
                 <>
                   <p className="rounded-lg bg-muted/50 p-3 text-xs text-muted-foreground">
-                    Thương hiệu là tên khách thấy khi đặt món (VD: Bún Bò Huế
+                    Thương hiệu là tên khách thấy khi đặt hàng (VD: Bún Bò Huế
                     65). Mỗi đối tác có 1 thương hiệu, gồm 1 hoặc nhiều nhà
                     hàng.
                   </p>
@@ -311,8 +311,8 @@ export default function PartnerApply() {
                     />
                   </Field>
                   <Field
-                    label="Đường dẫn trang đặt món"
-                    hint="Chữ thường không dấu, số, dấu gạch ngang. Khách vào trang đặt món bằng địa chỉ này."
+                    label="Đường dẫn trang đặt hàng"
+                    hint="Chữ thường không dấu, số, dấu gạch ngang. Khách vào trang đặt hàng bằng địa chỉ này."
                     error={errors.desiredSlug}
                   >
                     <div className="flex items-center gap-1">
@@ -330,13 +330,13 @@ export default function PartnerApply() {
                     </div>
                   </Field>
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <Field label="Loại món" hint="VD: bún, cơm, trà sữa">
+                    <Field label="Loại sản phẩm" hint="VD: bún, cơm, trà sữa">
                       <Input
                         value={d.cuisine}
                         onChange={(e) => set("cuisine", e.target.value)}
                       />
                     </Field>
-                    <Field label="Số nhà hàng" error={errors.branchCount}>
+                    <Field label="Số cửa hàng" error={errors.branchCount}>
                       <Input
                         inputMode="numeric"
                         value={d.branchCount}
@@ -348,8 +348,8 @@ export default function PartnerApply() {
                     </Field>
                   </div>
                   <Field
-                    label="Địa chỉ nhà hàng chính"
-                    hint="Để Tôi Đặt Món thẩm định. Các nhà hàng khai đầy đủ sau khi được duyệt (trang Chi nhánh)."
+                    label="Địa chỉ cửa hàng chính"
+                    hint="Để AnaShop thẩm định. Các cửa hàng khai đầy đủ sau khi được duyệt (trang Chi nhánh)."
                     error={errors.storeAddress}
                   >
                     <Input
@@ -365,9 +365,8 @@ export default function PartnerApply() {
                 <>
                   <p className="rounded-lg bg-muted/50 p-3 text-xs text-muted-foreground">
                     Đối tác là cá nhân / hộ kinh doanh / doanh nghiệp sở hữu
-                    thương hiệu (VD: Công ty Gia Khánh Foods). Tôi Đặt Món ký
-                    hợp đồng, đối soát, chuyển tiền và liên hệ theo thông tin
-                    này.
+                    thương hiệu (VD: Công ty Gia Khánh Foods). AnaShop ký hợp
+                    đồng, đối soát, chuyển tiền và liên hệ theo thông tin này.
                   </p>
                   <Field label="Loại hình kinh doanh">
                     <div className="grid gap-2 sm:grid-cols-3">
@@ -435,7 +434,7 @@ export default function PartnerApply() {
                   </Field>
                   <Field
                     label="Địa chỉ trụ sở"
-                    hint="Theo giấy đăng ký kinh doanh / đăng ký thuế — không phải địa chỉ nhà hàng."
+                    hint="Theo giấy đăng ký kinh doanh / đăng ký thuế — không phải địa chỉ cửa hàng."
                     error={errors.headOfficeAddress}
                   >
                     <Input
@@ -533,15 +532,15 @@ export default function PartnerApply() {
                     [
                       [
                         "agreedTerms",
-                        "Tôi đồng ý Điều khoản hợp tác với Tôi Đặt Món, gồm phí dịch vụ và quy định về chất lượng món, giá, giờ mở cửa.",
+                        "Tôi đồng ý Điều khoản hợp tác với AnaShop, gồm phí dịch vụ và quy định về chất lượng sản phẩm, giá, giờ mở cửa.",
                       ],
                       [
                         "agreedDataProcessing",
-                        "Tôi đồng ý để Tôi Đặt Món xử lý dữ liệu cá nhân của quán và khách hàng theo Chính sách bảo vệ dữ liệu cá nhân.",
+                        "Tôi đồng ý để AnaShop xử lý dữ liệu cá nhân của cửa hàng và khách hàng theo Chính sách bảo vệ dữ liệu cá nhân.",
                       ],
                       [
                         "agreedTaxWithholding",
-                        "Tôi hiểu Tôi Đặt Món có thể khấu trừ và nộp thay thuế GTGT, TNCN theo quy định đối với doanh thu bán qua nền tảng.",
+                        "Tôi hiểu AnaShop có thể khấu trừ và nộp thay thuế GTGT, TNCN theo quy định đối với doanh thu bán qua nền tảng.",
                       ],
                       [
                         "confirmedAccurate",

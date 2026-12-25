@@ -568,7 +568,7 @@ export function PromotionForm({
 
           <div className="flex flex-col gap-2 rounded-md border border-border bg-secondary/40 p-3">
             <p className="text-xs font-semibold text-muted-foreground">
-              Áp dụng cho kênh đặt món
+              Áp dụng cho kênh đặt hàng
             </p>
             <label className="flex cursor-pointer items-center gap-2 text-sm">
               <input
@@ -578,7 +578,7 @@ export function PromotionForm({
                 className="h-4 w-4 accent-primary"
                 data-ocid="promotion.form.enabled_online_checkbox"
               />
-              Đặt món từ xa (trang /)
+              Đặt hàng từ xa (trang /)
             </label>
             <label className="flex cursor-pointer items-center gap-2 text-sm">
               <input
@@ -588,7 +588,7 @@ export function PromotionForm({
                 className="h-4 w-4 accent-primary"
                 data-ocid="promotion.form.enabled_counter_checkbox"
               />
-              Đặt món tại quầy (trang /counter)
+              Đặt hàng tại quầy (trang /counter)
             </label>
           </div>
         </>

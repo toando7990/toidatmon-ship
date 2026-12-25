@@ -1,9 +1,9 @@
-// DishGroupsAdmin — /admin/nhom-mon (admin Tôi Đặt Món): nhóm món dùng chung
+// DishGroupsAdmin — /admin/nhom-mon (admin AnaShop): nhóm sản phẩm dùng chung
 // cho trang chủ (Phở, Bún, Cơm, Đồ uống…).
-//   1. Danh sách nhóm: tên, từ khoá, thứ tự, bật/tắt, số món đang vào nhóm.
-//   2. Gợi ý nhóm mới: từ những món CHƯA vào nhóm nào (danh mục quán đặt,
-//      1–2 chữ đầu tên món) — bấm là tạo ngay.
-//   3. Xếp món: món chưa có nhóm + tìm món bất kỳ để gán tay khi tự động
+//   1. Danh sách nhóm: tên, từ khoá, thứ tự, bật/tắt, số sản phẩm đang vào nhóm.
+//   2. Gợi ý nhóm mới: từ những sản phẩm CHƯA vào nhóm nào (danh mục cửa hàng đặt,
+//      1–2 chữ đầu tên sản phẩm) — bấm là tạo ngay.
+//   3. Xếp sản phẩm: sản phẩm chưa có nhóm + tìm sản phẩm bất kỳ để gán tay khi tự động
 //      xếp sai. Gán tay lưu ở canister, trang chủ đọc lại sau ≤10 phút.
 
 import { Button } from "@/components/ui/button";
@@ -332,8 +332,8 @@ export default function DishGroupsAdmin({
       if (!d.hidden) {
         reason =
           window.prompt(
-            `Lý do ẩn “${d.name}” khỏi trang chủ (khách vẫn đặt được trong trang của quán):`,
-            "Ảnh / tên món không phù hợp",
+            `Lý do ẩn “${d.name}” khỏi trang chủ (khách vẫn đặt được trong trang của cửa hàng):`,
+            "Ảnh / tên sản phẩm không phù hợp",
           ) ?? "";
         if (!reason.trim()) throw new Error("Đã huỷ");
       }
@@ -386,18 +386,19 @@ export default function DishGroupsAdmin({
       <header className="mb-1 flex items-center gap-2">
         <Layers className="h-6 w-6 text-primary" aria-hidden="true" />
         <h1 className="font-display text-2xl font-bold tracking-tight">
-          Nhóm món chung
+          Nhóm sản phẩm chung
         </h1>
       </header>
       <p className="mb-5 text-sm text-muted-foreground">
-        Nhóm hiện trên trang chủ Tôi Đặt Món. Món của mọi quán tự vào nhóm khi
-        tên món (hoặc danh mục quán đặt) chứa từ khoá; có dấu hay không đều
-        được. Xếp sai thì gán tay ở phần “Xếp món” bên dưới.
+        Nhóm hiện trên trang chủ AnaShop. Sản phẩm của mọi cửa hàng tự vào nhóm
+        khi tên sản phẩm (hoặc danh mục cửa hàng đặt) chứa từ khoá; có dấu hay
+        không đều được. Xếp sai thì gán tay ở phần “Xếp sản phẩm” bên dưới.
       </p>
 
       {ready && !apiReady && (
         <p className="badge-warning mb-4 rounded-lg border px-3 py-2 text-sm">
-          Hệ thống đang cập nhật — chức năng nhóm món có sau lần build kế tiếp.
+          Hệ thống đang cập nhật — chức năng nhóm sản phẩm có sau lần build kế
+          tiếp.
         </p>
       )}
 
@@ -406,7 +407,8 @@ export default function DishGroupsAdmin({
           <h2 className="text-base font-bold">
             Nhóm ({groups.length}) ·{" "}
             <span className="font-normal text-muted-foreground">
-              {dishes.length - unmatched.length}/{dishes.length} món đã có nhóm
+              {dishes.length - unmatched.length}/{dishes.length} sản phẩm đã có
+              nhóm
             </span>
           </h2>
           {!adding && (
@@ -483,7 +485,7 @@ export default function DishGroupsAdmin({
                       >
                         {g.name}{" "}
                         <span className="text-sm font-normal text-muted-foreground">
-                          · {countBy.get(g.groupId) ?? 0} món
+                          · {countBy.get(g.groupId) ?? 0} sản phẩm
                         </span>
                       </p>
                       <div className="mt-1 flex flex-wrap gap-1">
@@ -518,7 +520,7 @@ export default function DishGroupsAdmin({
                       onClick={() => {
                         if (
                           window.confirm(
-                            `Xoá nhóm “${g.name}”? Món gán tay vào nhóm này sẽ về tự động.`,
+                            `Xoá nhóm “${g.name}”? Sản phẩm gán tay vào nhóm này sẽ về tự động.`,
                           )
                         ) {
                           remove.mutate(g.groupId);
@@ -543,7 +545,7 @@ export default function DishGroupsAdmin({
             Gợi ý nhóm mới
           </h2>
           <p className="mb-2 text-xs text-muted-foreground">
-            Từ những món chưa có nhóm. Bấm để tạo nhóm với từ khoá đó.
+            Từ những sản phẩm chưa có nhóm. Bấm để tạo nhóm với từ khoá đó.
           </p>
           <div className="flex flex-wrap gap-2">
             {suggestions.map((s) => (
@@ -565,7 +567,7 @@ export default function DishGroupsAdmin({
                 <Plus className="h-3.5 w-3.5" />
                 {s.name}
                 <span className="font-normal text-muted-foreground">
-                  ({s.count} món)
+                  ({s.count} sản phẩm)
                 </span>
               </button>
             ))}
@@ -574,7 +576,7 @@ export default function DishGroupsAdmin({
       )}
 
       <section data-ocid="dish_groups.assign">
-        <h2 className="mb-2 text-base font-bold">Xếp món</h2>
+        <h2 className="mb-2 text-base font-bold">Xếp sản phẩm</h2>
         <label className="mb-3 flex h-11 items-center gap-2 rounded-lg border bg-background px-3">
           <Search
             className="h-4 w-4 text-muted-foreground"
@@ -583,8 +585,8 @@ export default function DishGroupsAdmin({
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Tìm món hoặc quán để xếp lại nhóm…"
-            aria-label="Tìm món"
+            placeholder="Tìm sản phẩm hoặc cửa hàng để xếp lại nhóm…"
+            aria-label="Tìm sản phẩm"
             className="min-w-0 flex-1 bg-transparent text-sm outline-none"
           />
           {search && (
@@ -601,7 +603,7 @@ export default function DishGroupsAdmin({
           <ul className="divide-y rounded-xl border bg-card px-3">
             {searchHits.length === 0 && (
               <li className="py-3 text-sm text-muted-foreground">
-                Không có món khớp.
+                Không có sản phẩm khớp.
               </li>
             )}
             {searchHits.map((d) => (
@@ -619,7 +621,8 @@ export default function DishGroupsAdmin({
         ) : (
           <>
             <p className="mb-1 text-sm text-muted-foreground">
-              Món chưa có nhóm ({unmatched.length}){loading && " — đang tải…"}
+              Sản phẩm chưa có nhóm ({unmatched.length})
+              {loading && " — đang tải…"}
             </p>
             {unmatched.length > 0 && (
               <ul className="divide-y rounded-xl border bg-card px-3">
@@ -638,7 +641,8 @@ export default function DishGroupsAdmin({
             )}
             {unmatched.length > 50 && (
               <p className="mt-2 text-xs text-muted-foreground">
-                Đang hiện 50 món đầu — tạo thêm nhóm/từ khoá hoặc tìm theo tên.
+                Đang hiện 50 sản phẩm đầu — tạo thêm nhóm/từ khoá hoặc tìm theo
+                tên.
               </p>
             )}
           </>

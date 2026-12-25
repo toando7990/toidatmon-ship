@@ -11,6 +11,7 @@ import { saveConsoleDevice } from "@/lib/partner-console";
 import { MonitorSmartphone, Truck, Wallet } from "lucide-react";
 import { useEffect } from "react";
 
+import { PARTNER_ROOT_DOMAIN } from "@/lib/tenant";
 export interface StoredDevice {
   deviceId: string;
   restaurantId: string;
@@ -87,7 +88,10 @@ export function MovedToConsole({
         description={
           <>
             Từ nay máy Giao nhận, Nhân viên, Kế toán đều dùng chung trang{" "}
-            <b className="text-foreground">toidatmon.vn/{slug}/quan-ly</b>.{" "}
+            <b className="text-foreground">
+              {PARTNER_ROOT_DOMAIN}/{slug}/quan-ly
+            </b>
+            .{" "}
             {stored?.deviceId
               ? `Máy này đã kích hoạt${stored.name ? ` (${stored.name})` : ""} nên không cần nhập lại mã.`
               : "Mở trang Quản lý và nhập mã kích hoạt 6 ký tự do Chủ đối tác cấp."}

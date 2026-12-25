@@ -1,10 +1,10 @@
 // Form thêm/sửa đối tác (tenant) — admin trung tâm. 3 lớp tách bạch:
-//   1. ĐỐI TÁC (pháp nhân) — thông tin Tôi Đặt Món dùng: tên pháp lý, MST,
+//   1. ĐỐI TÁC (pháp nhân) — thông tin AnaShop dùng: tên pháp lý, MST,
 //      loại hình, số ĐKKD, người đại diện, địa chỉ trụ sở, người liên hệ.
 //      Ví dụ: Công ty Gia Khánh Foods.
 //   2. THƯƠNG HIỆU — tên, tên miền, logo, màu (khách thấy). Ví dụ: Bún Bò Huế 65.
-//   3. NHÀ HÀNG / CHI NHÁNH — đối tác tự quản lý ở trang Chi nhánh; sàn
-//      không dùng địa chỉ / SĐT nhà hàng làm thông tin đối tác.
+//   3. CỬA HÀNG / CHI NHÁNH — đối tác tự quản lý ở trang Chi nhánh; sàn
+//      không dùng địa chỉ / SĐT cửa hàng làm thông tin đối tác.
 // Slug = đường dẫn trang thương hiệu (toidatmon.vn/<slug>), validate theo
 // ĐÚNG quy tắc backend (validateSlug):
 // chữ thường [a-z0-9-], không bắt đầu/kết thúc bằng '-', không nằm trong
@@ -45,7 +45,7 @@ interface TenantFormProps {
   /** Khi có giá trị → chế độ sửa; không → chế độ thêm. */
   initial?: Tenant;
   initialProfile?: PartnerProfile;
-  /** Số nhà hàng / chi nhánh của đối tác (chế độ sửa). */
+  /** Số cửa hàng / chi nhánh của đối tác (chế độ sửa). */
   restaurantCount?: number;
   /** Đang submit. */
   submitting?: boolean;
@@ -318,7 +318,7 @@ export function TenantForm({
       <Section
         icon={Landmark}
         title="Đối tác (pháp nhân)"
-        desc="Tôi Đặt Món ký hợp đồng, đối soát, chuyển tiền, thu phí và liên hệ với đối tác — VD: Công ty Gia Khánh Foods."
+        desc="AnaShop ký hợp đồng, đối soát, chuyển tiền, thu phí và liên hệ với đối tác — VD: Công ty Gia Khánh Foods."
         ocid="tenant.form.partner_section"
       >
         <div className="space-y-1.5">
@@ -440,7 +440,7 @@ export function TenantForm({
       <Section
         icon={Palette}
         title="Thương hiệu"
-        desc="Khách hàng thấy thương hiệu khi đặt món — VD: Bún Bò Huế 65. Mỗi đối tác có 1 thương hiệu, 1 đường dẫn."
+        desc="Khách hàng thấy thương hiệu khi đặt hàng — VD: Bún Bò Huế 65. Mỗi đối tác có 1 thương hiệu, 1 đường dẫn."
         ocid="tenant.form.brand_section"
       >
         <div
@@ -519,7 +519,7 @@ export function TenantForm({
             >
               {isEdit
                 ? "Đường dẫn không thể thay đổi sau khi tạo."
-                : `Trang đặt món: ${partnerPath(slugPreview)}`}
+                : `Trang đặt hàng: ${partnerPath(slugPreview)}`}
             </p>
             {errors.slug && (
               <p
@@ -584,7 +584,7 @@ export function TenantForm({
         </div>
       </Section>
 
-      {/* 3. NHÀ HÀNG — đối tác tự quản lý */}
+      {/* 3. CỬA HÀNG — đối tác tự quản lý */}
       <div
         className="flex items-start gap-2.5 rounded-md bg-muted/40 p-3 text-sm"
         data-ocid="tenant.form.restaurants_note"
@@ -594,12 +594,12 @@ export function TenantForm({
           aria-hidden="true"
         />
         <p className="text-muted-foreground">
-          <b className="text-foreground">Nhà hàng / chi nhánh</b>
+          <b className="text-foreground">Cửa hàng / chi nhánh</b>
           {isEdit && restaurantCount !== undefined
-            ? ` (${restaurantCount} nhà hàng)`
+            ? ` (${restaurantCount} cửa hàng)`
             : ""}
-          : địa chỉ, SĐT, toạ độ từng nhà hàng do đối tác quản lý ở trang Chi
-          nhánh. Sàn không dùng thông tin nhà hàng làm thông tin đối tác.
+          : địa chỉ, SĐT, toạ độ từng cửa hàng do đối tác quản lý ở trang Chi
+          nhánh. Sàn không dùng thông tin cửa hàng làm thông tin đối tác.
         </p>
       </div>
 

@@ -100,7 +100,7 @@ export function ImageUpload({
   value,
   onChange,
   disabled = false,
-  label = "Ảnh món",
+  label = "Ảnh sản phẩm",
 }: ImageUploadProps) {
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -185,7 +185,7 @@ export function ImageUpload({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={previewSrc}
-                alt="Xem trước ảnh món"
+                alt="Xem trước ảnh sản phẩm"
                 className="h-full w-full object-cover"
                 data-ocid="image_upload.preview"
               />

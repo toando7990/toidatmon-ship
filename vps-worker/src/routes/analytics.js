@@ -33,7 +33,7 @@ const analyticsGuard = requirePartner(['tenantAdmin', 'accounting', 'salesPromoR
 // next('router') để không chặn các route cùng đường dẫn mount trước đó.
 function legacyAdminOnly(req, res, next) {
   if (verifyTicket(req.get('X-Admin-Ticket'))) return next();
-  return res.status(401).json({ ok: false, error: 'Cần đăng nhập admin Tôi Đặt Món.' });
+  return res.status(401).json({ ok: false, error: 'Cần đăng nhập admin AnaShop.' });
 }
 
 const UTC7_OFFSET_MS = 7 * 60 * 60 * 1000;
@@ -160,8 +160,8 @@ router.get('/analytics', analyticsGuard, (req, res, next) => {
       revenue: r.revenue,
     }));
 
-    // topItems — món bán chạy nhất trong range, gộp từ order_items. CHỈ
-    // tính đơn đã thanh toán (payment_status='paid') — món trong đơn chưa
+    // topItems — sản phẩm bán chạy nhất trong range, gộp từ order_items. CHỈ
+    // tính đơn đã thanh toán (payment_status='paid') — sản phẩm trong đơn chưa
     // thanh toán/huỷ chưa thực sự "bán được", không nên tính vào doanh số
     // bán chạy. Sắp theo số lượng bán, top 10.
     const topItemRows = db.prepare(

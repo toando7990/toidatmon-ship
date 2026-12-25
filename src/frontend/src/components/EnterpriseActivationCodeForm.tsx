@@ -1,6 +1,6 @@
 // EnterpriseActivationCodeForm — form tạo mã kích hoạt CHO 2 VAI TRÒ DOANH
 // NGHIỆP (Kế toán, Báo cáo bán hàng & KM). KHÁC ActivationCodeForm.tsx: form
-// này KHÔNG có "Nhà hàng" — 2 vai trò doanh nghiệp không gắn theo nhà hàng cụ
+// này KHÔNG có "Cửa hàng" — 2 vai trò doanh nghiệp không gắn theo cửa hàng cụ
 // thể nào, số liệu là toàn bộ chuỗi (đã xác nhận: AccountingPage.tsx và
 // SalesPromoReportingPage.tsx chỉ dùng deviceId, không đọc restaurantId của
 // thiết bị). Canister vẫn yêu cầu 1 giá trị restaurantId khi tạo mã (không

@@ -1,4 +1,4 @@
-// Coverage cho guest-identity.ts — nền tảng của luồng đặt món từ xa
+// Coverage cho guest-identity.ts — nền tảng của luồng đặt hàng từ xa
 // KHÔNG cần xác thực email: mỗi trình duyệt phải luôn nhận được 1 email
 // ngầm định DUY NHẤT (không đổi giữa các lần gọi/tải trang), và CRUD địa
 // chỉ cục bộ phải hoạt động độc lập với API máy chủ.

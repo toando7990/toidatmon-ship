@@ -1,5 +1,5 @@
 // Danh bạ đối tác cho các màn hình của sàn: tên pháp lý (đối tác) + thương
-// hiệu + hồ sơ + số nhà hàng. credential: thẻ máy cấp sàn (/san); rỗng = admin.
+// hiệu + hồ sơ + số cửa hàng. credential: thẻ máy cấp sàn (/san); rỗng = admin.
 
 import { useTenants } from "@/hooks/useQueries";
 import { useCanister } from "@/lib/canister";

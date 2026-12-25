@@ -1,8 +1,8 @@
 // OrderProcessFlow — thanh quy trình giao hàng, thay cho tiêu đề "Đặt
-// món". Nêu bật điểm khác biệt của app: không có đội tài xế riêng, khách
-// tự đặt tài xế ngoài, tài xế tới quán trả tiền mặt rồi tự giao.
+// sản phẩm". Nêu bật điểm khác biệt của app: không có đội tài xế riêng, khách
+// tự đặt tài xế ngoài, tài xế tới cửa hàng trả tiền mặt rồi tự giao.
 //
-// Giai đoạn tối ưu hiển thị (theo yêu cầu "hiển thị tối đa món chính"):
+// Giai đoạn tối ưu hiển thị (theo yêu cầu "hiển thị tối đa sản phẩm chính"):
 // MẶC ĐỊNH THU GỌN thành 1 dòng (5 chấm màu + dòng chữ + mũi tên) — khách
 // quen không cần thấy lại quy trình mỗi lần vào trang, khách mới tò mò tự
 // bấm mở ra xem. Mở ra mới hiện đủ 5 bước hoạt hình (chấm chạy dọc đường
@@ -38,9 +38,9 @@ interface FlowStep {
 
 const STEPS: FlowStep[] = [
   { icon: Receipt, label: "Bạn đặt đơn" },
-  { icon: Store, label: "Nhà hàng nhận đơn" },
+  { icon: Store, label: "Cửa hàng nhận đơn" },
   { icon: Phone, label: "Bạn gọi tài xế" },
-  { icon: CreditCard, label: "Tài xế đến quán, trả tiền & nhận hàng" },
+  { icon: CreditCard, label: "Tài xế đến cửa hàng, trả tiền & nhận hàng" },
   { icon: Package, label: "Hàng giao cho bạn" },
 ];
 
@@ -85,7 +85,7 @@ const DELIVERY_SERVICES: {
 
 export function OrderProcessFlow() {
   const [expanded, setExpanded] = useState(false);
-  const shopName = useTenant().tenant?.name ?? "quán";
+  const shopName = useTenant().tenant?.name ?? "cửa hàng";
 
   if (!expanded) {
     return (

@@ -24,7 +24,7 @@ const ROLE_LABELS: Record<string, string> = {
   [DeviceRole.accounting]: "Kế toán",
   [DeviceRole.salesPromoReporting]: "Báo cáo bán hàng & KM",
   [DeviceRole.tenantAdmin]: "Quản trị đối tác",
-  restaurantManager: "Quản lý nhà hàng",
+  restaurantManager: "Quản lý cửa hàng",
 };
 
 function formatTimestamp(ns: bigint): string {
@@ -93,7 +93,7 @@ export function DeviceTable({
           <TableRow className="bg-muted/40">
             <TableHead className="pl-3">Nhân viên</TableHead>
             <TableHead>SĐT</TableHead>
-            <TableHead>Nhà hàng</TableHead>
+            <TableHead>Cửa hàng</TableHead>
             <TableHead>Vai trò</TableHead>
             <TableHead>Kích hoạt lúc</TableHead>
             <TableHead className="text-center">Trạng thái</TableHead>

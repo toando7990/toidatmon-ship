@@ -13,7 +13,7 @@ import TenantLib "../lib/tenant";
 import TenantTypes "../types/tenant";
 import Types "../types/partner-self";
 
-// Giai đoạn 2 trang đối tác: thứ tự món, mã khôi phục Chủ đối tác, yêu cầu
+// Giai đoạn 2 trang đối tác: thứ tự sản phẩm, mã khôi phục Chủ đối tác, yêu cầu
 // thay đổi thông tin quan trọng (sàn duyệt). Xem types/partner-self.mo.
 mixin (
   accessControlState : AccessControl.AccessControlState,
@@ -41,9 +41,9 @@ mixin (
     };
   };
 
-  // ---------------- Thứ tự món ----------------
+  // ---------------- Thứ tự sản phẩm ----------------
 
-  /// Chủ đối tác: lưu thứ tự món hiện cho khách (itemId lạ / của đối tác
+  /// Chủ đối tác: lưu thứ tự sản phẩm hiện cho khách (itemId lạ / của đối tác
   /// khác bị bỏ qua). Áp dụng cho listMenus / getMenu / getMenuForRestaurant.
   public shared ({ caller }) func setMenuOrder(
     tenantId : Common.TenantId,
@@ -51,9 +51,9 @@ mixin (
     itemIds : [Text],
   ) : async Result.Result<(), Text> {
     if (not (selfIsAdmin(caller) or selfIsOwner(credential, tenantId))) {
-      return #err("Chỉ Chủ đối tác được sắp xếp món");
+      return #err("Chỉ Chủ đối tác được sắp xếp sản phẩm");
     };
-    if (itemIds.size() > 2000) return #err("Quá nhiều món");
+    if (itemIds.size() > 2000) return #err("Quá nhiều sản phẩm");
     let kept = itemIds.filter(
       func(id : Text) : Bool {
         switch (menus.get(id)) {
@@ -176,7 +176,7 @@ mixin (
       status = #pending;
       adminNote = "";
       createdAt = now;
-      createdBy = if (admin) "Tôi Đặt Món (hỗ trợ)" else selfDeviceName(credential);
+      createdBy = if (admin) "AnaShop (hỗ trợ)" else selfDeviceName(credential);
       decidedAt = 0;
     };
     changeRequests.add(requestId, r);

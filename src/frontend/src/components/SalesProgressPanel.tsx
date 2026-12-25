@@ -1,5 +1,5 @@
 // SalesProgressPanel — thanh tiến độ doanh số tuần/tháng (Giai đoạn 4d).
-// Hiện ngay tại trang đặt món, CHỈ khi khách đã xác thực email (hồ sơ đầy
+// Hiện ngay tại trang đặt hàng, CHỈ khi khách đã xác thực email (hồ sơ đầy
 // đủ). Không hiện gì nếu không có chương trình doanh số nào đang chạy,
 // hoặc chương trình có nhưng không cấu hình mức nào (weeklyTiers/
 // monthlyTiers đều rỗng).

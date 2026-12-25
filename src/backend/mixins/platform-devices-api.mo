@@ -12,15 +12,15 @@ import TenantTypes "../types/tenant";
 import Lib "../lib/platform-devices";
 import Types "../types/platform-devices";
 
-// Thiết bị cấp sàn (máy nhân viên Tôi Đặt Món) — 6 vai trò:
+// Thiết bị cấp sàn (máy nhân viên AnaShop) — 6 vai trò:
 //   #ops Điều phối vận hành · #support Chăm sóc khách hàng · #accounting Kế
 //   toán sàn · #partnerDev Phát triển đối tác · #moderator Kiểm duyệt nội dung
 //   · #viewer Báo cáo sàn (chỉ xem).
 // Admin (Internet Identity) tạo mã kích hoạt / thu hồi máy. Phần lớn việc
 // của từng vai trò chạy trên VPS (đơn, đối soát, báo cáo) — VPS hỏi
-// getPlatformDevice để biết máy có vai trò gì. Ở canister: kiểm duyệt (ẩn món
-// trang chủ, nhóm món chung — xem dish-groups-api.mo) và phát triển đối tác
-// (xem / yêu cầu bổ sung đơn đăng ký, xem thiết bị của quán).
+// getPlatformDevice để biết máy có vai trò gì. Ở canister: kiểm duyệt (ẩn sản phẩm
+// trang chủ, nhóm sản phẩm chung — xem dish-groups-api.mo) và phát triển đối tác
+// (xem / yêu cầu bổ sung đơn đăng ký, xem thiết bị của cửa hàng).
 mixin (
   accessControlState : AccessControl.AccessControlState,
   platformDevices : Types.DeviceStore,
@@ -154,7 +154,7 @@ mixin (
     ?Lib.view(u);
   };
 
-  // ---------- Kiểm duyệt nội dung: ẩn món khỏi trang chủ ----------
+  // ---------- Kiểm duyệt nội dung: ẩn sản phẩm khỏi trang chủ ----------
 
   public query func listHomeHidden() : async [(Text, Types.HiddenItem)] {
     homeHidden.entries().toArray();
@@ -172,7 +172,7 @@ mixin (
       case null { return #err("Không có quyền") };
     };
     if (tenantId.size() == 0 or tenantId.size() > 64 or itemId.size() == 0 or itemId.size() > 64) {
-      return #err("Món không hợp lệ");
+      return #err("Sản phẩm không hợp lệ");
     };
     if (reason.size() > 200) return #err("Lý do tối đa 200 ký tự");
     let key = tenantId # "|" # itemId;
@@ -195,7 +195,7 @@ mixin (
     credential : Text,
     statusFilter : ?AppTypes.ApplicationStatus,
   ) : async Result.Result<[AppTypes.Application], Text> {
-    // Kế toán sàn cũng cần đọc (tài khoản ngân hàng của quán để chuyển tiền).
+    // Kế toán sàn cũng cần đọc (tài khoản ngân hàng của cửa hàng để chuyển tiền).
     if (not (platformCanPartnerDev(caller, credential) or Lib.hasRole(platformDevices, credential, [#accounting]))) {
       return #err("Không có quyền");
     };
@@ -213,7 +213,7 @@ mixin (
     AppLib.review(applications, tenants, applicationId, #requestInfo, note);
   };
 
-  /// Xem (chỉ đọc) máy của 1 quán để hỗ trợ cài đặt.
+  /// Xem (chỉ đọc) máy của 1 cửa hàng để hỗ trợ cài đặt.
   public query ({ caller }) func listTenantDevicesAs(
     credential : Text,
     tenantId : Common.TenantId,

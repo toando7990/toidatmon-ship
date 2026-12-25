@@ -1,7 +1,7 @@
 // Partner (tenant) resolution — multi-partner platform.
 //
 // A partner (đối tác) owns ONE brand; the brand's page lives at a path on the
-// single platform domain: toidatmon.vn/<slug> (e.g. toidatmon.vn/bunbohue65).
+// single platform domain: <PARTNER_ROOT_DOMAIN>/<slug> (e.g. shop.anasys.vn/bunbohue65).
 // Partners have NO subdomain. Old links on a partner subdomain
 // (phoba.toidatmon.vn/...) are redirected to toidatmon.vn/phoba/... by
 // legacySubdomainRedirect() before the app renders.
@@ -10,10 +10,21 @@
 // hidden slug resolves to a not-found state that the app renders as a notice
 // page, never as an empty screen.
 
-/** Tên miền duy nhất của nền tảng. */
-export const PARTNER_ROOT_DOMAIN = "toidatmon.vn";
-/** Tên miền cũ có tên miền con của quán — chỉ để chuyển hướng link cũ. */
-export const PARTNER_ROOT_DOMAINS = ["toidatmon.vn", "toidatmon.com"];
+/** Tên miền duy nhất của nền tảng AnaShop (đổi 1 chỗ này khi chốt tên miền). */
+export const PARTNER_ROOT_DOMAIN = "shop.anasys.vn";
+/** Tên miền cũ (Tôi Đặt Món) — chỉ để chuyển hướng link cũ. */
+export const LEGACY_ROOT_DOMAINS = ["toidatmon.vn", "toidatmon.com"];
+/** Tên miền có tên miền con của cửa hàng (link cũ) — chuyển sang đường dẫn trên tên miền chính. */
+export const PARTNER_ROOT_DOMAINS = [
+  ...LEGACY_ROOT_DOMAINS,
+  PARTNER_ROOT_DOMAIN,
+];
+/**
+ * Bật khi tên miền mới đã trỏ DNS và đã gắn vào ứng dụng: mọi truy cập toidatmon.vn/... chuyển
+ * sang https://<tên miền mới>/... (giữ nguyên đường dẫn). Để false khi tên miền mới chưa sẵn
+ * sàng, nếu không trang cũ sẽ chuyển hướng tới địa chỉ chưa chạy.
+ */
+export const REDIRECT_LEGACY_DOMAIN = false;
 
 /** Địa chỉ trang của thương hiệu để hiển thị: "toidatmon.vn/bunbohue65". */
 export function partnerPath(slug: string, path = ""): string {
@@ -132,7 +143,7 @@ export function stripPartnerPrefix(
 }
 
 /**
- * Link cũ trên tên miền con của quán (phoba.toidatmon.vn/track) → địa chỉ mới
+ * Link cũ trên tên miền con của cửa hàng (phoba.toidatmon.vn/track) → địa chỉ mới
  * trên tên miền chính (https://toidatmon.vn/phoba/track). null = không cần
  * chuyển hướng.
  */
@@ -142,12 +153,22 @@ export function legacySubdomainRedirect(
   search = "",
   hash = "",
 ): string | null {
+  const host = hostname.trim().toLowerCase().split(":")[0];
+  const rest = pathname === "/" ? "" : pathname;
+  // Tên miền cũ (toidatmon.vn, www.toidatmon.vn) → tên miền AnaShop, giữ nguyên đường dẫn.
+  if (
+    REDIRECT_LEGACY_DOMAIN &&
+    LEGACY_ROOT_DOMAINS.some((d) => host === d || host === `www.${d}`)
+  ) {
+    return `https://${PARTNER_ROOT_DOMAIN}${pathname}${search}${hash}`;
+  }
   const slug = slugFromHostname(hostname);
   if (!slug) return null;
-  const host = hostname.trim().toLowerCase().split(":")[0];
+  const legacy = LEGACY_ROOT_DOMAINS.some((d) => host.endsWith(`.${d}`));
   const root =
-    PARTNER_ROOT_DOMAINS.find((d) => host.endsWith(`.${d}`)) ??
-    PARTNER_ROOT_DOMAIN;
-  const rest = pathname === "/" ? "" : pathname;
+    legacy && REDIRECT_LEGACY_DOMAIN
+      ? PARTNER_ROOT_DOMAIN
+      : (PARTNER_ROOT_DOMAINS.find((d) => host.endsWith(`.${d}`)) ??
+        PARTNER_ROOT_DOMAIN);
   return `https://${root}/${slug}${rest}${search}${hash}`;
 }

@@ -1,6 +1,6 @@
-// MenuItemForm — form thêm/sửa món. Fields: name, price (BigInt VND),
+// MenuItemForm — form thêm/sửa sản phẩm. Fields: name, price (BigInt VND),
 // unitName, vatRate (BigInt %), category, image (ProcessedImage via ImageUpload,
-// ảnh khi sửa món lấy riêng qua useItemImage — xem bên dưới),
+// ảnh khi sửa sản phẩm lấy riêng qua useItemImage — xem bên dưới),
 // visible (toggle, update only). Nút Lưu gọi useAddItem (create) hoặc
 // useUpdateItem (edit). UI tiếng Việt.
 
@@ -94,7 +94,7 @@ export function MenuItemForm({ item, onSaved, onCancel }: MenuItemFormProps) {
   const [image, setImage] = useState<ProcessedImage | null>(null);
   const [visible, setVisible] = useState<boolean>(item?.visible ?? true);
 
-  // Ảnh của món đang sửa lấy RIÊNG qua getItemImage(itemId) — item.image từ
+  // Ảnh của sản phẩm đang sửa lấy RIÊNG qua getItemImage(itemId) — item.image từ
   // danh sách menu luôn rỗng (tránh vượt giới hạn kích thước phản hồi IC
   // 3MB). Chỉ điền vào state MỘT LẦN khi tải xong — không ghi đè ảnh mới
   // admin vừa chọn nếu query load lại sau đó (ví dụ do cache invalidate).
@@ -104,7 +104,7 @@ export function MenuItemForm({ item, onSaved, onCancel }: MenuItemFormProps) {
   // — nếu lần gọi ĐẦU TIÊN gặp lỗi mạng tạm thời, imageInitFromFetch bị
   // đánh dấu true ngay dù chưa điền được ảnh gì, và React Query tự động
   // thử lại thành công SAU ĐÓ cũng không còn kích hoạt lại useEffect này
-  // — admin sẽ thấy ảnh món trống mãi dù ảnh thật vẫn còn nguyên trên
+  // — admin sẽ thấy ảnh sản phẩm trống mãi dù ảnh thật vẫn còn nguyên trên
   // canister. Đổi sang isSuccess — CHỈ đánh dấu đã điền khi request thực
   // sự thành công.
   const { data: fetchedImageBytes, isSuccess: imageFetched } = useItemImage(
@@ -161,7 +161,7 @@ export function MenuItemForm({ item, onSaved, onCancel }: MenuItemFormProps) {
           image: image?.bytes ?? new Uint8Array(),
           visible,
         });
-        toast.success("Đã cập nhật món.");
+        toast.success("Đã cập nhật sản phẩm.");
       } else {
         const itemId = generateItemId(name);
         await addItemMutation.mutateAsync({
@@ -173,14 +173,14 @@ export function MenuItemForm({ item, onSaved, onCancel }: MenuItemFormProps) {
           category: category.trim(),
           image: image?.bytes ?? new Uint8Array(),
         });
-        toast.success("Đã thêm món mới.");
+        toast.success("Đã thêm sản phẩm mới.");
       }
       onSaved?.();
     } catch (err) {
       const message =
         err instanceof Error
           ? err.message
-          : "Không thể lưu món. Vui lòng thử lại.";
+          : "Không thể lưu sản phẩm. Vui lòng thử lại.";
       toast.error(message);
     }
   }
@@ -193,7 +193,7 @@ export function MenuItemForm({ item, onSaved, onCancel }: MenuItemFormProps) {
     >
       <div className="flex flex-col gap-2">
         <Label htmlFor="menu-item-name" className="text-sm font-medium">
-          Tên món <span className="text-destructive">*</span>
+          Tên sản phẩm <span className="text-destructive">*</span>
         </Label>
         <Input
           id="menu-item-name"
@@ -297,17 +297,17 @@ export function MenuItemForm({ item, onSaved, onCancel }: MenuItemFormProps) {
         value={image}
         onChange={setImage}
         disabled={isPending}
-        label="Ảnh món"
+        label="Ảnh sản phẩm"
       />
 
       {isEdit && (
         <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/30 px-3 py-2">
           <div className="flex flex-col">
             <Label htmlFor="menu-item-visible" className="text-sm font-medium">
-              Hiển thị món
+              Hiển thị sản phẩm
             </Label>
             <span className="text-xs text-muted-foreground">
-              Khi tắt, khách sẽ không thấy món này trên menu.
+              Khi tắt, khách sẽ không thấy sản phẩm này trên menu.
             </span>
           </div>
           <Switch
@@ -315,7 +315,7 @@ export function MenuItemForm({ item, onSaved, onCancel }: MenuItemFormProps) {
             checked={visible}
             onCheckedChange={setVisible}
             data-ocid="menu_item.visible_toggle"
-            aria-label="Bật/tắt hiển thị món"
+            aria-label="Bật/tắt hiển thị sản phẩm"
           />
         </div>
       )}
@@ -342,7 +342,7 @@ export function MenuItemForm({ item, onSaved, onCancel }: MenuItemFormProps) {
           ) : (
             <Save className="h-4 w-4" aria-hidden="true" />
           )}
-          {isEdit ? "Lưu thay đổi" : "Thêm món"}
+          {isEdit ? "Lưu thay đổi" : "Thêm sản phẩm"}
         </Button>
       </div>
     </form>

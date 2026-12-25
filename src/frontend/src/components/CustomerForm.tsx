@@ -2,7 +2,7 @@
 // Validation tiếng Việt. Mobile-first. Controlled, không submit ở đây (parent owns submit).
 //
 // receiverEmail KHÔNG còn gắn với xác thực OTP — chỉ là 1 trường thông tin
-// khách tự gõ như tên/SĐT, không xác thực gì ở bước đặt món. Việc xác thực
+// khách tự gõ như tên/SĐT, không xác thực gì ở bước đặt hàng. Việc xác thực
 // email (OTP) chuyển hẳn sang "Lịch sử đặt đơn" (OrderHistory.tsx) — chỉ khi
 // khách muốn TRA CỨU LẠI lịch sử mới cần xác thực, đặt đơn thì không.
 

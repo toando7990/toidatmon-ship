@@ -13,10 +13,10 @@
 //
 // 2 route RIÊNG BIỆT (rõ ràng hơn 1 route dùng chung nhiều nhánh, tránh
 // nhầm lẫn logic bảo mật giữa 2 luồng khác hẳn nhau):
-//   - /order/:id/confirm-cash-driver — cho /driver (nhân viên quán, đơn
+//   - /order/:id/confirm-cash-driver — cho /driver (nhân viên cửa hàng, đơn
 //     đặt từ xa) — bảo vệ bằng pickupCode, CÙNG cơ chế đã có ở
 //     POST /order/:id/qr (khách báo mã cho tài xế, tài xế đọc lại cho
-//     nhân viên quán — nhân viên không được biết trước mã này).
+//     nhân viên cửa hàng — nhân viên không được biết trước mã này).
 //   - /order/:id/confirm-cash-counter — cho /counter (nhân viên quầy,
 //     đơn đặt tại chỗ) — không có pickupCode nào để đối chiếu (khách
 //     đứng ngay tại quầy, không qua ai trung gian) — bảo vệ bằng
@@ -119,9 +119,9 @@ router.post('/order/:id/confirm-cash-counter', async (req, res, next) => {
       return res.status(400).json({ ok: false, message: 'Đơn này đã được xác nhận thanh toán rồi.' });
     }
 
-    // Chỉ đơn TẠI QUẦY: khách đứng tại quầy, máy quán xác nhận đã nhận tiền.
+    // Chỉ đơn TẠI QUẦY: khách đứng tại quầy, máy cửa hàng xác nhận đã nhận tiền.
     if (!order.is_counter) {
-      return res.status(400).json({ ok: false, message: 'Chỉ đơn tại quầy mới xác nhận tiền mặt tại máy quán.' });
+      return res.status(400).json({ ok: false, message: 'Chỉ đơn tại quầy mới xác nhận tiền mặt tại máy cửa hàng.' });
     }
     // Thẻ xác thực "deviceId~khoá" (trường deviceId giữ tên cũ cho tương thích).
     const credential = String((req.body || {}).deviceId || '').trim();

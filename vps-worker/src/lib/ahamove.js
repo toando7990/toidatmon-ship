@@ -15,8 +15,8 @@
 //   AHAMOVE_ENV=staging → máy chủ thử nghiệm; không đặt = MÁY CHỦ THẬT
 //   AHAMOVE_BASE_URL (tuỳ chọn, ghi đè; không kèm /v3)
 //   AHAMOVE_SERVICE_ID (tuỳ chọn) — ép 1 dịch vụ cho mọi đơn. Không đặt →
-//     chọn theo thành phố của quán (điểm lấy hàng gần trung tâm nào nhất):
-//     SGN-BIKE / HAN-BIKE / DAD-BIKE… (Tôi Đặt Món có quán nhiều tỉnh).
+//     chọn theo thành phố của cửa hàng (điểm lấy hàng gần trung tâm nào nhất):
+//     SGN-BIKE / HAN-BIKE / DAD-BIKE… (AnaShop có cửa hàng nhiều tỉnh).
 // Phí ship trừ ví doanh nghiệp (payment_method BALANCE) — giống Lalamove.
 // ============================================================
 
@@ -172,7 +172,7 @@ function buildPath({ pickup, drop }) {
       lat: Number(pickup.lat),
       lng: Number(pickup.lng),
       address: pickup.address || '',
-      name: pickup.name || 'Nhà hàng',
+      name: pickup.name || 'Cửa hàng',
       // SĐT trống → dùng SĐT tài khoản Ahamove (Ahamove bắt buộc mobile).
       mobile: toAhaPhone(pickup.phone) || toAhaPhone(PHONE),
       remarks: pickup.remarks || '',
@@ -196,7 +196,7 @@ async function estimate({ pickup, drop }) {
     url: '/orders/estimates',
     data: {
       order_time: 0,
-      path: buildPath({ pickup: { name: 'Nhà hàng', phone: PHONE, ...pickup }, drop: { name: 'Khách', phone: PHONE, ...drop } }),
+      path: buildPath({ pickup: { name: 'Cửa hàng', phone: PHONE, ...pickup }, drop: { name: 'Khách', phone: PHONE, ...drop } }),
       services: [{ _id: serviceId, requests: [] }],
       payment_method: PAYMENT_METHOD,
     },

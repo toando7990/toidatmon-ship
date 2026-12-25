@@ -185,10 +185,10 @@ export function useMenuForRestaurant(restaurantId: string | undefined) {
   });
 }
 
-// Ảnh món ăn lấy RIÊNG theo itemId (listMenus()/getMenuForRestaurant() không
+// Ảnh sản phẩm lấy RIÊNG theo itemId (listMenus()/getMenuForRestaurant() không
 // còn kèm ảnh — tránh vượt giới hạn kích thước phản hồi IC 3MB). staleTime
-// dài vì ảnh món hiếm khi đổi — tránh gọi lại canister mỗi lần component
-// remount (mỗi thẻ món trong danh sách đều dùng hook này).
+// dài vì ảnh sản phẩm hiếm khi đổi — tránh gọi lại canister mỗi lần component
+// remount (mỗi thẻ sản phẩm trong danh sách đều dùng hook này).
 export function useItemImage(itemId: string | undefined) {
   const { actor, isFetching } = useActorOrNull();
   const tenantId = useTenantId();
@@ -221,7 +221,7 @@ export function useUpdateItem() {
   });
 }
 
-// Bật/tắt hiển thị món — CHỈ đổi field visible, KHÔNG đụng tới ảnh. Dùng cho
+// Bật/tắt hiển thị sản phẩm — CHỈ đổi field visible, KHÔNG đụng tới ảnh. Dùng cho
 // MenuItemTable.tsx thay vì useUpdateItem() để tránh gửi nhầm ảnh rỗng đè
 // lên ảnh thật (item.image từ danh sách giờ luôn rỗng — xem useItemImage).
 export function useSetItemVisible() {
@@ -612,7 +612,7 @@ export function useIsStoreOpen() {
   });
 }
 
-// Chương trình KM đang có hiệu lực hôm nay (banner trang đặt món). Poll
+// Chương trình KM đang có hiệu lực hôm nay (banner trang đặt hàng). Poll
 // 30s giống useIsStoreOpen — đủ để banner cập nhật khi admin vừa
 // tạo/sửa/tắt chương trình mà không cần khách tự tải lại trang.
 export function useCurrentPromotion() {
@@ -630,7 +630,7 @@ export function useCurrentPromotion() {
 }
 
 // Chương trình "Khuyến mại đăng ký" đang có hiệu lực hôm nay — hiện ở
-// trang đặt món cho khách CHƯA TỪNG xác thực email (xem
+// trang đặt hàng cho khách CHƯA TỪNG xác thực email (xem
 // RegistrationPromoBanner.tsx, tự kiểm tra localStorage riêng, hook này
 // chỉ lấy dữ liệu chương trình, không quyết định hiện/ẩn).
 export function useCurrentRegistrationPromo() {
@@ -1116,8 +1116,8 @@ export function useSetTenantActive() {
   });
 }
 
-// Món chủ quán/nhân viên báo "Hết hôm nay" (trang /quan-ly) — ẩn khỏi trang
-// đặt món và màn bán quầy. Có restaurantId: gồm cả món chỉ hết ở nhà hàng
+// Sản phẩm chủ cửa hàng/nhân viên báo "Hết hôm nay" (trang /quan-ly) — ẩn khỏi trang
+// đặt hàng và màn bán quầy. Có restaurantId: gồm cả sản phẩm chỉ hết ở cửa hàng
 // đó. Rỗng khi bindings chưa có hàm mới.
 export function useSoldOutToday(restaurantId?: string | null) {
   const { actor, isFetching } = useActorOrNull();
@@ -1136,9 +1136,9 @@ export function useSoldOutToday(restaurantId?: string | null) {
   return { ...q, data };
 }
 
-// Trạng thái từng nhà hàng (đang nhận đơn / tạm nghỉ / ngoài giờ) — trang
-// đặt món bỏ qua nhà hàng không nhận đơn khi tự chọn nhà hàng. Bindings cũ:
-// Map rỗng (coi như mọi nhà hàng mở).
+// Trạng thái từng cửa hàng (đang nhận đơn / tạm nghỉ / ngoài giờ) — trang
+// đặt hàng bỏ qua cửa hàng không nhận đơn khi tự chọn cửa hàng. Bindings cũ:
+// Map rỗng (coi như mọi cửa hàng mở).
 export function useRestaurantStatusMap() {
   const { actor, isFetching } = useActorOrNull();
   const tenantId = useTenantId();

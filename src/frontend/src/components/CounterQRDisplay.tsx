@@ -196,7 +196,7 @@ export function CounterQRDisplay({
 
   // Khách trả tiền mặt thay vì chuyển khoản — đánh dấu đã thanh toán ngay,
   // không cần đợi QR/webhook Tingee. Bảo vệ bằng deviceId (VPS xác nhận
-  // đúng thiết bị /counter đang active của đúng nhà hàng) — không cần
+  // đúng thiết bị /counter đang active của đúng cửa hàng) — không cần
   // pickupCode vì khách đứng ngay tại quầy, không qua ai trung gian.
   async function handleConfirmCash() {
     if (confirmingCash) return;

@@ -1,5 +1,5 @@
-// Editor override giá món cho nhà hàng.
-// Hiển thị list món (getMenuForRestaurant), input giá override cho mỗi món,
+// Editor override giá sản phẩm cho cửa hàng.
+// Hiển thị list sản phẩm (getMenuForRestaurant), input giá override cho mỗi sản phẩm,
 // nút Lưu (setRestaurantPriceOverride). UI tiếng Việt.
 //
 // Lưu ý: backend setRestaurantPriceOverride(restaurantId, itemId, price) — price là bigint.
@@ -128,22 +128,22 @@ export function PriceOverrideEditor({
     <section
       className="space-y-4"
       data-ocid="override.editor"
-      aria-label={`Override giá món — ${restaurant.name}`}
+      aria-label={`Override giá sản phẩm — ${restaurant.name}`}
     >
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
-            Override giá món
+            Override giá sản phẩm
           </h3>
           <p className="mt-0.5 truncate text-sm text-muted-foreground">
-            Nhà hàng:{" "}
+            Cửa hàng:{" "}
             <span className="font-medium text-foreground">
               {restaurant.name}
             </span>
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Nhập giá override cho từng món rồi bấm Lưu. Để trống = dùng giá gốc.
-            Bỏ override = đặt lại về 0.
+            Nhập giá override cho từng sản phẩm rồi bấm Lưu. Để trống = dùng giá
+            gốc. Bỏ override = đặt lại về 0.
           </p>
         </div>
         <button
@@ -184,7 +184,7 @@ export function PriceOverrideEditor({
           className="rounded-md border border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground"
           data-ocid="override.editor.empty_state"
         >
-          Chưa có món nào trong menu để override.
+          Chưa có sản phẩm nào trong menu để override.
         </div>
       )}
 

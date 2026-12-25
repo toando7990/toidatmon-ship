@@ -1,5 +1,5 @@
-// ChangeRestaurantDialog — khách tự đổi nhà hàng của đơn CHƯA THANH TOÁN
-// (Giai đoạn 4a, trường hợp đặt tài xế đến nhầm nhà hàng). Hiện ở "Theo
+// ChangeRestaurantDialog — khách tự đổi cửa hàng của đơn CHƯA THANH TOÁN
+// (Giai đoạn 4a, trường hợp đặt tài xế đến nhầm cửa hàng). Hiện ở "Theo
 // dõi đơn", KHÔNG cần đăng nhập — cùng mức tin cậy với các hành động tự
 // phục vụ khác theo orderId (yêu cầu QR thanh toán).
 
@@ -47,13 +47,13 @@ export function ChangeRestaurantDialog({
     setSubmitting(true);
     try {
       await changeOrderRestaurant(orderId, selectedId);
-      toast.success("Đã chuyển sang nhà hàng khác.");
+      toast.success("Đã chuyển sang cửa hàng khác.");
       onChanged(selectedId);
       onOpenChange(false);
       setSelectedId(null);
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "Không thể chuyển nhà hàng.",
+        err instanceof Error ? err.message : "Không thể chuyển cửa hàng.",
       );
     } finally {
       setSubmitting(false);
@@ -74,17 +74,17 @@ export function ChangeRestaurantDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Store className="h-5 w-5" aria-hidden="true" />
-            Chuyển sang nhà hàng khác
+            Chuyển sang cửa hàng khác
           </DialogTitle>
           <DialogDescription>
-            Dùng khi bạn đặt tài xế đến nhầm nhà hàng. Đơn của bạn sẽ được
-            chuyển sang nhà hàng bạn chọn bên dưới.
+            Dùng khi bạn đặt tài xế đến nhầm cửa hàng. Đơn của bạn sẽ được
+            chuyển sang cửa hàng bạn chọn bên dưới.
           </DialogDescription>
         </DialogHeader>
 
         {otherRestaurants.length === 0 ? (
           <p className="py-4 text-sm text-muted-foreground">
-            Không có nhà hàng nào khác để chuyển sang.
+            Không có cửa hàng nào khác để chuyển sang.
           </p>
         ) : (
           <div

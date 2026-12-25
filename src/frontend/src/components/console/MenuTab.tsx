@@ -1,8 +1,8 @@
-// Tab Món của trang quản lý đối tác (/quan-ly) — giai đoạn 2.
-//   - Chủ đối tác: danh mục, thêm/sửa/xoá món (đơn vị, VAT, ẩn với khách),
-//     kéo ⠿ để đổi thứ tự hiện cho khách, giá riêng + còn/hết theo nhà hàng.
-//   - Nhân viên: chỉ gạt Còn / Hết tại nhà hàng của máy mình.
-// Hết món chỉ có hiệu lực trong hôm nay (sáng mai tự "Còn" lại).
+// Tab Sản phẩm của trang quản lý đối tác (/quan-ly) — giai đoạn 2.
+//   - Chủ đối tác: danh mục, thêm/sửa/xoá sản phẩm (đơn vị, VAT, ẩn với khách),
+//     kéo ⠿ để đổi thứ tự hiện cho khách, giá riêng + còn/hết theo cửa hàng.
+//   - Nhân viên: chỉ gạt Còn / Hết tại cửa hàng của máy mình.
+// Hết hàng chỉ có hiệu lực trong hôm nay (sáng mai tự "Còn" lại).
 
 import type { MenuItem, Restaurant } from "@/backend";
 import { SkeletonList } from "@/components/Skeletons";
@@ -41,8 +41,8 @@ import {
   ImageIcon,
   Loader2,
   Plus,
+  ShoppingBag,
   Store,
-  UtensilsCrossed,
   X,
 } from "lucide-react";
 import {
@@ -117,13 +117,13 @@ function Thumb({ itemId, className }: { itemId: string; className?: string }) {
       {url ? (
         <img src={url} alt="" className="h-full w-full object-cover" />
       ) : (
-        <UtensilsCrossed className="h-5 w-5" aria-hidden="true" />
+        <ShoppingBag className="h-5 w-5" aria-hidden="true" />
       )}
     </span>
   );
 }
 
-/** Giá từng nhà hàng (getMenuForRestaurant đã áp giá riêng). */
+/** Giá từng cửa hàng (getMenuForRestaurant đã áp giá riêng). */
 function useBranchPrices(ctx: Ctx, rests: Restaurant[]) {
   const { actor, isFetching } = useCanister();
   const results = useQueries({
@@ -159,7 +159,7 @@ function soldAt(
   );
 }
 
-// ---------- Sửa / thêm món ----------
+// ---------- Sửa / thêm sản phẩm ----------
 
 function ItemSheet({
   ctx,
@@ -227,7 +227,7 @@ function ItemSheet({
   async function save() {
     if (!actor) return;
     const price = Number(priceText);
-    if (!d.name.trim()) return setErr("Nhập tên món");
+    if (!d.name.trim()) return setErr("Nhập tên sản phẩm");
     if (!Number.isInteger(price) || price <= 0)
       return setErr("Giá phải là số tiền, vd 65000");
     setBusy(true);
@@ -240,7 +240,7 @@ function ItemSheet({
         item,
         { ...d, price },
       );
-      // Giá riêng từng nhà hàng (trống hoặc bằng giá chung = dùng giá chung).
+      // Giá riêng từng cửa hàng (trống hoặc bằng giá chung = dùng giá chung).
       for (const r of rests) {
         let want = Number(branch[r.restaurantId] || 0);
         if (want === price) want = 0;
@@ -260,7 +260,7 @@ function ItemSheet({
           );
         }
       }
-      // Còn / hết hôm nay theo nhà hàng.
+      // Còn / hết hôm nay theo cửa hàng.
       for (const r of rests) {
         const wasOn = !item || !soldAt(sold, saved.itemId, r.restaurantId);
         const on = onAt[r.restaurantId] ?? true;
@@ -285,7 +285,11 @@ function ItemSheet({
           false,
         );
       }
-      await logSupport(ctx, "menu", `${item ? "Sửa" : "Thêm"} món ${d.name}`);
+      await logSupport(
+        ctx,
+        "menu",
+        `${item ? "Sửa" : "Thêm"} sản phẩm ${d.name}`,
+      );
       await Promise.all([
         qc.invalidateQueries({ queryKey: ["console", "menu"] }),
         qc.invalidateQueries({ queryKey: ["console", "branchMenu"] }),
@@ -293,7 +297,7 @@ function ItemSheet({
         qc.invalidateQueries({ queryKey: ["soldOutToday"] }),
         qc.invalidateQueries({ queryKey: ["itemImage"] }),
       ]);
-      toast.success(item ? "Đã lưu món" : "Đã thêm món");
+      toast.success(item ? "Đã lưu sản phẩm" : "Đã thêm sản phẩm");
       onClose();
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Không lưu được");
@@ -312,9 +316,9 @@ function ItemSheet({
         ctx.device.deviceId,
         item.itemId,
       );
-      await logSupport(ctx, "menu", `Xoá món ${item.name}`);
+      await logSupport(ctx, "menu", `Xoá sản phẩm ${item.name}`);
       await qc.invalidateQueries({ queryKey: ["console", "menu"] });
-      toast.success("Đã xoá món");
+      toast.success("Đã xoá sản phẩm");
       onClose();
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Không xoá được");
@@ -328,13 +332,13 @@ function ItemSheet({
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/45">
       <section
-        aria-label={item ? "Sửa món" : "Thêm món"}
+        aria-label={item ? "Sửa sản phẩm" : "Thêm sản phẩm"}
         className="flex max-h-[94vh] w-full max-w-md flex-col gap-3.5 overflow-y-auto rounded-t-3xl bg-background p-5"
         data-ocid="console.item_sheet"
       >
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold">
-            {item ? "Sửa món" : "Thêm món"}
+            {item ? "Sửa sản phẩm" : "Thêm sản phẩm"}
           </h2>
           <button
             type="button"
@@ -351,11 +355,11 @@ function ItemSheet({
             {preview ? (
               <img
                 src={preview}
-                alt="Ảnh món"
+                alt="Ảnh sản phẩm"
                 className="h-full w-full object-cover"
               />
             ) : (
-              <UtensilsCrossed className="h-7 w-7" />
+              <ShoppingBag className="h-7 w-7" />
             )}
           </span>
           <label className="flex h-11 cursor-pointer items-center gap-2 rounded-xl border bg-card px-3.5 text-[15px] font-bold">
@@ -380,7 +384,7 @@ function ItemSheet({
         </div>
 
         <label className="flex flex-col gap-1.5 text-sm font-bold">
-          Tên món
+          Tên sản phẩm
           <input
             value={d.name}
             onChange={(e) => setD((x) => ({ ...x, name: e.target.value }))}
@@ -497,7 +501,7 @@ function ItemSheet({
               Hiện cho khách
             </span>
             <span className="text-[13px] text-muted-foreground">
-              Tắt để ẩn món khỏi trang đặt món
+              Tắt để ẩn sản phẩm khỏi trang đặt hàng
             </span>
           </span>
           <Switch
@@ -512,7 +516,7 @@ function ItemSheet({
             className="flex flex-col gap-1"
             data-ocid="console.item_branches"
           >
-            <p className="text-[15px] font-extrabold">Theo nhà hàng</p>
+            <p className="text-[15px] font-extrabold">Theo cửa hàng</p>
             <p className="text-[13px] text-muted-foreground">
               Để trống giá = dùng giá chung. Công tắc = còn bán hôm nay tại nhà
               hàng đó.
@@ -566,7 +570,7 @@ function ItemSheet({
           </BigButton>
           <BigButton onClick={() => void save()} disabled={busy}>
             {busy && <Loader2 className="h-5 w-5 animate-spin" />}
-            Lưu món
+            Lưu sản phẩm
           </BigButton>
         </div>
         {item &&
@@ -589,7 +593,7 @@ function ItemSheet({
                   onClick={() => void remove()}
                   className="h-12 rounded-2xl bg-destructive text-base font-extrabold text-destructive-foreground transition-smooth hover:bg-destructive/90 disabled:opacity-60"
                 >
-                  Xoá món
+                  Xoá sản phẩm
                 </button>
               </div>
             </div>
@@ -599,7 +603,7 @@ function ItemSheet({
               onClick={() => setConfirmDel(true)}
               className="py-2 text-sm font-bold text-destructive"
             >
-              Xoá món này
+              Xoá sản phẩm này
             </button>
           ))}
       </section>
@@ -607,7 +611,7 @@ function ItemSheet({
   );
 }
 
-// ---------- Danh sách món ----------
+// ---------- Danh sách sản phẩm ----------
 
 function BranchPicker({
   value,
@@ -622,20 +626,20 @@ function BranchPicker({
 }) {
   const name =
     value === ALL
-      ? "Mọi nhà hàng"
+      ? "Mọi cửa hàng"
       : (rests.find((r) => r.restaurantId === value)?.name ?? "—");
   return (
     <div className="relative flex min-h-[52px] items-center gap-2.5 rounded-2xl border bg-card px-3.5">
       <Store className="h-5 w-5 shrink-0" aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate text-[15px] font-bold">
-        Còn / hết món tại: {name}
+        Còn / hết hàng tại: {name}
       </span>
       {!fixed && <ChevronDown className="h-5 w-5 shrink-0" />}
       {!fixed && (
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          aria-label="Còn / hết món tại nhà hàng"
+          aria-label="Còn / hết hàng tại cửa hàng"
           className="absolute inset-0 cursor-pointer opacity-0"
           data-ocid="console.menu_branch"
         >
@@ -644,7 +648,7 @@ function BranchPicker({
               {r.name}
             </option>
           ))}
-          <option value={ALL}>Mọi nhà hàng</option>
+          <option value={ALL}>Mọi cửa hàng</option>
         </select>
       )}
     </div>
@@ -716,7 +720,11 @@ export function MenuTab({ ctx }: { ctx: Ctx }) {
         branch === ALL ? "" : branch,
         v.soldOut,
       );
-      await logSupport(ctx, "menu", v.soldOut ? "Báo hết món" : "Báo còn món");
+      await logSupport(
+        ctx,
+        "menu",
+        v.soldOut ? "Báo hết hàng" : "Báo còn sản phẩm",
+      );
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["console", "soldOutAt"] });
@@ -732,10 +740,10 @@ export function MenuTab({ ctx }: { ctx: Ctx }) {
         ctx.device.deviceId,
         ids,
       );
-      await logSupport(ctx, "menu", "Đổi thứ tự món");
+      await logSupport(ctx, "menu", "Đổi thứ tự sản phẩm");
     },
     onSuccess: () => {
-      toast.success("Đã lưu thứ tự món");
+      toast.success("Đã lưu thứ tự sản phẩm");
       qc.invalidateQueries({ queryKey: ["console", "menu"] });
     },
     onError: (e) => {
@@ -795,7 +803,7 @@ export function MenuTab({ ctx }: { ctx: Ctx }) {
   }, [menuQ.data]);
 
   const restName = (id: string) =>
-    rests.find((r) => r.restaurantId === id)?.name ?? "1 nhà hàng";
+    rests.find((r) => r.restaurantId === id)?.name ?? "1 cửa hàng";
 
   return (
     <div className="flex flex-col gap-3" data-ocid="console.menu_tab">
@@ -831,11 +839,12 @@ export function MenuTab({ ctx }: { ctx: Ctx }) {
       )}
 
       {menuQ.isLoading && (
-        <SkeletonList count={4} avatar label="Đang tải món…" />
+        <SkeletonList count={4} avatar label="Đang tải sản phẩm…" />
       )}
       {menuQ.isSuccess && all.length === 0 && (
         <p className="rounded-2xl border border-dashed py-8 text-center text-muted-foreground">
-          Chưa có món nào.{isOwner ? " Bấm “Thêm món” để bắt đầu." : ""}
+          Chưa có sản phẩm nào.
+          {isOwner ? " Bấm “Thêm sản phẩm” để bắt đầu." : ""}
         </p>
       )}
 
@@ -906,7 +915,7 @@ export function MenuTab({ ctx }: { ctx: Ctx }) {
                     <span className="flex flex-wrap gap-1">
                       {custom > 0 && (
                         <span className="text-[13px] font-bold text-primary">
-                          Giá riêng {custom} nhà hàng
+                          Giá riêng {custom} cửa hàng
                         </span>
                       )}
                       {!m.visible && (
@@ -921,7 +930,7 @@ export function MenuTab({ ctx }: { ctx: Ctx }) {
                         >
                           {e.restaurantId
                             ? `Hết tại ${restName(e.restaurantId)}`
-                            : "Hết ở mọi nhà hàng"}
+                            : "Hết ở mọi cửa hàng"}
                         </span>
                       ))}
                     </span>
@@ -963,9 +972,9 @@ export function MenuTab({ ctx }: { ctx: Ctx }) {
       <p className="text-center text-[13px] text-muted-foreground">
         {isOwner
           ? cat
-            ? "Chọn “Tất cả” để kéo ⠿ đổi thứ tự món. Hết món tự “Còn” lại sáng mai."
-            : "Giữ ⠿ và kéo để đổi thứ tự hiện cho khách. Hết món tự “Còn” lại sáng mai."
-          : "Hết món thì gạt sang Hết — sáng mai tự bật lại. Thêm món, sửa giá: nhờ Chủ đối tác."}
+            ? "Chọn “Tất cả” để kéo ⠿ đổi thứ tự sản phẩm. Hết hàng tự “Còn” lại sáng mai."
+            : "Giữ ⠿ và kéo để đổi thứ tự hiện cho khách. Hết hàng tự “Còn” lại sáng mai."
+          : "Hết hàng thì gạt sang Hết — sáng mai tự bật lại. Thêm sản phẩm, sửa giá: nhờ Chủ đối tác."}
       </p>
       {saveOrder.isPending && (
         <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
@@ -975,7 +984,7 @@ export function MenuTab({ ctx }: { ctx: Ctx }) {
 
       {isOwner && (
         <BigButton onClick={() => setEditing("new")}>
-          <Plus className="h-5 w-5" /> Thêm món
+          <Plus className="h-5 w-5" /> Thêm sản phẩm
         </BigButton>
       )}
 

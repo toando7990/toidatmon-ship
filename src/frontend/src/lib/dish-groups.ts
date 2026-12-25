@@ -1,10 +1,10 @@
-// Nhóm món dùng chung toàn nền tảng (mục 6) — admin Tôi Đặt Món tạo ở
-// /admin/nhom-mon, trang chủ dùng để gom món của mọi quán.
+// Nhóm sản phẩm dùng chung toàn nền tảng (mục 6) — admin AnaShop tạo ở
+// /admin/nhom-mon, trang chủ dùng để gom sản phẩm của mọi cửa hàng.
 //
-// Món TỰ vào nhóm theo từ khoá: so với TÊN món trước (từ khoá xuất hiện sớm
-// nhất thắng — món Việt thường mở đầu bằng loại món: "Bún bò Huế", "Trà
+// Sản phẩm TỰ vào nhóm theo từ khoá: so với TÊN sản phẩm trước (từ khoá xuất hiện sớm
+// nhất thắng — sản phẩm Việt thường mở đầu bằng loại sản phẩm: "Bún bò Huế", "Trà
 // đào"; cùng vị trí thì từ khoá dài hơn thắng: "bánh mì" hơn "mì"), không
-// khớp tên mới xét DANH MỤC quán đặt. Admin gán tay được khi xếp sai.
+// khớp tên mới xét DANH MỤC cửa hàng đặt. Admin gán tay được khi xếp sai.
 // Hàm canister mới chỉ có trong bindings sau lần build Caffeine kế tiếp →
 // gọi qua kiểu cục bộ + ép kiểu.
 
@@ -121,7 +121,7 @@ export async function setDishGroupAssignment(
   );
 }
 
-// ── Xếp món vào nhóm ──────────────────────────────────────────────────────
+// ── Xếp sản phẩm vào nhóm ──────────────────────────────────────────────────────
 
 export interface GroupMatcher {
   groups: DishGroup[]; // chỉ nhóm active, theo sortOrder
@@ -171,7 +171,7 @@ export function autoGroupOf(
   return bestIn(name, m) ?? bestIn(category, m);
 }
 
-/** Nhóm cuối cùng của món: gán tay (nếu còn hợp lệ) → tự động. */
+/** Nhóm cuối cùng của sản phẩm: gán tay (nếu còn hợp lệ) → tự động. */
 export function groupOf(
   tenantId: string,
   itemId: string,
@@ -190,7 +190,7 @@ export function groupOf(
 
 export interface GroupSuggestion {
   name: string; // giữ dấu, viết hoa chữ đầu
-  count: number; // số món (khác nhau) sẽ vào nhóm này
+  count: number; // số sản phẩm (khác nhau) sẽ vào nhóm này
 }
 
 function capitalize(s: string): string {
@@ -198,8 +198,8 @@ function capitalize(s: string): string {
 }
 
 /**
- * Từ những món CHƯA vào nhóm nào: đếm danh mục của quán và 1–2 chữ đầu của
- * tên món ("Gà rán", "Bánh xèo"…), trả các cụm có ≥2 món, nhiều món trước.
+ * Từ những sản phẩm CHƯA vào nhóm nào: đếm danh mục của cửa hàng và 1–2 chữ đầu của
+ * tên sản phẩm ("Gà rán", "Bánh xèo"…), trả các cụm có ≥2 sản phẩm, nhiều sản phẩm trước.
  */
 export function suggestGroups(
   unmatched: { name: string; category: string }[],

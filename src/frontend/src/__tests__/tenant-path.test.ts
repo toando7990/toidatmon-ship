@@ -28,7 +28,17 @@ describe("đường dẫn đối tác", () => {
     expect(legacySubdomainRedirect("www.toidatmon.vn", "/")).toBeNull();
   });
   it("hiển thị địa chỉ trang thương hiệu", () => {
-    expect(partnerPath("bunbohue65")).toBe("toidatmon.vn/bunbohue65");
-    expect(partnerPath("phoba", "/quan-ly")).toBe("toidatmon.vn/phoba/quan-ly");
+    expect(partnerPath("bunbohue65")).toBe("shop.anasys.vn/bunbohue65");
+    expect(partnerPath("phoba", "/quan-ly")).toBe(
+      "shop.anasys.vn/phoba/quan-ly",
+    );
+  });
+});
+
+describe("tên miền AnaShop", () => {
+  it("tên miền con trên tên miền mới cũng chuyển sang đường dẫn", () => {
+    expect(legacySubdomainRedirect("phoba.shop.anasys.vn", "/")).toBe(
+      "https://shop.anasys.vn/phoba",
+    );
   });
 });

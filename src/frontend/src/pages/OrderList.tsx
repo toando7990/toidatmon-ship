@@ -45,7 +45,7 @@ export default function OrderList() {
             Theo dõi đơn
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Đơn bạn đã đặt ở quán này. Chọn một đơn để xem chi tiết và hành
+            Đơn bạn đã đặt ở cửa hàng này. Chọn một đơn để xem chi tiết và hành
             trình giao hàng.
           </p>
         </div>

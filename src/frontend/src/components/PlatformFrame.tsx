@@ -1,6 +1,6 @@
-// PlatformFrame — khung chung các trang khách của Tôi Đặt Món (tên miền chính):
+// PlatformFrame — khung chung các trang khách của AnaShop (tên miền chính):
 // thanh trên (logo + menu trên máy tính) và thanh dưới 4 mục trên điện thoại:
-// Đặt món · Theo dõi · Lịch sử · Tôi. Mục Theo dõi có chấm đỏ khi có đơn
+// Đặt hàng · Theo dõi · Lịch sử · Tôi. Mục Theo dõi có chấm đỏ khi có đơn
 // trong vài giờ gần đây.
 
 import { TdmLogo, useTdmTheme } from "@/components/TdmLogo";
@@ -11,14 +11,14 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   History,
   type LucideIcon,
+  ShoppingBag,
   Truck,
   User,
-  UtensilsCrossed,
 } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 
 const NAV: { to: string; label: string; short: string; icon: LucideIcon }[] = [
-  { to: "/", label: "Đặt món", short: "Đặt món", icon: UtensilsCrossed },
+  { to: "/", label: "Đặt hàng", short: "Đặt hàng", icon: ShoppingBag },
   { to: "/track", label: "Theo dõi đơn", short: "Theo dõi", icon: Truck },
   { to: "/history", label: "Lịch sử", short: "Lịch sử", icon: History },
   { to: "/profile", label: "Tôi", short: "Tôi", icon: User },
@@ -58,7 +58,7 @@ export function PlatformFrame({
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const activeOrders = useActiveOrderCount();
   useTdmTheme();
-  usePageTitle(title ? `${title} · Tôi Đặt Món` : TDM_DEFAULT_TITLE);
+  usePageTitle(title ? `${title} · AnaShop` : TDM_DEFAULT_TITLE);
 
   return (
     <div className="min-h-screen bg-background pb-bottom-nav md:pb-0">
@@ -67,7 +67,7 @@ export function PlatformFrame({
           <Link
             to="/"
             className="focus-ring shrink-0 rounded-lg"
-            aria-label="Tôi Đặt Món — trang chủ"
+            aria-label="AnaShop — trang chủ"
           >
             <TdmLogo size="sm" />
           </Link>

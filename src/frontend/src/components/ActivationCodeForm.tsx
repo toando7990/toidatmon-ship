@@ -1,7 +1,7 @@
 // ActivationCodeForm — form chọn restaurantId + role (Thu ngân/Tài xế/Quản
-// trị — vai trò CẤP NHÀ HÀNG), nút Tạo mã, hiển thị mã 6 ký tự + expiresAt.
+// trị — vai trò CẤP CỬA HÀNG), nút Tạo mã, hiển thị mã 6 ký tự + expiresAt.
 // UI tiếng Việt. 2 vai trò doanh nghiệp (Kế toán, Báo cáo bán hàng & KM)
-// KHÔNG nằm trong form này — chúng không gắn theo nhà hàng cụ thể (số liệu
+// KHÔNG nằm trong form này — chúng không gắn theo cửa hàng cụ thể (số liệu
 // toàn bộ chuỗi), có form riêng EnterpriseActivationCodeForm.tsx.
 
 import { Button } from "@/components/ui/button";
@@ -62,7 +62,7 @@ export function ActivationCodeForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!restaurantId || !role) {
-      toast.error("Vui lòng chọn nhà hàng và vai trò.");
+      toast.error("Vui lòng chọn cửa hàng và vai trò.");
       return;
     }
     try {
@@ -102,7 +102,7 @@ export function ActivationCodeForm() {
     >
       <div className="flex flex-col gap-2">
         <Label htmlFor="activation-restaurant" className="text-sm font-medium">
-          Nhà hàng
+          Cửa hàng
         </Label>
         <Select
           value={restaurantId}
@@ -118,7 +118,7 @@ export function ActivationCodeForm() {
             data-ocid="activation.restaurant_select"
           >
             <SelectValue
-              placeholder={restaurantsLoading ? "Đang tải…" : "Chọn nhà hàng"}
+              placeholder={restaurantsLoading ? "Đang tải…" : "Chọn cửa hàng"}
             />
           </SelectTrigger>
           <SelectContent>
@@ -134,7 +134,7 @@ export function ActivationCodeForm() {
               ))
             ) : (
               <SelectItem value="__none" disabled>
-                Chưa có nhà hàng
+                Chưa có cửa hàng
               </SelectItem>
             )}
           </SelectContent>

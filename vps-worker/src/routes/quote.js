@@ -21,14 +21,14 @@ const router = express.Router();
 const VAT_RATE = 0.08; // VAT cố định 8%
 // Tốc độ trung bình xe máy trong thành phố (m/phút) — dùng để ước lượng
 // thời gian giao hàng từ khoảng cách Lalamove trả về, CỘNG thêm thời
-// gian chuẩn bị món cố định bên dưới. Đây là ước lượng, KHÔNG phải số
+// gian chuẩn bị sản phẩm cố định bên dưới. Đây là ước lượng, KHÔNG phải số
 // Lalamove tự tính (API "Get Quotation" không trả thời gian giao hàng
 // dự kiến trực tiếp, chỉ trả phí + khoảng cách).
 const AVG_SPEED_M_PER_MIN = 400; // ~24km/h
 const PREP_TIME_MINUTES = 15;
 
-// Lấy toạ độ nhà hàng làm điểm lấy hàng cho Lalamove — trả null nếu
-// không tìm thấy nhà hàng hoặc nhà hàng chưa nhập toạ độ (lat=0,lng=0 —
+// Lấy toạ độ cửa hàng làm điểm lấy hàng cho Lalamove — trả null nếu
+// không tìm thấy cửa hàng hoặc cửa hàng chưa nhập toạ độ (lat=0,lng=0 —
 // giá trị mặc định khi thêm field, xem Phần 1/6).
 async function findRestaurantCoordinates(tenantId, restaurantId) {
   try {
@@ -101,11 +101,11 @@ router.post('/quote', async (req, res, next) => {
     const taxTotal = 0;
 
     // Tính phí ship + thời gian giao qua Lalamove "Get Quotation" — CẦN
-    // toạ độ cả 2 đầu (nhà hàng + khách). Thiếu toạ độ nhà hàng (chưa
+    // toạ độ cả 2 đầu (cửa hàng + khách). Thiếu toạ độ cửa hàng (chưa
     // nhập, Phần 1/6) hoặc thiếu toạ độ khách (dropLat/dropLng) hoặc gọi
     // Lalamove thất bại (thiếu credentials, mạng lỗi, sai serviceType
-    // cho thị trường...) → KHÔNG chặn đặt món, chỉ fallback về 0 và ghi
-    // log rõ để dễ chẩn đoán — đặt món vẫn phải hoạt động được dù
+    // cho thị trường...) → KHÔNG chặn đặt hàng, chỉ fallback về 0 và ghi
+    // log rõ để dễ chẩn đoán — đặt hàng vẫn phải hoạt động được dù
     // Lalamove tạm thời có vấn đề.
     let shippingFee = 0;
     let estimatedDeliveryMinutes = 0;
@@ -121,7 +121,7 @@ router.post('/quote', async (req, res, next) => {
     let deliveryProvider = '';
     const pickup = await findRestaurantCoordinates(tenantId, restaurantId);
     if (!pickup) {
-      console.warn('[quote] Chưa có toạ độ nhà hàng hợp lệ cho', restaurantId, '— bỏ qua báo giá giao hàng');
+      console.warn('[quote] Chưa có toạ độ cửa hàng hợp lệ cho', restaurantId, '— bỏ qua báo giá giao hàng');
     } else if (dropLat == null || dropLng == null) {
       console.warn('[quote] Thiếu dropLat/dropLng trong request — bỏ qua báo giá giao hàng');
     } else {

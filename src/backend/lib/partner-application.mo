@@ -51,10 +51,10 @@ module {
       return #err("Cần đồng ý tất cả điều khoản ở bước cuối");
     };
     if (blank(i.brandName) or tooLong(i.brandName, maxShort)) {
-      return #err("Tên quán không hợp lệ");
+      return #err("Tên cửa hàng không hợp lệ");
     };
     if (blank(i.storeAddress) or tooLong(i.storeAddress, maxAddress)) {
-      return #err("Địa chỉ quán không hợp lệ");
+      return #err("Địa chỉ cửa hàng không hợp lệ");
     };
     if (blank(i.contactName) or tooLong(i.contactName, maxShort)) {
       return #err("Tên người liên hệ không hợp lệ");
@@ -69,7 +69,7 @@ module {
       return #err("Số cơ sở không hợp lệ");
     };
     if (tooLong(i.cuisine, maxShort)) {
-      return #err("Loại món quá dài");
+      return #err("Loại sản phẩm quá dài");
     };
     if (blank(i.legalName) or tooLong(i.legalName, maxShort)) {
       return #err("Tên pháp lý không hợp lệ");
@@ -184,7 +184,7 @@ module {
 
   /// Admin xử lý đơn. Khi #approve: tạo Tenant với thông tin ĐỐI TÁC
   /// (companyName = tên pháp lý, taxCode, address = địa chỉ trụ sở, phone =
-  /// SĐT liên hệ của đối tác) — KHÔNG lấy địa chỉ nhà hàng. Đơn cũ chưa có
+  /// SĐT liên hệ của đối tác) — KHÔNG lấy địa chỉ cửa hàng. Đơn cũ chưa có
   /// địa chỉ trụ sở → để trống, admin bổ sung ở trang Đối tác.
   public func review(
     store : ApplicationStore,

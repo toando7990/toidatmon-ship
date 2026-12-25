@@ -1,5 +1,5 @@
 // SupportConsole — máy sàn "Chăm sóc khách hàng": tra đơn theo SĐT / mã đơn
-// ở mọi quán, ghi khiếu nại, hoàn phiếu giảm giá (đơn đã huỷ), đánh dấu
+// ở mọi cửa hàng, ghi khiếu nại, hoàn phiếu giảm giá (đơn đã huỷ), đánh dấu
 // khách bỏ đơn; danh sách khiếu nại đang mở (VPS routes/platform-support.js).
 
 import { Button } from "@/components/ui/button";
@@ -30,7 +30,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 const CATEGORY: Record<ComplaintCategory, string> = {
-  food: "Món ăn",
+  food: "Sản phẩm",
   delivery: "Giao hàng",
   payment: "Thanh toán",
   voucher: "Phiếu giảm giá",
@@ -117,7 +117,7 @@ function ComplaintForm({
       <Textarea
         value={content}
         onChange={(e) => setContent(e.target.value)}
-        placeholder="Khách phản ánh gì? VD: giao chậm 40 phút, món nguội"
+        placeholder="Khách phản ánh gì? VD: giao chậm 40 phút, sản phẩm nguội"
         rows={2}
       />
       <div className="flex justify-end gap-2">

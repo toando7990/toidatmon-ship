@@ -10,9 +10,9 @@ import Types "../types/dish-groups";
 import PlatformLib "../lib/platform-devices";
 import PlatformTypes "../types/platform-devices";
 
-// Nhóm món dùng chung toàn nền tảng (mục 6). Ai cũng đọc được (trang chủ cần);
-// admin Tôi Đặt Món hoặc máy sàn "Kiểm duyệt nội dung" (credential) tạo/sửa/
-// xoá nhóm và gán tay món → nhóm. Admin gửi credential "".
+// Nhóm sản phẩm dùng chung toàn nền tảng (mục 6). Ai cũng đọc được (trang chủ cần);
+// admin AnaShop hoặc máy sàn "Kiểm duyệt nội dung" (credential) tạo/sửa/
+// xoá nhóm và gán tay sản phẩm → nhóm. Admin gửi credential "".
 mixin (
   accessControlState : AccessControl.AccessControlState,
   dishGroups : Types.GroupStore,
@@ -32,7 +32,7 @@ mixin (
     true;
   };
 
-  /// Mọi nhóm món, xếp theo sortOrder (trang chủ chỉ dùng nhóm active).
+  /// Mọi nhóm sản phẩm, xếp theo sortOrder (trang chủ chỉ dùng nhóm active).
   public query func listDishGroups() : async [Types.DishGroup] {
     let all = dishGroups.values().toArray();
     all.sort(func(a : Types.DishGroup, b : Types.DishGroup) : { #less; #equal; #greater } {
@@ -80,7 +80,7 @@ mixin (
     #ok(g);
   };
 
-  /// Admin: xoá nhóm (bỏ luôn các món đã gán tay vào nhóm đó).
+  /// Admin: xoá nhóm (bỏ luôn các sản phẩm đã gán tay vào nhóm đó).
   public shared ({ caller }) func deleteDishGroup(groupId : Text, credential : Text) : async Result.Result<(), Text> {
     if (not dishGroupCanModerate(caller, credential)) return #err("Admin only");
     if (dishGroups.get(groupId) == null) return #err("Không tìm thấy nhóm");
@@ -90,7 +90,7 @@ mixin (
     #ok(());
   };
 
-  /// Admin: gán tay 1 món vào nhóm. groupId "" = bỏ gán tay (về tự động),
+  /// Admin: gán tay 1 sản phẩm vào nhóm. groupId "" = bỏ gán tay (về tự động),
   /// "-" = không xếp vào nhóm nào.
   public shared ({ caller }) func setDishGroupAssignment(
     tenantId : Common.TenantId,
@@ -100,7 +100,7 @@ mixin (
   ) : async Result.Result<(), Text> {
     if (not dishGroupCanModerate(caller, credential)) return #err("Admin only");
     if (tenantId.size() == 0 or tenantId.size() > 64 or itemId.size() == 0 or itemId.size() > 64) {
-      return #err("Món không hợp lệ");
+      return #err("Sản phẩm không hợp lệ");
     };
     let key = tenantId # "|" # itemId;
     if (groupId == "") {

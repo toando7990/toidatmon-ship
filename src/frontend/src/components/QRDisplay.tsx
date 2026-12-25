@@ -77,7 +77,7 @@ export function QRDisplay({
   initialPickupCode,
 }: QRDisplayProps) {
   const { actor } = useCanister();
-  // Số điện thoại của quán (khai ở trang Đối tác) — không có thì ẩn nút gọi.
+  // Số điện thoại của cửa hàng (khai ở trang Đối tác) — không có thì ẩn nút gọi.
   const hotline = useTenant().tenant?.phone?.trim() ?? "";
   const [status, setStatus] = useState<PaymentStatus>(order.paymentStatus);
   const [polling, setPolling] = useState(true);
@@ -566,7 +566,7 @@ export function QRDisplay({
                 className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-input bg-background px-4 py-3 text-sm font-semibold text-foreground transition-smooth hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
-                Gọi quán: {hotline}
+                Gọi cửa hàng: {hotline}
               </a>
             )}
 

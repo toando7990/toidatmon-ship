@@ -17,7 +17,7 @@ const o = (id: string, extra: Partial<Order> = {}): Order =>
   }) as unknown as Order;
 
 describe("toConsoleOrders", () => {
-  it("chia đơn theo bước bếp", () => {
+  it("chia đơn theo bước khu chuẩn bị", () => {
     const list = toConsoleOrders(
       [
         o("a"),

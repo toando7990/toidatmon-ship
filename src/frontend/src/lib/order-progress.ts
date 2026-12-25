@@ -1,7 +1,7 @@
 // Trạng thái đơn hiển thị cho khách (gộp bookingStatus + paymentStatus).
-// Luồng đặt online: quán làm món → tài xế đến, thanh toán tại quán và nhận món
+// Luồng đặt online: cửa hàng làm sản phẩm → tài xế đến, thanh toán tại cửa hàng và nhận sản phẩm
 // (#pickedUp là trạng thái cuối ở hệ thống) → tài xế giao tới khách. Không có
-// bước "đã giao" trên hệ thống, nên sau 2 giờ kể từ khi tài xế nhận món, đơn
+// bước "đã giao" trên hệ thống, nên sau 2 giờ kể từ khi tài xế nhận sản phẩm, đơn
 // được coi là xong.
 
 import { BookingStatus, type Order, PaymentStatus } from "@/backend";
@@ -12,12 +12,12 @@ export interface OrderProgress {
   label: string;
   hint: string;
   tone: ProgressTone;
-  /** 0..2 — Đã đặt → Tài xế nhận món → Đã giao. */
+  /** 0..2 — Đã đặt → Tài xế nhận sản phẩm → Đã giao. */
   step: number;
   finished: boolean;
 }
 
-export const PROGRESS_STEPS = ["Đã đặt", "Tài xế nhận món", "Đã giao"];
+export const PROGRESS_STEPS = ["Đã đặt", "Tài xế nhận sản phẩm", "Đã giao"];
 
 const DELIVERED_AFTER_MS = 2 * 3600 * 1000;
 
@@ -45,7 +45,7 @@ export function orderProgress(
   ) {
     return {
       label: "Đã giao",
-      hint: "Cảm ơn bạn đã đặt món!",
+      hint: "Cảm ơn bạn đã đặt hàng!",
       tone: "done",
       step: 2,
       finished: true,
@@ -54,7 +54,7 @@ export function orderProgress(
   if (pickedUp) {
     return {
       label: "Đang giao",
-      hint: "Tài xế đã nhận món, đang tới chỗ bạn.",
+      hint: "Tài xế đã nhận sản phẩm, đang tới chỗ bạn.",
       tone: "active",
       step: 1,
       finished: false,
@@ -63,15 +63,15 @@ export function orderProgress(
   if (o.paymentStatus === PaymentStatus.expired) {
     return {
       label: "Chờ tài xế",
-      hint: "Mã thanh toán đã hết hạn — tài xế tạo lại khi tới quán.",
+      hint: "Mã thanh toán đã hết hạn — tài xế tạo lại khi tới cửa hàng.",
       tone: "wait",
       step: 0,
       finished: false,
     };
   }
   return {
-    label: "Quán đang làm",
-    hint: "Tài xế thanh toán và nhận món tại quán.",
+    label: "Cửa hàng đang làm",
+    hint: "Tài xế thanh toán và nhận sản phẩm tại cửa hàng.",
     tone: "wait",
     step: 0,
     finished: false,

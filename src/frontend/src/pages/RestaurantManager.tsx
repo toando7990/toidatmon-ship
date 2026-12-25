@@ -1,6 +1,6 @@
 // RestaurantManager — page /admin/restaurants.
-// Bảng nhà hàng (listRestaurants) + form thêm/sửa (name, address, phone, visible)
-// + ẩn/hiện (visible toggle qua updateRestaurant) + override giá món
+// Bảng cửa hàng (listRestaurants) + form thêm/sửa (name, address, phone, visible)
+// + ẩn/hiện (visible toggle qua updateRestaurant) + override giá sản phẩm
 // (setRestaurantPriceOverride + getMenuForRestaurant). UI tiếng Việt.
 
 import type { Restaurant } from "@/backend";
@@ -58,13 +58,13 @@ export default function RestaurantManager() {
       },
       {
         onSuccess: () => {
-          notify("ok", "Đã thêm nhà hàng");
+          notify("ok", "Đã thêm cửa hàng");
           setMode({ kind: "list" });
         },
         onError: (e) =>
           notify(
             "err",
-            e instanceof Error ? e.message : "Lỗi khi thêm nhà hàng",
+            e instanceof Error ? e.message : "Lỗi khi thêm cửa hàng",
           ),
       },
     );
@@ -117,7 +117,7 @@ export default function RestaurantManager() {
     if (!confirmDelete) return;
     deleteMutation.mutate(confirmDelete.restaurantId, {
       onSuccess: () => {
-        notify("ok", "Đã xóa nhà hàng");
+        notify("ok", "Đã xóa cửa hàng");
         setConfirmDelete(null);
       },
       onError: (e) =>
@@ -138,10 +138,11 @@ export default function RestaurantManager() {
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
-            Quản lý nhà hàng
+            Quản lý cửa hàng
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Thêm, sửa, ẩn/hiện nhà hàng và override giá món theo từng cơ sở.
+            Thêm, sửa, ẩn/hiện cửa hàng và override giá sản phẩm theo từng cơ
+            sở.
           </p>
         </div>
         {mode.kind === "list" && (
@@ -152,7 +153,7 @@ export default function RestaurantManager() {
             className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-smooth hover:opacity-90"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
-            Thêm nhà hàng
+            Thêm cửa hàng
           </button>
         )}
       </header>
@@ -179,7 +180,7 @@ export default function RestaurantManager() {
         >
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-lg font-semibold text-foreground">
-              Thêm nhà hàng
+              Thêm cửa hàng
             </h2>
             <button
               type="button"
@@ -214,7 +215,7 @@ export default function RestaurantManager() {
         >
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-lg font-semibold text-foreground">
-              Sửa nhà hàng
+              Sửa cửa hàng
             </h2>
             <button
               type="button"
@@ -265,7 +266,7 @@ export default function RestaurantManager() {
             <StateScreen
               layout="inline"
               variant="error"
-              title="Lỗi tải danh sách nhà hàng"
+              title="Lỗi tải danh sách cửa hàng"
               description={
                 restaurantsQuery.error instanceof Error
                   ? restaurantsQuery.error.message
@@ -322,7 +323,7 @@ export default function RestaurantManager() {
               id="restaurant-delete-title"
               className="font-display text-lg font-semibold text-foreground"
             >
-              Xóa nhà hàng?
+              Xóa cửa hàng?
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Bạn có chắc muốn xóa{" "}
@@ -365,8 +366,8 @@ export default function RestaurantManager() {
       {mode.kind === "list" && restaurants.length > 0 && (
         <p className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
           <Tag className="h-3.5 w-3.5" aria-hidden="true" />
-          Bấm "Override giá" để thiết lập giá riêng cho từng món tại từng nhà
-          hàng.
+          Bấm "Override giá" để thiết lập giá riêng cho từng sản phẩm tại từng
+          nhà hàng.
         </p>
       )}
     </section>

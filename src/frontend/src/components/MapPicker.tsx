@@ -2,7 +2,7 @@
 // tự ghim vị trí giao hàng, thay cho geocoding từ địa chỉ chữ (không có
 // API geocoding nào được cấu hình trong dự án). Bấm/kéo trên bản đồ để
 // đặt marker — trả toạ độ qua onChange, dùng thẳng cho Lalamove "Get
-// Quotation" + tính nhà hàng gần nhất (không cần xử lý gì thêm).
+// Quotation" + tính cửa hàng gần nhất (không cần xử lý gì thêm).
 
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";

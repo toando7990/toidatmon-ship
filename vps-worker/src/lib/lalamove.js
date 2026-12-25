@@ -1,9 +1,9 @@
 // ============================================================
 // lib/lalamove.js — Lalamove API v3 client (Get Quotation)
 // ============================================================
-// Tái cấu trúc đặt món từ xa (Phần 4/6) — thay Ahamove (chưa từng tích
+// Tái cấu trúc đặt hàng từ xa (Phần 4/6) — thay Ahamove (chưa từng tích
 // hợp thật, xem comment cũ ở routes/quote.js) bằng Lalamove, tự động
-// tính phí ship + khoảng cách theo toạ độ nhà hàng/khách thật (Get
+// tính phí ship + khoảng cách theo toạ độ cửa hàng/khách thật (Get
 // Quotation API), không còn ước lượng 0 cứng như trước.
 //
 // XÁC THỰC: HMAC-SHA256 — đã tra cứu lại tài liệu chính thức của
@@ -145,7 +145,7 @@ async function getQuotation({
     distanceMeters: data.distance ? Number(data.distance.value) : null,
     // stopId của từng điểm — BẮT BUỘC để gọi placeOrder() sau này (Place
     // Order API cần biết điểm nào là pickup/drop trong quotation này).
-    // Theo đúng thứ tự đã gửi lên: index 0 = pickup (nhà hàng), index 1 =
+    // Theo đúng thứ tự đã gửi lên: index 0 = pickup (cửa hàng), index 1 =
     // drop (khách) — xem stops trong body getQuotation() ở trên.
     pickupStopId: data.stops?.[0]?.stopId ?? null,
     dropStopId: data.stops?.[1]?.stopId ?? null,
@@ -153,17 +153,17 @@ async function getQuotation({
 }
 
 // placeOrder — POST /v3/orders. GỌI THẬT SẼ TỰ ĐỘNG ĐIỀU ĐỘNG 1 TÀI XẾ VÀ
-// PHÁT SINH PHÍ THẬT TỪ TÀI KHOẢN LALAMOVE CỦA NHÀ HÀNG — không phải thao
+// PHÁT SINH PHÍ THẬT TỪ TÀI KHOẢN LALAMOVE CỦA CỬA HÀNG — không phải thao
 // tác có thể "thử rồi huỷ" miễn phí. Cần quotationId + pickupStopId/
 // dropStopId CÒN HIỆU LỰC (quotation Lalamove thường hết hạn sau khoảng 5
 // phút kể từ lúc tạo — xem lib getQuotation ở trên) — quotation hết hạn
 // sẽ khiến lệnh này thất bại, đây là tình huống BÌNH THƯỜNG cần xử lý
 // (không phải lỗi hệ thống), không phải chặn tạo đơn trong hệ thống —
-// nhà hàng vẫn có thể tự đặt tài xế thủ công qua app ngoài (phương án dự
+// cửa hàng vẫn có thể tự đặt tài xế thủ công qua app ngoài (phương án dự
 // phòng đã thống nhất từ đầu).
 // Chuẩn hoá SĐT Việt Nam sang E.164 (+84...) — BUG THẬT NGHIÊM TRỌNG đã
 // sửa: Lalamove CHỈ chấp nhận số điện thoại định dạng E.164 (kiểm tra bằng
-// libphonenumber của Google), nhưng hệ thống lưu SĐT nhà hàng/khách theo
+// libphonenumber của Google), nhưng hệ thống lưu SĐT cửa hàng/khách theo
 // định dạng nội địa ("0838656865") — MỌI lệnh placeOrder() trước đây đều
 // bị Lalamove từ chối (422), tài xế không bao giờ được gọi tự động dù
 // quotation hợp lệ. Bỏ khoảng trắng/dấu chấm/gạch ngang, rồi:

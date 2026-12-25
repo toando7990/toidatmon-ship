@@ -9,7 +9,7 @@
 //   - không đặt được tài xế ở hãng nào / lượt cuối không rõ kết quả;
 //   - đang tìm tài xế quá (số phút chuyển hãng + 3) phút;
 //   - đơn có toạ độ nhưng sau 3 phút vẫn chưa có lượt giao nào;
-//   - tài xế đã tới quán quá 10 phút mà đơn chưa thanh toán.
+//   - tài xế đã tới cửa hàng quá 10 phút mà đơn chưa thanh toán.
 // ============================================================
 
 const express = require('express');
@@ -24,7 +24,7 @@ const requireOps = requirePlatform(['ops']);
 const WINDOW_MS = 6 * 60 * 60 * 1000;
 const MIN = 60 * 1000;
 
-// Tên quán + SĐT chi nhánh (nhớ 5 phút) — để điều phối gọi quán.
+// Tên cửa hàng + SĐT chi nhánh (nhớ 5 phút) — để điều phối gọi cửa hàng.
 const restCache = new Map(); // tenantId → { at, rows }
 async function restaurantsOf(tenantId) {
   const hit = restCache.get(tenantId);
@@ -57,7 +57,7 @@ function attentionOf(row, d, settings, now) {
     return `Tìm tài xế quá ${Math.round((now - d.times.createdAt) / MIN)} phút`;
   }
   if (d.status === 'at_pickup' && row.payment_status !== 'paid' && d.times?.assignedAt && now - d.times.assignedAt > 10 * MIN) {
-    return 'Tài xế chờ ở quán quá 10 phút';
+    return 'Tài xế chờ ở cửa hàng quá 10 phút';
   }
   return '';
 }

@@ -43,7 +43,7 @@ export interface OrderPrep {
   handedAt: bigint;
 }
 
-/** Đơn tại quầy: ăn tại quán / mang về + ghi chú cho bếp. */
+/** Đơn tại quầy: dùng tại chỗ / mang về + ghi chú chuẩn bị hàng. */
 export interface KitchenNote {
   orderId: string;
   dineIn: boolean;
@@ -103,7 +103,7 @@ function api(actor: Backend): ConsoleActor {
   return a as ConsoleActor;
 }
 
-/** Có hàm của trang quản lý trong bindings chưa (dùng cho trang đặt món). */
+/** Có hàm của trang quản lý trong bindings chưa (dùng cho trang đặt hàng). */
 export function hasConsoleApi(actor: Backend | null): boolean {
   return (
     !!actor &&
@@ -204,19 +204,19 @@ export function roleOf(d: Device | null): ConsoleRole | null {
 
 export const ROLE_LABEL: Record<ConsoleRole, string> = {
   owner: "Chủ đối tác",
-  manager: "Quản lý nhà hàng",
+  manager: "Quản lý cửa hàng",
   staff: "Nhân viên",
   driver: "Giao nhận",
   accounting: "Kế toán",
   promo: "Khuyến mại",
 };
 
-/** Vai trò chỉ thấy 1 nhà hàng (máy gắn nhà hàng). */
+/** Vai trò chỉ thấy 1 cửa hàng (máy gắn cửa hàng). */
 export function isBranchRole(r: ConsoleRole): boolean {
   return r === "manager" || r === "staff" || r === "driver";
 }
 
-/** DeviceRole canister của vai trò quản lý "Quản lý nhà hàng" (bindings cũ chưa có). */
+/** DeviceRole canister của vai trò quản lý "Quản lý cửa hàng" (bindings cũ chưa có). */
 export const MANAGER_ROLE = "restaurantManager" as DeviceRole;
 
 // ---- Gọi canister ----
@@ -357,7 +357,7 @@ export async function markPrep(
 export const listPrep = (actor: Backend, tenantId: string) =>
   api(actor).listOrderPrep(tenantId);
 
-/** Ghi "ăn tại quán / mang về" + ghi chú bếp. Bindings cũ chưa có → bỏ qua. */
+/** Ghi "dùng tại chỗ / mang về" + ghi chú chuẩn bị. Bindings cũ chưa có → bỏ qua. */
 export async function setKitchenNote(
   actor: Backend,
   tenantId: string,
@@ -389,7 +389,7 @@ export async function listKitchenNotes(
   return fn.call(actor, tenantId);
 }
 
-/** Mã đơn ngắn đọc cho khách / bếp (5 ký tự cuối). */
+/** Mã đơn ngắn đọc cho khách / khu chuẩn bị (5 ký tự cuối). */
 export function shortCode(orderId: string): string {
   return orderId
     .replace(/[^A-Za-z0-9]/g, "")
@@ -403,7 +403,7 @@ export const listTenantOrders = (
   deviceId: string,
 ): Promise<Order[]> => actor.listOrders(tenantId, credentialFor(deviceId));
 
-/** Thêm món: chỉ tên, giá, ảnh (đơn vị/VAT/nhóm lấy mặc định). */
+/** Thêm sản phẩm: chỉ tên, giá, ảnh (đơn vị/VAT/nhóm lấy mặc định). */
 export async function addMenuItem(
   actor: Backend,
   tenantId: string,
@@ -463,7 +463,7 @@ export interface ItemDraft {
   image: Uint8Array | null;
 }
 
-/** Thêm / sửa món đầy đủ (đơn vị, VAT, danh mục, hiện với khách). */
+/** Thêm / sửa sản phẩm đầy đủ (đơn vị, VAT, danh mục, hiện với khách). */
 export async function saveMenuItemFull(
   actor: Backend,
   tenantId: string,
@@ -550,7 +550,7 @@ export async function listConsoleDevices(
   ownerDeviceId = "",
   roles: DeviceRole[] = [DeviceRole.tenantAdmin, DeviceRole.cashier],
 ): Promise<Device[]> {
-  // Bindings mới nhận thêm thẻ xác thực của máy chủ quán (tham số thứ 3).
+  // Bindings mới nhận thêm thẻ xác thực của máy chủ cửa hàng (tham số thứ 3).
   const list = actor.listDevicesByRole as unknown as (
     t: string,
     r: DeviceRole,
@@ -581,7 +581,7 @@ export async function createDeviceCode(
   );
 }
 
-// ---- Đơn: gom trạng thái canister + trạng thái bếp ----
+// ---- Đơn: gom trạng thái canister + trạng thái chuẩn bị ----
 
 export type ConsoleStage = "todo" | "wait" | "done";
 
@@ -646,7 +646,7 @@ export function timeOf(ns: bigint): string {
   });
 }
 
-// ---- Nhà hàng (Chủ đối tác tự quản lý — canister cho máy tenantAdmin) ----
+// ---- Cửa hàng (Chủ đối tác tự quản lý — canister cho máy tenantAdmin) ----
 
 type RestaurantResult =
   | { __kind__: "ok"; ok: Restaurant }
@@ -655,7 +655,7 @@ type RestaurantResult =
 function unwrapR(r: RestaurantResult): Restaurant {
   if (r.__kind__ === "err") {
     throw new Error(
-      r.err === "Admin only" ? "Chỉ Chủ đối tác được sửa nhà hàng" : r.err,
+      r.err === "Admin only" ? "Chỉ Chủ đối tác được sửa cửa hàng" : r.err,
     );
   }
   return r.ok;
@@ -670,7 +670,7 @@ export interface RestaurantDraft {
   lng: number;
 }
 
-/** Mã nhà hàng mới: "<đối tác>-<chuỗi ngẫu nhiên>". */
+/** Mã cửa hàng mới: "<đối tác>-<chuỗi ngẫu nhiên>". */
 export function newRestaurantId(tenantId: string): string {
   const rand = Math.random().toString(36).slice(2, 8);
   return `${tenantId}-${rand}`;
@@ -747,7 +747,7 @@ export async function setBranchPrice(
   if (r.__kind__ === "err") throw new Error(r.err);
 }
 
-/** Nhà hàng đã ghim vị trí (0,0 = chưa ghim — không gọi được tài xế). */
+/** Cửa hàng đã ghim vị trí (0,0 = chưa ghim — không gọi được tài xế). */
 export function hasPin(r: { lat: number; lng: number }): boolean {
   return !(r.lat === 0 && r.lng === 0);
 }

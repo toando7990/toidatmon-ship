@@ -1,5 +1,5 @@
 // Giai đoạn 1 trang đối tác: quét QR tài xế dạng đường link, che SĐT, quyền
-// gọi VPS (máy đối tác / admin hỗ trợ), nhà hàng đã ghim vị trí.
+// gọi VPS (máy đối tác / admin hỗ trợ), cửa hàng đã ghim vị trí.
 import { parsePickupQr } from "@/components/QrScannerDialog";
 import { maskPhone } from "@/lib/partner-api";
 import { hasPin, newRestaurantId } from "@/lib/partner-console";
@@ -36,7 +36,7 @@ describe("trang đối tác — giai đoạn 1", () => {
     expect(partnerAuthHeaders("")).toEqual({});
   });
 
-  it("nhà hàng chưa ghim vị trí (0,0) và mã nhà hàng mới theo đối tác", () => {
+  it("cửa hàng chưa ghim vị trí (0,0) và mã cửa hàng mới theo đối tác", () => {
     expect(hasPin({ lat: 0, lng: 0 })).toBe(false);
     expect(hasPin({ lat: 16.46, lng: 107.59 })).toBe(true);
     expect(newRestaurantId("bunbohue65")).toMatch(/^bunbohue65-[a-z0-9]{1,6}$/);

@@ -256,7 +256,7 @@ function PromoSystem1({
             Hệ 1 — theo khung giờ
           </h3>
           <p className="text-xs text-muted-foreground">
-            Chương trình KM áp dụng theo khung giờ, cho tất cả nhà hàng.
+            Chương trình KM áp dụng theo khung giờ, cho tất cả cửa hàng.
           </p>
         </div>
         {mode.kind === "list" && (
@@ -1923,10 +1923,10 @@ function SalesAnalytics() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 font-display">
                 <Flame className="h-4 w-4 text-primary" aria-hidden="true" />
-                Món bán chạy nhất
+                Sản phẩm bán chạy nhất
               </CardTitle>
               <CardDescription>
-                Top 10 món theo số lượng bán trong{" "}
+                Top 10 sản phẩm theo số lượng bán trong{" "}
                 {RANGE_LABELS[range].toLowerCase()} (không tính đơn đã huỷ).
               </CardDescription>
             </CardHeader>
@@ -2000,7 +2000,7 @@ export function SalesPromoReportingPage() {
         </h1>
         <p className="text-sm text-muted-foreground">
           Quản lý khuyến mại, theo dõi KM và báo cáo phân tích bán hàng trong
-          phạm vi nhà hàng được gắn.
+          phạm vi cửa hàng được gắn.
         </p>
       </div>
 

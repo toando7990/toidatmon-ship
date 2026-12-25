@@ -18,12 +18,12 @@ module {
     ((now + UTC7_OFFSET_NS()) / DAY_NS()).toNat();
   };
 
-  /// Chủ quán (#tenantAdmin) của đúng đối tác.
+  /// Chủ cửa hàng (#tenantAdmin) của đúng đối tác.
   public func isOwner(devices : DevicesLib.DevicesStore, auth : DeviceAuthTypes.DeviceAuthState, credential : Text, tenantId : Common.TenantId) : Bool {
     DevicesLib.deviceIsTenantAdmin(devices, auth, credential, tenantId);
   };
 
-  /// Chủ quán, Quản lý nhà hàng hoặc Nhân viên (#cashier) đang hoạt động của đúng đối tác.
+  /// Chủ cửa hàng, Quản lý cửa hàng hoặc Nhân viên (#cashier) đang hoạt động của đúng đối tác.
   public func isOwnerOrStaff(devices : DevicesLib.DevicesStore, auth : DeviceAuthTypes.DeviceAuthState, credential : Text, tenantId : Common.TenantId) : Bool {
     let ?deviceId = DeviceAuth.resolve(auth, credential) else return false;
     switch (devices.get(deviceId)) {
@@ -34,7 +34,7 @@ module {
     };
   };
 
-  /// Quản lý nhà hàng (#restaurantManager) của đúng nhà hàng `restaurantId`.
+  /// Quản lý cửa hàng (#restaurantManager) của đúng cửa hàng `restaurantId`.
   public func isManagerOf(devices : DevicesLib.DevicesStore, auth : DeviceAuthTypes.DeviceAuthState, credential : Text, tenantId : Common.TenantId, restaurantId : Text) : Bool {
     let ?deviceId = DeviceAuth.resolve(auth, credential) else return false;
     switch (devices.get(deviceId)) {
@@ -76,15 +76,15 @@ module {
     };
   };
 
-  /// Hết món tại 1 nhà hàng: key "tenantId|itemId|restaurantId".
-  /// restaurantId "" = hết ở MỌI nhà hàng (key cũ "tenantId|itemId").
+  /// Hết hàng tại 1 cửa hàng: key "tenantId|itemId|restaurantId".
+  /// restaurantId "" = hết ở MỌI cửa hàng (key cũ "tenantId|itemId").
   public func setSoldOutAt(store : Types.SoldOutStore, tenantId : Text, itemId : Text, restaurantId : Text, soldOut : Bool) {
     if (restaurantId == "") { return setSoldOut(store, tenantId, itemId, soldOut) };
     let k = key(tenantId, itemId) # "|" # restaurantId;
     if (soldOut) { store.add(k, vnDay(Time.now())) } else { store.remove(k) };
   };
 
-  /// Các món hết hôm nay: (itemId, restaurantId — "" = mọi nhà hàng).
+  /// Các sản phẩm hết hôm nay: (itemId, restaurantId — "" = mọi cửa hàng).
   public func soldOutTodayAt(store : Types.SoldOutStore, tenantId : Text) : [Types.SoldOutEntry] {
     let today = vnDay(Time.now());
     let prefix = tenantId # "|";
@@ -100,12 +100,12 @@ module {
     ).toArray();
   };
 
-  /// itemId các món đang báo hết Ở MỌI NHÀ HÀNG trong hôm nay (giờ VN).
+  /// itemId các sản phẩm đang báo hết Ở MỌI CỬA HÀNG trong hôm nay (giờ VN).
   public func soldOutToday(store : Types.SoldOutStore, tenantId : Text) : [Text] {
     soldOutTodayAt(store, tenantId).filter(func(e : Types.SoldOutEntry) : Bool = e.restaurantId == "").map(func(e : Types.SoldOutEntry) : Text = e.itemId);
   };
 
-  /// Dọn bản ghi "hết món" của những ngày trước (gọi khi ghi).
+  /// Dọn bản ghi "hết hàng" của những ngày trước (gọi khi ghi).
   public func pruneSoldOut(store : Types.SoldOutStore) {
     let today = vnDay(Time.now());
     let stale = store.entries().filter(func((_k : Text, d : Nat)) : Bool = d != today).map(func((k : Text, _d : Nat)) : Text = k).toArray();
@@ -129,7 +129,7 @@ module {
     next;
   };
 
-  /// Trạng thái bếp của các đơn tạo từ `sinceNs` trở đi (đơn cũ hơn bị dọn).
+  /// Trạng thái chuẩn bị của các đơn tạo từ `sinceNs` trở đi (đơn cũ hơn bị dọn).
   public func listPrep(store : Types.PrepStore, tenantId : Text, sinceNs : Nat) : [Types.OrderPrep] {
     let prefix = tenantId # "|";
     store.entries().filter(
@@ -137,7 +137,7 @@ module {
     ).map(func((_k : Text, p : Types.OrderPrep)) : Types.OrderPrep = p).toArray();
   };
 
-  /// Xoá trạng thái bếp cũ hơn 2 ngày để bộ nhớ không phình.
+  /// Xoá trạng thái chuẩn bị cũ hơn 2 ngày để bộ nhớ không phình.
   public func prunePrep(store : Types.PrepStore) {
     let limit : Int = Time.now() - 2 * DAY_NS();
     let stale = store.entries().filter(
@@ -146,7 +146,7 @@ module {
     for (k in stale.values()) { store.remove(k) };
   };
 
-  // ---- Ghi chú bếp của đơn tại quầy ----
+  // ---- Ghi chú chuẩn bị của đơn tại quầy ----
 
   public func setKitchenNote(store : Types.KitchenNoteStore, tenantId : Text, orderId : Text, dineIn : Bool, note : Text) : Types.KitchenNote {
     let n : Types.KitchenNote = { orderId; dineIn; note; at = Time.now().toNat() };

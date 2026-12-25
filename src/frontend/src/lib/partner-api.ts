@@ -1,7 +1,7 @@
 // API VPS cho trang quản lý đối tác (/quan-ly) — vps-worker/src/routes/
 // partner-console.js. Quyền (PartnerAuth):
 //   - máy của đối tác: auth = "partner:<deviceId~khoá>" → header X-Device;
-//   - admin Tôi Đặt Món ở chế độ Hỗ trợ đối tác: auth = vé admin
+//   - admin AnaShop ở chế độ Hỗ trợ đối tác: auth = vé admin
 //     (lib/payouts.ts getAdminTicket) + tenantId của đối tác đang hỗ trợ.
 
 import {
@@ -203,12 +203,12 @@ export const SUPPORT_ACTION_LABEL: Record<string, string> = {
   accept: "Nhận đơn",
   cancel: "Huỷ đơn",
   redispatch: "Gọi lại tài xế",
-  restaurant_add: "Thêm nhà hàng",
-  restaurant_update: "Sửa nhà hàng",
-  restaurant_delete: "Xoá nhà hàng",
+  restaurant_add: "Thêm cửa hàng",
+  restaurant_update: "Sửa cửa hàng",
+  restaurant_delete: "Xoá cửa hàng",
   pause: "Tạm nghỉ / mở lại",
   hours: "Đổi giờ nhận đơn",
-  menu: "Sửa món",
+  menu: "Sửa sản phẩm",
   devices: "Máy & nhân viên",
   change_request: "Gửi yêu cầu thay đổi",
 };

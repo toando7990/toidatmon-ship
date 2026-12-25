@@ -77,7 +77,7 @@ const IDL_FACTORY = ({ IDL }) => {
   // DeviceRole/Device — dùng cho getPartnerDevice (lib/device-guard.js,
   // routes/cash-payment.js, routes/create.js): biết máy gọi tới thuộc đối tác
   // nào, vai trò gì trước khi cho xem/sửa dữ liệu.
-  // tenantAdmin = Chủ quán (trang /quan-ly). Thiếu biến thể nào ở đây là
+  // tenantAdmin = Chủ cửa hàng (trang /quan-ly). Thiếu biến thể nào ở đây là
   // decode Device thất bại.
   const DeviceRole = IDL.Variant({
     accounting: IDL.Null, paymentQueue: IDL.Null, admin: IDL.Null,
@@ -110,8 +110,8 @@ const IDL_FACTORY = ({ IDL }) => {
     active: IDL.Bool,
   });
   // Restaurant — dùng cho listRestaurants (route mới POST /quote gọi
-  // Lalamove "Get Quotation": cần toạ độ nhà hàng làm điểm lấy hàng, xem
-  // lib/lalamove.js). lat/lng thêm ở Phần 1/6 tái cấu trúc đặt món từ xa.
+  // Lalamove "Get Quotation": cần toạ độ cửa hàng làm điểm lấy hàng, xem
+  // lib/lalamove.js). lat/lng thêm ở Phần 1/6 tái cấu trúc đặt hàng từ xa.
   const Restaurant = IDL.Record({
     restaurantId: IDL.Text,
     name: IDL.Text,
@@ -208,11 +208,11 @@ const IDL_FACTORY = ({ IDL }) => {
     changeOrderRestaurant: IDL.Func([IDL.Text, IDL.Text, IDL.Text], [ResultOrder], []),
     getOrderStatus: IDL.Func([IDL.Text, IDL.Text], [ResultOrderStatus], ['query']),
     isStoreOpen: IDL.Func([IDL.Text], [IDL.Bool], ['query']),
-    // Giai đoạn 3: giờ nhận đơn + tạm nghỉ TỪNG nhà hàng.
+    // Giai đoạn 3: giờ nhận đơn + tạm nghỉ TỪNG cửa hàng.
     isRestaurantOpen: IDL.Func([IDL.Text, IDL.Text], [IDL.Bool], ['query']),
     // Tra thiết bị theo thẻ xác thực "deviceId~khoá" (giai đoạn 1 bảo mật thiết bị).
     getPartnerDevice: IDL.Func([IDL.Text], [IDL.Opt(Device)], ['query']),
-    // Máy cấp sàn (nhân viên Tôi Đặt Món) — lib/platform-guard.js.
+    // Máy cấp sàn (nhân viên AnaShop) — lib/platform-guard.js.
     getPlatformDevice: IDL.Func([IDL.Text], [IDL.Opt(PlatformDeviceView)], ['query']),
     // KM chung do sàn tài trợ: [("tenantId|mã", từ lúc ns)] + phiếu thuộc chương trình nào.
     listPlatformFundedPromos: IDL.Func([], [IDL.Vec(IDL.Tuple(IDL.Text, IDL.Int))], ['query']),
@@ -224,7 +224,7 @@ const IDL_FACTORY = ({ IDL }) => {
       [],
     ),
     listTenants: IDL.Func([IDL.Bool], [IDL.Vec(TenantSummary)], ['query']),
-    // Tham số phí đơn online của quán (đối soát) — VPS ký HMAC "fee-params|tenantId".
+    // Tham số phí đơn online của cửa hàng (đối soát) — VPS ký HMAC "fee-params|tenantId".
     getFeeParamsForVps: IDL.Func([IDL.Text, IDL.Text], [IDL.Variant({
       ok: IDL.Vec(IDL.Record({
         scope: IDL.Text, key: IDL.Text,
@@ -232,7 +232,7 @@ const IDL_FACTORY = ({ IDL }) => {
       })),
       err: IDL.Text,
     })], ['query']),
-    // Tài khoản nhận tiền QR của đơn tại quầy (tiền về thẳng quán).
+    // Tài khoản nhận tiền QR của đơn tại quầy (tiền về thẳng cửa hàng).
     getCounterPaymentAccount: IDL.Func([IDL.Text], [IDL.Opt(IDL.Record({
       bankBin: IDL.Text, bankName: IDL.Text, vaAccountNumber: IDL.Text,
       accountName: IDL.Text, merchantId: IDL.Text, enabled: IDL.Bool,
@@ -407,8 +407,8 @@ async function isStoreOpen(tenantId) {
   return await actor.isStoreOpen(tenantOr(tenantId));
 }
 
-// isRestaurantOpen — nhà hàng có đang nhận đơn không (giờ riêng theo ngày,
-// tạm nghỉ từng nhà hàng, tạm nghỉ toàn đối tác). Canister cũ chưa có hàm
+// isRestaurantOpen — cửa hàng có đang nhận đơn không (giờ riêng theo ngày,
+// tạm nghỉ từng cửa hàng, tạm nghỉ toàn đối tác). Canister cũ chưa có hàm
 // này → ném lỗi, nơi gọi rơi về isStoreOpen.
 async function isRestaurantOpen(tenantId, restaurantId) {
   const actor = getActor();
@@ -428,14 +428,14 @@ async function getDeviceByCredential(credential) {
   return { ...d, role: Object.keys(d.role)[0] };
 }
 
-// Tài khoản nhận tiền QR tại quầy của quán, null nếu chưa cài.
+// Tài khoản nhận tiền QR tại quầy của cửa hàng, null nếu chưa cài.
 async function getCounterPaymentAccount(tenantId) {
   const actor = getActor();
   const r = await actor.getCounterPaymentAccount(tenantOr(tenantId));
   return (Array.isArray(r) ? r[0] : r) || null;
 }
 
-// Tham số phí của quán: [{ scope, key, versions:[{ value, effectiveFrom(ns) }] }].
+// Tham số phí của cửa hàng: [{ scope, key, versions:[{ value, effectiveFrom(ns) }] }].
 async function getFeeParams(tenantId) {
   const actor = getActor();
   const t = tenantOr(tenantId);
@@ -448,14 +448,14 @@ async function getFeeParams(tenantId) {
   }));
 }
 
-// Quán đang có gói bán tại quầy (đã tính hạn).
+// Cửa hàng đang có gói bán tại quầy (đã tính hạn).
 async function getCounterPlanActive(tenantId) {
   const actor = getActor();
   const st = await actor.getPartnerSettings(tenantOr(tenantId));
   return !!st.counterPlan;
 }
 
-// Danh sách đối tác đang hoạt động (cron chạy lần lượt cho từng quán).
+// Danh sách đối tác đang hoạt động (cron chạy lần lượt cho từng cửa hàng).
 // Nhớ 10 phút — danh sách đối tác ít thay đổi, cron gọi mỗi phút.
 let _tenantsCache = null;
 async function listActiveTenants() {
@@ -479,7 +479,7 @@ async function listActiveTenantIds() {
 }
 
 // listRestaurants — query có sẵn ở canister, dùng cho route mới POST
-// /quote: cần toạ độ (lat/lng) nhà hàng để gọi Lalamove "Get Quotation"
+// /quote: cần toạ độ (lat/lng) cửa hàng để gọi Lalamove "Get Quotation"
 // làm điểm lấy hàng.
 async function listRestaurants(tenantId) {
   const actor = getActor();
@@ -528,8 +528,8 @@ async function cancelOrder(orderId) {
   return await actor.cancelOrder(orderId, hmacSig);
 }
 
-// changeOrderRestaurant — khách tự đổi nhà hàng của đơn CHƯA THANH TOÁN
-// (Giai đoạn 4a, trường hợp đặt tài xế đến nhầm nhà hàng). Canister tự
+// changeOrderRestaurant — khách tự đổi cửa hàng của đơn CHƯA THANH TOÁN
+// (Giai đoạn 4a, trường hợp đặt tài xế đến nhầm cửa hàng). Canister tự
 // kiểm tra paymentStatus=#unpaid — #err (đã thanh toán/huỷ/không tồn tại)
 // KHÔNG phải lỗi hệ thống, chỉ đơn giản là không đổi được, trả nguyên văn
 // cho route xử lý.

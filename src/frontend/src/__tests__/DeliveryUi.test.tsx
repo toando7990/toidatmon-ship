@@ -148,7 +148,7 @@ describe("DeliveryLine (thẻ đơn /driver)", () => {
     provider: "ahamove",
     providerName: "Ahamove",
     status: "at_pickup",
-    statusLabel: "Tài xế đã tới quán",
+    statusLabel: "Tài xế đã tới cửa hàng",
     step: 1,
     driver: { name: "Hùng", phone: "", plate: "29B1-123.45" },
     switched: { from: "lalamove", fromName: "Lalamove", reason: "x", at: 0 },
@@ -161,7 +161,7 @@ describe("DeliveryLine (thẻ đơn /driver)", () => {
     const el = screen.getByTestId("line");
     expect(el).toHaveTextContent("Ahamove");
     expect(el).toHaveTextContent("Tài xế Hùng · 29B1-123.45");
-    expect(el).toHaveTextContent("tài xế đã tới quán");
+    expect(el).toHaveTextContent("tài xế đã tới cửa hàng");
     expect(el).toHaveTextContent("Đã chuyển từ Lalamove");
   });
 

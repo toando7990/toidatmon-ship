@@ -89,7 +89,7 @@ export function AnalyticsDashboard() {
       ? { partner: partnerName(t), brand: t.name }
       : { partner: id, brand: "" };
   };
-  // Danh sách nhà hàng thật (canister getRestaurants) — dùng để đối chiếu
+  // Danh sách cửa hàng thật (canister getRestaurants) — dùng để đối chiếu
   // tên + địa chỉ chi nhánh thật, vì AnalyticsResponse.byRestaurant.name của
   // VPS chỉ là restaurantId lặp lại (VPS SQLite không có bảng restaurants).
   const { data: restaurants } = useRestaurants();
@@ -321,7 +321,7 @@ export function AnalyticsDashboard() {
                     <tr className="border-b text-left text-xs text-muted-foreground">
                       <th className="py-2">Đối tác</th>
                       <th className="py-2">Thương hiệu</th>
-                      <th className="py-2 text-right">Nhà hàng</th>
+                      <th className="py-2 text-right">Cửa hàng</th>
                       <th className="py-2 text-right">Đơn</th>
                       <th className="py-2 text-right">Doanh thu</th>
                       <th className="py-2 text-right">Huỷ</th>
@@ -383,15 +383,15 @@ export function AnalyticsDashboard() {
             </CardContent>
           </Card>
 
-          {/* Món bán chạy nhất */}
+          {/* Sản phẩm bán chạy nhất */}
           <Card data-ocid="analytics.top_items_card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 font-display">
                 <Flame className="h-4 w-4 text-primary" aria-hidden="true" />
-                Món bán chạy nhất
+                Sản phẩm bán chạy nhất
               </CardTitle>
               <CardDescription>
-                Top 10 món theo số lượng bán trong{" "}
+                Top 10 sản phẩm theo số lượng bán trong{" "}
                 {RANGE_LABELS[range].toLowerCase()} (không tính đơn đã huỷ).
               </CardDescription>
             </CardHeader>

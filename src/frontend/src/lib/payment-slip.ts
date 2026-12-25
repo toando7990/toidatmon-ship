@@ -12,7 +12,7 @@
 //     MỌI thiết bị kể cả iPhone (AirPrint, máy in Bluetooth qua app hãng,
 //     "Lưu PDF"...). Mặc định vì chạy được ở mọi nơi.
 //
-// KHÔNG in mã nhận hàng — mã này cố ý che với nhân viên quán (chỉ khách/
+// KHÔNG in mã nhận hàng — mã này cố ý che với nhân viên cửa hàng (chỉ khách/
 // tài xế biết, dùng để xác minh đúng người đến lấy hàng).
 // ============================================================
 

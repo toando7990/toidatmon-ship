@@ -1,7 +1,7 @@
 // Thông tin doanh nghiệp in trên phiếu (phiếu thanh toán, phiếu hoá đơn) —
-// của ĐÚNG quán đang xem. TenantProvider gọi setCurrentCompanyTenant() khi đã
-// biết quán; các hàm in đọc currentCompanyInfo(). Trường nào quán chưa khai
-// báo thì để trống (không in dòng đó) — không bao giờ in thông tin quán khác.
+// của ĐÚNG cửa hàng đang xem. TenantProvider gọi setCurrentCompanyTenant() khi đã
+// biết cửa hàng; các hàm in đọc currentCompanyInfo(). Trường nào cửa hàng chưa khai
+// báo thì để trống (không in dòng đó) — không bao giờ in thông tin cửa hàng khác.
 
 import type { Tenant } from "@/types";
 
@@ -20,17 +20,17 @@ export function setCurrentCompanyTenant(tenant: Tenant | null) {
 
 export function getCompanyInfo(tenant: Tenant | null | undefined): CompanyInfo {
   if (!tenant) {
-    return { name: "Tôi Đặt Món", taxCode: "", address: "", phone: "" };
+    return { name: "AnaShop", taxCode: "", address: "", phone: "" };
   }
   return {
-    name: tenant.companyName?.trim() || tenant.name?.trim() || "Tôi Đặt Món",
+    name: tenant.companyName?.trim() || tenant.name?.trim() || "AnaShop",
     taxCode: tenant.taxCode?.trim() ?? "",
     address: tenant.address?.trim() ?? "",
     phone: tenant.phone?.trim() ?? "",
   };
 }
 
-/** Thông tin của quán đang hoạt động trên trang này. */
+/** Thông tin của cửa hàng đang hoạt động trên trang này. */
 export function currentCompanyInfo(): CompanyInfo {
   return getCompanyInfo(current);
 }

@@ -1,18 +1,18 @@
 // ============================================================
-// lib/payouts.js — đối soát tiền đơn online với từng quán (giai đoạn 4)
+// lib/payouts.js — đối soát tiền đơn online với từng cửa hàng (giai đoạn 4)
 // ============================================================
 // Đơn tính vào đối soát: đơn ONLINE (không phải tại quầy) đã thanh toán, chưa
 // huỷ, chưa nằm trong phiếu trả nào, tạo trước mốc chốt.
-//   - Tôi Đặt Món thu hộ (QR chuyển khoản về tài khoản nền tảng) → phải trả quán.
-//   - Quán tự thu (tài xế trả tiền mặt tại quán) → không phải trả, nhưng vẫn
+//   - AnaShop thu hộ (QR chuyển khoản về tài khoản nền tảng) → phải trả cửa hàng.
+//   - Cửa hàng tự thu (tài xế trả tiền mặt tại cửa hàng) → không phải trả, nhưng vẫn
 //     tính phí.
 // Phí mỗi đơn = amount × online_fee_percent% + online_fee_fixed, theo mức có
-// hiệu lực LÚC ĐẶT ĐƠN (cài ở /admin/cai-dat, chung hoặc riêng quán).
+// hiệu lực LÚC ĐẶT ĐƠN (cài ở /admin/cai-dat, chung hoặc riêng cửa hàng).
 // Khuyến mại chung do sàn tài trợ (đánh dấu ở canister, ghi vào đơn lúc
 // đặt): tiền giảm của chương trình đó do đối tác góp promo_share_percent%,
 // sàn bù phần còn lại → "Sàn hỗ trợ KM" cộng vào tiền trả đối tác.
 // Cần trả ĐỐI TÁC = tiền thu hộ − tổng phí + sàn hỗ trợ KM (âm = đối tác cần
-// nộp lại Tôi Đặt Món). Đối soát theo ĐỐI TÁC (gộp mọi quán của đối tác).
+// nộp lại AnaShop). Đối soát theo ĐỐI TÁC (gộp mọi cửa hàng của đối tác).
 // Đơn tại quầy không tính phí theo đơn (gói tháng) → không vào đối soát.
 // ============================================================
 
@@ -68,7 +68,7 @@ function tenantsWithPending(db, cutoffMs) {
   ).all(cutoffMs).map((r) => r.tenant_id);
 }
 
-/** Tổng hợp các đơn chưa đối soát của 1 quán. */
+/** Tổng hợp các đơn chưa đối soát của 1 cửa hàng. */
 function summarize(orders, entries, tenantId) {
   const lines = orders.map((o) => ({
     orderId: o.order_id,

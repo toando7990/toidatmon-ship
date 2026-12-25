@@ -96,11 +96,11 @@ router.put('/customers/:email', async (req, res) => {
   const name = String(body.name || '').trim();
   const phone = String(body.phone || '').trim();
   const notifyKm = body.notifyKm === true ? 1 : 0;
-  // "Nhà hàng yêu thích" — TUỲ CHỌN, khác name/phone (bắt buộc). undefined
+  // "Cửa hàng yêu thích" — TUỲ CHỌN, khác name/phone (bắt buộc). undefined
   // (không gửi) → giữ nguyên giá trị cũ trong DB (COALESCE), không ghi đè
   // về rỗng — cho phép gọi PUT chỉ để đổi tên/SĐT mà không đụng tới nhà
   // hàng yêu thích đã chọn trước đó, và ngược lại (CreateOrder.tsx gọi
-  // riêng để đổi nhà hàng yêu thích, không có form đầy đủ tên/SĐT).
+  // riêng để đổi cửa hàng yêu thích, không có form đầy đủ tên/SĐT).
   const favoriteRestaurantId =
     body.favoriteRestaurantId !== undefined
       ? String(body.favoriteRestaurantId).trim()

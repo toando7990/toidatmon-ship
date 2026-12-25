@@ -222,7 +222,7 @@ export function EnterpriseActivationForm({
       </form>
 
       <p className="text-center text-xs text-muted-foreground">
-        Không có mã? Liên hệ quản trị viên nhà hàng để được cấp mã kích hoạt cho
+        Không có mã? Liên hệ quản trị viên cửa hàng để được cấp mã kích hoạt cho
         vai trò doanh nghiệp.
       </p>
     </section>

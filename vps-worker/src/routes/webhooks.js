@@ -107,9 +107,9 @@ function verifyTingeeWebhook(req, res, next) {
   next();
 }
 
-// Webhook Tingee RIÊNG của từng quán (đơn tại quầy, tiền về thẳng quán):
-// quán dán URL /webhook/tingee/<tenantId> vào Tingee của quán; chữ ký kiểm
-// bằng secret Tingee của chính quán đó.
+// Webhook Tingee RIÊNG của từng cửa hàng (đơn tại quầy, tiền về thẳng cửa hàng):
+// cửa hàng dán URL /webhook/tingee/<tenantId> vào Tingee của cửa hàng; chữ ký kiểm
+// bằng secret Tingee của chính cửa hàng đó.
 function verifyPartnerTingeeWebhook(req, res, next) {
   const cfg = partnerTingee.getConfig(req.app.locals.db, String(req.params.tenantId || ''));
   if (!cfg) return res.status(404).json({ error: 'partner tingee not configured' });
@@ -173,8 +173,8 @@ router.post('/webhook/tingee/:tenantId', verifyPartnerTingeeWebhook, (req, res, 
   handleTingeeWebhook(req, res, next, String(req.params.tenantId)),
 );
 
-// tenantId = null: webhook của Tingee Tôi Đặt Món (đơn tiền về nền tảng).
-// tenantId = quán: webhook Tingee riêng của quán (chỉ đơn tiền về quán đó).
+// tenantId = null: webhook của Tingee AnaShop (đơn tiền về nền tảng).
+// tenantId = cửa hàng: webhook Tingee riêng của cửa hàng (chỉ đơn tiền về cửa hàng đó).
 async function handleTingeeWebhook(req, res, next, tenantId) {
   try {
     const db = req.app.locals.db;

@@ -57,10 +57,10 @@ async function checkCounterDevice(tenantId, restaurantId, credential) {
   const roleOk = device && ['cashier', 'tenantAdmin', 'restaurantManager'].includes(device.role);
   const restOk = device && (device.restaurantId === '' || device.restaurantId === restaurantId);
   if (!roleOk || device.tenantId !== tenantId || !restOk) {
-    return { ok: false, status: 403, error: 'Máy này không có quyền bán tại quầy của quán.' };
+    return { ok: false, status: 403, error: 'Máy này không có quyền bán tại quầy của cửa hàng.' };
   }
   if (!plan) {
-    return { ok: false, status: 403, error: 'Quán chưa đăng ký gói bán tại quầy.' };
+    return { ok: false, status: 403, error: 'Cửa hàng chưa đăng ký gói bán tại quầy.' };
   }
   return { ok: true, device };
 }
@@ -93,8 +93,8 @@ router.post('/order/create', async (req, res, next) => {
       return res.status(400).json({ ok: false, error: 'Missing required fields' });
     }
 
-    // Đơn tại quầy: phải do máy Chủ quán / Nhân viên của đúng quán tạo, và
-    // quán đang có gói bán quầy (đơn quầy được Giờ Vàng không cần email và
+    // Đơn tại quầy: phải do máy Chủ cửa hàng / Nhân viên của đúng cửa hàng tạo, và
+    // cửa hàng đang có gói bán quầy (đơn quầy được Giờ Vàng không cần email và
     // được xác nhận tiền mặt — không để ai gửi isCounterOrder tuỳ ý).
     if (isCounterOrder) {
       const check = await checkCounterDevice(tenantId, restaurantId, body.deviceCredential);
@@ -106,8 +106,8 @@ router.post('/order/create', async (req, res, next) => {
     // không chặn (nhân viên đang trực tại quầy). Lỗi mạng: cho qua, ghi log.
     if (!isCounterOrder) {
       try {
-        // Giai đoạn 3: kiểm tra đúng nhà hàng khách chọn (giờ riêng, tạm
-        // nghỉ từng nhà hàng). Canister cũ chưa có hàm → kiểm tra chung.
+        // Giai đoạn 3: kiểm tra đúng cửa hàng khách chọn (giờ riêng, tạm
+        // nghỉ từng cửa hàng). Canister cũ chưa có hàm → kiểm tra chung.
         let open;
         try {
           open = restaurantId
@@ -118,7 +118,7 @@ router.post('/order/create', async (req, res, next) => {
           open = await canister.isStoreOpen(tenantId);
         }
         if (!open) {
-          return res.status(409).json({ ok: false, code: 'STORE_CLOSED', error: restaurantId ? 'Nhà hàng này đang tạm nghỉ hoặc ngoài giờ nhận đơn. Vui lòng chọn nhà hàng khác hoặc quay lại sau.' : 'Quán đang tạm nghỉ hoặc ngoài giờ nhận đơn. Vui lòng quay lại sau.' });
+          return res.status(409).json({ ok: false, code: 'STORE_CLOSED', error: restaurantId ? 'Cửa hàng này đang tạm nghỉ hoặc ngoài giờ nhận đơn. Vui lòng chọn cửa hàng khác hoặc quay lại sau.' : 'Cửa hàng đang tạm nghỉ hoặc ngoài giờ nhận đơn. Vui lòng quay lại sau.' });
         }
       } catch (e) {
         console.error('[create] isStoreOpen lỗi:', tenantId, e.message);
@@ -128,7 +128,7 @@ router.post('/order/create', async (req, res, next) => {
     // Chi nhánh phải thuộc đúng đối tác (không cho tạo đơn chéo đối tác).
     try {
       if (!(await restaurantBelongsTo(tenantId, restaurantId))) {
-        return res.status(400).json({ ok: false, error: 'Chi nhánh không thuộc quán này.' });
+        return res.status(400).json({ ok: false, error: 'Chi nhánh không thuộc cửa hàng này.' });
       }
     } catch (e) {
       console.error('[create] listRestaurants lỗi:', tenantId, e.message);
@@ -153,7 +153,7 @@ router.post('/order/create', async (req, res, next) => {
     // Bất kỳ điều kiện nào không đạt → #err, KHÔNG chặn tạo đơn — chỉ đơn
     // giản là không có KM (theo quyết định đã chốt). goodsAmount ở đây
     // CHƯA trừ KM — dùng làm "tổng tiền đơn" để canister so khớp mức chiết
-    // khấu (đã gồm VAT, đúng số khách nhìn thấy lúc đặt món).
+    // khấu (đã gồm VAT, đúng số khách nhìn thấy lúc đặt hàng).
     let kmProgramCode = '';
     let kmDiscountAmount = 0;
     if (isCounterOrder) {
@@ -209,7 +209,7 @@ router.post('/order/create', async (req, res, next) => {
 
     // Không tự đặt đơn Lalamove ở bước tạo đơn (việc đó ở Phần 6/6) — chỉ
     // lưu lại phí ship Lalamove đã báo giá lúc /quote để tham khảo/báo
-    // cáo. Tài xế vẫn thanh toán tiền HÀNG trực tiếp với nhà hàng (không
+    // cáo. Tài xế vẫn thanh toán tiền HÀNG trực tiếp với cửa hàng (không
     // đổi — quyết định nghiệp vụ đã thống nhất khi tái cấu trúc luồng
     // này) — QR thanh toán KHÔNG bao gồm phí ship, xem amount bên dưới.
     const ahamoveOrderId = frontendAhamoveOrderId || '';

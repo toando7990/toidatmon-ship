@@ -234,7 +234,7 @@ export function DeliveryAddressPanel({ email }: DeliveryAddressPanelProps) {
           className="rounded-lg border border-dashed border-border bg-card/50 px-4 py-6 text-center text-sm text-muted-foreground"
           data-ocid="delivery_address.empty_state"
         >
-          Chưa có địa chỉ nhận hàng nào. Thêm 1 địa chỉ để đặt món từ xa.
+          Chưa có địa chỉ nhận hàng nào. Thêm 1 địa chỉ để đặt hàng từ xa.
         </p>
       )}
 

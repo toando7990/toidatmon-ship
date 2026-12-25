@@ -97,8 +97,8 @@ module {
 
   // Return all menu items (visible + hidden) for admin CỦA 1 ĐỐI TÁC. ẢNH
   // LUÔN RỖNG (xem getItemImage bên dưới). Lý do: response chứa TOÀN BỘ ảnh
-  // của mọi món đã vượt giới hạn kích thước phản hồi IC (3MB/3,145,728
-  // byte) khi số món + dung lượng ảnh tích luỹ đủ lớn — lỗi "application
+  // của mọi sản phẩm đã vượt giới hạn kích thước phản hồi IC (3MB/3,145,728
+  // byte) khi số sản phẩm + dung lượng ảnh tích luỹ đủ lớn — lỗi "application
   // payload size ... cannot be larger than 3145728", sập hẳn tính năng xem
   // menu cho MỌI khách hàng. Ảnh giờ lấy riêng qua getItemImage(itemId) —
   // mỗi lần gọi chỉ 1 ảnh, không bao giờ chạm giới hạn dù catalogue phình
@@ -211,7 +211,7 @@ module {
   };
 
   // Set a price override for a (restaurantId, itemId) pair. price = 0 →
-  // BỎ giá riêng (dùng lại giá chung) — trước đây lưu 0 làm món thành 0đ.
+  // BỎ giá riêng (dùng lại giá chung) — trước đây lưu 0 làm sản phẩm thành 0đ.
   public func setRestaurantPriceOverride(
     overrides : Overrides,
     restaurantId : Text,
@@ -264,9 +264,9 @@ module {
       });
   };
 
-  // Trả về ảnh (Blob) của ĐÚNG 1 món theo itemId — mỗi lần gọi 1 ảnh duy
+  // Trả về ảnh (Blob) của ĐÚNG 1 sản phẩm theo itemId — mỗi lần gọi 1 ảnh duy
   // nhất, không bao giờ vượt giới hạn kích thước phản hồi IC dù catalogue có
-  // bao nhiêu món. null nếu không tìm thấy item hoặc item không có ảnh.
+  // bao nhiêu sản phẩm. null nếu không tìm thấy item hoặc item không có ảnh.
   public func getItemImage(menus : Menus, itemId : Text) : ?Blob {
     switch (menus.get(itemId)) {
       case null { null };
@@ -276,7 +276,7 @@ module {
     };
   };
 
-  // Bật/tắt hiển thị món CHỈ đổi field visible, KHÔNG đụng tới các field
+  // Bật/tắt hiển thị sản phẩm CHỈ đổi field visible, KHÔNG đụng tới các field
   // khác (đặc biệt là image) — tách riêng khỏi updateItem để tránh rủi ro
   // ghi đè nhầm ảnh thật bằng giá trị rỗng khi caller không có sẵn ảnh gốc
   // trong tay (ví dụ MenuItemTable.tsx bật/tắt hiển thị không tải lại ảnh).
@@ -299,7 +299,7 @@ module {
     };
   };
 
-  // Xếp món theo thứ tự Chủ đối tác kéo thả (setMenuOrder). Món không có
+  // Xếp sản phẩm theo thứ tự Chủ đối tác kéo thả (setMenuOrder). Sản phẩm không có
   // trong danh sách giữ thứ tự cũ, xếp sau cùng.
   public func sortByOrder(items : [Types.MenuItem], order : ?[Text]) : [Types.MenuItem] {
     let ?ids = order else return items;

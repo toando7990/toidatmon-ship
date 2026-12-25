@@ -29,7 +29,7 @@ export interface ApplicationInput {
   taxCode: string;
   registrationNumber: string;
   representativeName: string;
-  /** Địa chỉ trụ sở của ĐỐI TÁC (khác địa chỉ nhà hàng). */
+  /** Địa chỉ trụ sở của ĐỐI TÁC (khác địa chỉ cửa hàng). */
   headOfficeAddress: string;
   usesEInvoice: boolean;
   bankName: string;
@@ -139,7 +139,7 @@ export async function listPartnerApplicationsAs(
   return unwrap(await fn.call(actor, credential, statusFilter));
 }
 
-/** Máy sàn Phát triển đối tác: sơ duyệt — yêu cầu quán bổ sung hồ sơ. */
+/** Máy sàn Phát triển đối tác: sơ duyệt — yêu cầu cửa hàng bổ sung hồ sơ. */
 export async function requestApplicationInfo(
   actor: Backend,
   credential: string,
@@ -235,7 +235,7 @@ export function validateStep(
     const n = Number(d.branchCount);
     if (!Number.isInteger(n) || n < 1 || n > 1000)
       e.branchCount = "Số cơ sở từ 1 đến 1000";
-    if (blank(d.storeAddress)) e.storeAddress = "Nhập địa chỉ nhà hàng chính";
+    if (blank(d.storeAddress)) e.storeAddress = "Nhập địa chỉ cửa hàng chính";
   }
   if (step === 1) {
     if (blank(d.headOfficeAddress))

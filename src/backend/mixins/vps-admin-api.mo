@@ -8,10 +8,10 @@ import SecretTypes "../types/secret";
 import PlatformParamsLib "../lib/platform-params";
 import PlatformParamsTypes "../types/platform-params";
 
-// Cầu nối admin ↔ VPS cho đối soát / trả tiền cho quán (giai đoạn 4).
+// Cầu nối admin ↔ VPS cho đối soát / trả tiền cho cửa hàng (giai đoạn 4).
 //   - issueVpsAdminTicket: admin (Internet Identity) xin "vé" ngắn hạn, ký
 //     HMAC bằng VPS_SECRET; trang admin gửi vé cho VPS, VPS tự kiểm chữ ký.
-//   - getFeeParamsForVps: VPS (ký HMAC) đọc tham số phí của 1 quán để tính
+//   - getFeeParamsForVps: VPS (ký HMAC) đọc tham số phí của 1 cửa hàng để tính
 //     phí từng đơn theo đúng mức có hiệu lực lúc đặt đơn.
 mixin (
   accessControlState : AccessControl.AccessControlState,
@@ -28,7 +28,7 @@ mixin (
     #ok({ principal; expiresAt; sig = HmacLib.hmacSha256(secretState.vpsSecret, payload) });
   };
 
-  /// Phí đơn online của quán: phiên bản chung + riêng quán của các khoá phí.
+  /// Phí đơn online của cửa hàng: phiên bản chung + riêng cửa hàng của các khoá phí.
   public query func getFeeParamsForVps(
     tenantId : Common.TenantId,
     hmac : Text,

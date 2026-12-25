@@ -1,7 +1,7 @@
 // PlatformSettings — /admin/cai-dat (admin trung tâm).
-// Tham số kinh doanh của Tôi Đặt Món: phí, % góp khuyến mại, lịch trả tiền,
-// kênh liên hệ. Mỗi thay đổi có ngày hiệu lực; đặt chung hoặc riêng từng quán.
-// Quán thấy giá trị đang áp dụng và thông báo thay đổi sắp tới ở /quan-ly.
+// Tham số kinh doanh của AnaShop: phí, % góp khuyến mại, lịch trả tiền,
+// kênh liên hệ. Mỗi thay đổi có ngày hiệu lực; đặt chung hoặc riêng từng cửa hàng.
+// Cửa hàng thấy giá trị đang áp dụng và thông báo thay đổi sắp tới ở /quan-ly.
 
 import { StateScreen } from "@/components/AppStates";
 import { SkeletonList } from "@/components/Skeletons";
@@ -183,11 +183,11 @@ function ParamCard({
               onChange={(e) => setDate(e.target.value)}
             />
             <p className="text-xs text-muted-foreground">
-              Để trống = áp dụng ngay. Quán thấy thông báo trước ngày đổi.
+              Để trống = áp dụng ngay. Cửa hàng thấy thông báo trước ngày đổi.
             </p>
           </div>
           <div className="space-y-1">
-            <Label htmlFor={`${idBase}-note`}>Ghi chú cho quán</Label>
+            <Label htmlFor={`${idBase}-note`}>Ghi chú cho cửa hàng</Label>
             <Input
               id={`${idBase}-note`}
               value={note}
@@ -256,16 +256,16 @@ export default function PlatformSettings() {
           value={scope}
           onChange={(e) => setScope(e.target.value)}
         >
-          <option value="">Mọi quán (mức chung)</option>
+          <option value="">Mọi cửa hàng (mức chung)</option>
           {tenants.map((t) => (
             <option key={t.tenantId} value={t.tenantId}>
-              Riêng quán: {t.name}
+              Riêng cửa hàng: {t.name}
             </option>
           ))}
         </select>
         {scope && (
           <p className="text-xs text-muted-foreground">
-            Giá trị riêng ghi đè mức chung cho quán này.
+            Giá trị riêng ghi đè mức chung cho cửa hàng này.
           </p>
         )}
       </div>

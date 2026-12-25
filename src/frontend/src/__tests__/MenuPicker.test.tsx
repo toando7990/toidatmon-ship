@@ -143,7 +143,7 @@ describe("MenuPicker (groupByCategory) — continuous list", () => {
       screen.queryByTestId("menu_picker.search_input"),
     ).not.toBeInTheDocument();
 
-    // Chỉ hiện món khớp externalQuery ("Trà").
+    // Chỉ hiện sản phẩm khớp externalQuery ("Trà").
     expect(screen.getByText("Trà đá")).toBeInTheDocument();
     expect(
       screen.queryByText("Bún bò Huế truyền thống"),

@@ -1,10 +1,10 @@
-// PlatformHome — trang chủ đặt món của Tôi Đặt Món (tên miền chính, không có
-// đối tác). Hiện MÓN của mọi đối tác đang hoạt động trong một lưới, với một
-// thanh tìm kiếm duy nhất gộp: từ khoá + nhóm món (thẻ trong ô) + bộ lọc.
+// PlatformHome — trang chủ đặt hàng của AnaShop (tên miền chính, không có
+// đối tác). Hiện SẢN PHẨM của mọi đối tác đang hoạt động trong một lưới, với một
+// thanh tìm kiếm duy nhất gộp: từ khoá + nhóm sản phẩm (thẻ trong ô) + bộ lọc.
 //
-// Thanh toán vẫn dùng trang đặt món sẵn có của từng quán: bấm "Thanh toán"
+// Thanh toán vẫn dùng trang đặt hàng sẵn có của từng cửa hàng: bấm "Thanh toán"
 // → giỏ được chuyển sang /<slug>/ (lib/platform-feed.ts, CartHandoff) và
-// CreateOrder.tsx nạp lại giỏ đó. Mỗi đơn chỉ giao từ một quán.
+// CreateOrder.tsx nạp lại giỏ đó. Mỗi đơn chỉ giao từ một cửa hàng.
 
 import { StateScreen } from "@/components/AppStates";
 import { PlatformFrame } from "@/components/PlatformFrame";
@@ -51,8 +51,8 @@ import {
   Plus,
   RotateCw,
   Search,
+  ShoppingBag,
   Store,
-  UtensilsCrossed,
   X,
 } from "lucide-react";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
@@ -125,7 +125,7 @@ const DishCard = memo(function DishCard({
       <a
         href={`/${dish.tenantSlug}/`}
         className="focus-ring relative flex aspect-[4/3] items-center justify-center bg-muted"
-        aria-label={`Xem quán ${dish.tenantName}`}
+        aria-label={`Xem cửa hàng ${dish.tenantName}`}
       >
         {url ? (
           <img
@@ -135,7 +135,7 @@ const DishCard = memo(function DishCard({
             loading="lazy"
           />
         ) : (
-          <UtensilsCrossed
+          <ShoppingBag
             className="h-8 w-8 text-muted-foreground"
             aria-hidden="true"
           />
@@ -257,9 +257,9 @@ export default function PlatformHome() {
   // biome-ignore lint/correctness/useExhaustiveDependencies: reset khi điều kiện đổi
   useEffect(() => setLimit(PAGE_SIZE), [query, category, filters]);
 
-  // Nhóm món: nhóm dùng chung do admin Tôi Đặt Món tạo (theo thứ tự admin
-  // đặt, chỉ nhóm đang có món). Chưa có nhóm nào → dùng danh mục của các
-  // quán, nhiều món xếp trước.
+  // Nhóm sản phẩm: nhóm dùng chung do admin AnaShop tạo (theo thứ tự admin
+  // đặt, chỉ nhóm đang có sản phẩm). Chưa có nhóm nào → dùng danh mục của các
+  // cửa hàng, nhiều sản phẩm xếp trước.
   const useGroups = groups.length > 0;
   const chips = useMemo(() => {
     const count = new Map<string, number>();
@@ -325,7 +325,7 @@ export default function PlatformHome() {
       }))
       .filter((x) => x.s > 0);
     const dist = (d: FeedDish) => d.distanceKm ?? 999;
-    // Quán trong bán kính 5 km xếp trước; rồi khuyến mại, bán chạy, gần hơn.
+    // Cửa hàng trong bán kính 5 km xếp trước; rồi khuyến mại, bán chạy, gần hơn.
     const near = (d: FeedDish) => dist(d) <= 5;
     scored.sort((a, b) => {
       if (q && b.s !== a.s) return b.s - a.s;
@@ -336,11 +336,11 @@ export default function PlatformHome() {
       return dist(a.d) - dist(b.d);
     });
     const list = scored.map((x) => x.d);
-    // Khi đang tìm theo từ khoá: giữ thứ tự độ khớp. Còn lại: trộn quán.
+    // Khi đang tìm theo từ khoá: giữ thứ tự độ khớp. Còn lại: trộn cửa hàng.
     return q ? list : interleaveByStore(list);
   }, [dishes, query, category, filters, useGroups, groupName]);
 
-  // Quán có tên khớp từ khoá → lối tắt vào thẳng trang quán.
+  // Cửa hàng có tên khớp từ khoá → lối tắt vào thẳng trang cửa hàng.
   const storeHits = useMemo(() => {
     const q = query.trim();
     if (q.length < 2) return [];
@@ -469,7 +469,7 @@ export default function PlatformHome() {
       ? `Kết quả cho “${query.trim()}”`
       : `Gợi ý ${MEAL_LABEL[meal]}${location ? " gần bạn" : ""}`;
   const showRecent = focused && !query && recent.length > 0;
-  // Dải "Bán chạy tuần này" chỉ hiện khi không tìm/lọc nhóm; món đã ở dải
+  // Dải "Bán chạy tuần này" chỉ hiện khi không tìm/lọc nhóm; sản phẩm đã ở dải
   // thì không lặp lại ở lưới bên dưới.
   const showBest = !searching && bestSellers.length >= 3;
   const listed = useMemo(() => {
@@ -545,9 +545,9 @@ export default function PlatformHome() {
                 placeholder={
                   categoryLabel
                     ? `Tìm trong ${categoryLabel}…`
-                    : "Tìm món hoặc quán, vd: bún bò, bbh"
+                    : "Tìm sản phẩm hoặc cửa hàng, vd: áo thun, cà phê"
                 }
-                aria-label="Tìm món hoặc quán"
+                aria-label="Tìm sản phẩm hoặc cửa hàng"
                 className="h-11 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
                 data-ocid="platform_home.search_input"
               />
@@ -694,7 +694,7 @@ export default function PlatformHome() {
                 <span className="num font-semibold text-foreground">
                   {listed.length}
                 </span>{" "}
-                món
+                sản phẩm
               </span>
             )}
           </div>
@@ -711,7 +711,7 @@ export default function PlatformHome() {
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="text-xs text-muted-foreground">
-                  Quán khớp từ khoá
+                  Cửa hàng khớp từ khoá
                 </span>
                 <span className="truncate font-display text-[15px] font-bold">
                   {d.tenantName}
@@ -733,7 +733,7 @@ export default function PlatformHome() {
               variant="error"
               layout="inline"
               className="surface-card"
-              title="Chưa tải được danh sách món"
+              title="Chưa tải được danh sách sản phẩm"
               description="Kiểm tra kết nối mạng rồi thử lại."
               primaryAction={{
                 label: "Thử lại",
@@ -751,8 +751,8 @@ export default function PlatformHome() {
               className="surface-card border-dashed shadow-none"
               title={
                 tenantCount === 0
-                  ? "Chưa có quán nào mở bán"
-                  : "Chưa có món khớp"
+                  ? "Chưa có cửa hàng nào mở bán"
+                  : "Chưa có sản phẩm khớp"
               }
               description={
                 tenantCount > 0
@@ -796,7 +796,7 @@ export default function PlatformHome() {
                     className="btn btn-outline px-5"
                     data-ocid="platform_home.load_more"
                   >
-                    Xem thêm món ({listed.length - limit})
+                    Xem thêm sản phẩm ({listed.length - limit})
                   </button>
                 </div>
               )}
@@ -804,7 +804,7 @@ export default function PlatformHome() {
           )}
 
           <p className="mt-8 text-center text-sm text-muted-foreground">
-            Bạn có quán ăn?{" "}
+            Bạn có cửa hàng?{" "}
             <a
               href="/dang-ky-doi-tac"
               className="focus-ring rounded-sm font-semibold text-primary hover:underline"
@@ -828,7 +828,7 @@ export default function PlatformHome() {
             >
               <span className="flex min-w-0 flex-col items-start leading-tight">
                 <span className="num text-[15px] font-bold">
-                  {cartCount} món · {formatVnd(cartTotal)}
+                  {cartCount} sản phẩm · {formatVnd(cartTotal)}
                 </span>
                 <span className="max-w-[12rem] truncate text-xs font-medium opacity-90">
                   {cart.tenantName}
@@ -850,10 +850,12 @@ export default function PlatformHome() {
         >
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Món này của quán khác</AlertDialogTitle>
+              <AlertDialogTitle>
+                Sản phẩm này của cửa hàng khác
+              </AlertDialogTitle>
               <AlertDialogDescription>
-                Giỏ đang có món của <strong>{cart?.tenantName}</strong>. Mỗi đơn
-                giao từ một quán — tạo giỏ mới với{" "}
+                Giỏ đang có sản phẩm của <strong>{cart?.tenantName}</strong>.
+                Mỗi đơn giao từ một cửa hàng — tạo giỏ mới với{" "}
                 <strong>{pending?.tenantName}</strong> sẽ bỏ giỏ hiện tại.
               </AlertDialogDescription>
             </AlertDialogHeader>

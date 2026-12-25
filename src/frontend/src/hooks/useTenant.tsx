@@ -126,7 +126,7 @@ export function TenantProvider({ children }: { children: ReactNode }) {
     };
   }, [actor, isFetching, slug, isDefault]);
 
-  // Phiếu in (thanh toán / hoá đơn) lấy thông tin doanh nghiệp của quán này.
+  // Phiếu in (thanh toán / hoá đơn) lấy thông tin doanh nghiệp của cửa hàng này.
   useEffect(() => {
     setCurrentCompanyTenant(tenant);
   }, [tenant]);
@@ -172,9 +172,9 @@ export function useTenantSlug(): string | null {
 }
 
 /**
- * Bọc 1 phần giao diện trong ngữ cảnh của MỘT quán cụ thể (theo slug) — dùng
- * ở tên miền chính (Tôi Đặt Món) khi xem chi tiết đơn của quán nào đó: các
- * hook theo đối tác (useTenantId…) bên trong sẽ dùng đúng quán đó.
+ * Bọc 1 phần giao diện trong ngữ cảnh của MỘT cửa hàng cụ thể (theo slug) — dùng
+ * ở tên miền chính (AnaShop) khi xem chi tiết đơn của cửa hàng nào đó: các
+ * hook theo đối tác (useTenantId…) bên trong sẽ dùng đúng cửa hàng đó.
  */
 export function TenantScope({
   slug,

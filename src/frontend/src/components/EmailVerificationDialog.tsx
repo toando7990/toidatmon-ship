@@ -1,13 +1,13 @@
 // EmailVerificationDialog — hộp thoại xác thực email bằng OTP 6 chữ số,
-// mở ra khi khách bấm "Đặt món" lần đầu (chưa từng xác thực trên máy này).
+// mở ra khi khách bấm "Đặt hàng" lần đầu (chưa từng xác thực trên máy này).
 // Thay cho EmailVerificationGate cũ (chặn toàn trang trước khi vào menu) —
-// giờ khách xem menu/chọn món tự do, chỉ bị yêu cầu xác thực đúng lúc đặt
+// giờ khách xem menu/chọn sản phẩm tự do, chỉ bị yêu cầu xác thực đúng lúc đặt
 // đơn. Logic gửi/xác thực mã dùng chung useEmailVerification, UI dùng
 // design token .bbh-verify-theme/.otp-input như bản gốc.
 //
 // Khi xác thực thành công, gọi onVerified(email) — CreateOrder.tsx dùng
 // callback này để gán email vừa xác thực vào "Email nhận hoá đơn" rồi tự
-// động tiếp tục đặt đơn, khách không cần bấm "Đặt món" lần 2.
+// động tiếp tục đặt đơn, khách không cần bấm "Đặt hàng" lần 2.
 
 import { Button } from "@/components/ui/button";
 import {

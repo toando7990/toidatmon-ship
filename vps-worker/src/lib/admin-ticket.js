@@ -1,5 +1,5 @@
 // ============================================================
-// lib/admin-ticket.js — xác thực admin Tôi Đặt Món khi gọi VPS
+// lib/admin-ticket.js — xác thực admin AnaShop khi gọi VPS
 // ============================================================
 // Trang admin xin "vé" từ canister (issueVpsAdminTicket — chỉ admin Internet
 // Identity mới xin được), canister ký HMAC-SHA256(VPS_SECRET,
@@ -42,7 +42,7 @@ function verifyTicket(header, now = Date.now()) {
 
 function requireAdmin(req, res, next) {
   const admin = verifyTicket(req.get('X-Admin-Ticket'));
-  if (!admin) return res.status(401).json({ ok: false, error: 'Cần đăng nhập admin Tôi Đặt Món.' });
+  if (!admin) return res.status(401).json({ ok: false, error: 'Cần đăng nhập admin AnaShop.' });
   req.admin = admin;
   next();
 }

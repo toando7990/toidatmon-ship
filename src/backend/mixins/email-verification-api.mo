@@ -101,7 +101,7 @@ mixin (
             let htmlBody = "<p>Cảm ơn bạn đã xác thực email!</p>" #
               "<p>Bạn đã nhận được phiếu giảm giá <b>" # voucher.value.toText() #
               "đ</b> (mã <b>" # voucher.code # "</b>) của " # shop # ", có hiệu lực đến " #
-              voucher.endDate # ".</p><p>" # shop # " · Tôi Đặt Món</p>";
+              voucher.endDate # ".</p><p>" # shop # " · AnaShop</p>";
             ignore await EmailClient.sendServiceEmail("no-reply", [email], subject, htmlBody);
           };
           case null {};

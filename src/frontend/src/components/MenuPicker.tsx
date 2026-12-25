@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useItemImage } from "@/hooks/useQueries";
 import { cn, imageBytesToDataUrl } from "@/lib/utils";
 import type { MenuItem } from "@/types";
-import { Minus, Plus, Search, UtensilsCrossed } from "lucide-react";
+import { Minus, Plus, Search, ShoppingBag } from "lucide-react";
 import { memo, useEffect, useMemo, useState } from "react";
 
 export interface CartLine {
@@ -20,19 +20,19 @@ interface MenuPickerProps {
   cart: Record<string, number>;
   onQuantityChange: (itemId: string, delta: number) => void;
   disabled?: boolean;
-  /** Khi truyền vào: chỉ hiển thị món thuộc danh mục này, ẩn hẳn tab lọc danh mục. */
+  /** Khi truyền vào: chỉ hiển thị sản phẩm thuộc danh mục này, ẩn hẳn tab lọc danh mục. */
   fixedCategory?: string;
   /**
-   * Khi true: bỏ qua fixedCategory, hiển thị TẤT CẢ món theo thứ tự cố định
+   * Khi true: bỏ qua fixedCategory, hiển thị TẤT CẢ sản phẩm theo thứ tự cố định
    * Món chính → Món phụ → Đồ uống → Tráng miệng, mỗi nhóm sắp xếp giá thấp
-   * đến cao. Danh mục "Khác" (món dụng cụ tự động thêm) luôn bị loại khỏi
-   * danh sách này — không phải món khách tự chọn tay. Hiển thị LIÊN TỤC
+   * đến cao. Danh mục "Khác" (sản phẩm dụng cụ tự động thêm) luôn bị loại khỏi
+   * danh sách này — không phải sản phẩm khách tự chọn tay. Hiển thị LIÊN TỤC
    * trong 1 lưới duy nhất — KHÔNG có tiêu đề/khoảng ngắt giữa các nhóm
    * (chỉ ảnh hưởng thứ tự sắp xếp, không tách rời hiển thị).
    */
   groupByCategory?: boolean;
   /**
-   * Class Tailwind cho số cột lưới món — mặc định "grid-cols-2" (mobile-
+   * Class Tailwind cho số cột lưới sản phẩm — mặc định "grid-cols-2" (mobile-
    * first, dùng ở CreateOrder.tsx). CounterOrder.tsx (desktop 15-21 inch)
    * truyền "grid-cols-5" để tận dụng chiều ngang màn hình lớn.
    */
@@ -52,7 +52,7 @@ interface MenuPickerProps {
 const ALL_CATEGORY = "Tất cả";
 
 // Thứ tự nhóm cố định cho chế độ groupByCategory — khớp CATEGORY_OPTIONS
-// trong MenuItemForm.tsx, trừ "Khác" (món dụng cụ, không cho khách tự chọn).
+// trong MenuItemForm.tsx, trừ "Khác" (sản phẩm dụng cụ, không cho khách tự chọn).
 const CATEGORY_ORDER = ["Món chính", "Món phụ", "Đồ uống", "Tráng miệng"];
 
 function formatVnd(value: bigint): string {
@@ -112,7 +112,7 @@ const MenuCard = memo(function MenuCard({
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-1 bg-gradient-subtle text-muted-foreground">
-            <UtensilsCrossed className="h-7 w-7" aria-hidden="true" />
+            <ShoppingBag className="h-7 w-7" aria-hidden="true" />
             <span className="text-[11px]">Chưa có ảnh</span>
           </div>
         )}
@@ -206,7 +206,7 @@ export function MenuPicker({
   const [category, setCategory] = useState<string>(ALL_CATEGORY);
   // Khi có fixedCategory (ví dụ app quầy chỉ muốn hiện "Món chính"), dùng thẳng
   // giá trị này để lọc, bỏ qua state tab (tab cũng bị ẩn ở JSX bên dưới).
-  // groupByCategory (trang đặt món khách) bỏ qua cả hai, xem renderGrouped bên dưới.
+  // groupByCategory (trang đặt hàng khách) bỏ qua cả hai, xem renderGrouped bên dưới.
   const effectiveCategory = fixedCategory ?? category;
 
   const categories = useMemo(() => {
@@ -237,7 +237,7 @@ export function MenuPicker({
   }, [menu, effectiveCategory, query]);
 
   // Nhóm theo CATEGORY_ORDER, mỗi nhóm sắp giá tăng dần — dùng khi
-  // groupByCategory=true. Vẫn áp dụng tìm kiếm; nhóm không có món khớp thì
+  // groupByCategory=true. Vẫn áp dụng tìm kiếm; nhóm không có sản phẩm khớp thì
   // không render tiêu đề (tự động ẩn).
   const groupedSections = useMemo(() => {
     if (!menu || !groupByCategory) return [];
@@ -284,10 +284,10 @@ export function MenuPicker({
         data-ocid="menu_picker.empty_state"
       >
         <p className="text-sm font-medium text-foreground">
-          Chưa có món trong menu
+          Chưa có sản phẩm trong menu
         </p>
         <p className="text-xs text-muted-foreground">
-          Vui lòng chọn nhà hàng khác hoặc quay lại sau.
+          Vui lòng chọn cửa hàng khác hoặc quay lại sau.
         </p>
       </div>
     );
@@ -306,8 +306,8 @@ export function MenuPicker({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Tìm món ăn…"
-              aria-label="Tìm món ăn"
+              placeholder="Tìm sản phẩm…"
+              aria-label="Tìm sản phẩm"
               data-ocid="menu_picker.search_input"
               className="h-11 rounded-full pl-9"
             />
@@ -353,7 +353,7 @@ export function MenuPicker({
             data-ocid="menu_picker.no_results_state"
           >
             <p className="text-sm font-medium text-foreground">
-              Không tìm thấy món phù hợp
+              Không tìm thấy sản phẩm phù hợp
             </p>
             <p className="text-xs text-muted-foreground">
               Thử thay đổi từ khoá tìm kiếm.
@@ -382,7 +382,7 @@ export function MenuPicker({
           data-ocid="menu_picker.no_results_state"
         >
           <p className="text-sm font-medium text-foreground">
-            Không tìm thấy món phù hợp
+            Không tìm thấy sản phẩm phù hợp
           </p>
           <p className="text-xs text-muted-foreground">
             Thử thay đổi từ khoá hoặc danh mục.

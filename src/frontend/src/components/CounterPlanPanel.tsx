@@ -1,5 +1,5 @@
 // CounterPlanPanel — bật/tắt gói bán tại quầy cho từng đối tác (admin), kèm
-// hạn dùng. Hết hạn thì máy của quán tự quay về màn "Đăng ký gói bán quầy".
+// hạn dùng. Hết hạn thì máy của cửa hàng tự quay về màn "Đăng ký gói bán quầy".
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -149,8 +149,8 @@ export function CounterPlanPanel({ tenants }: { tenants: Tenant[] }) {
         Gói bán tại quầy
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Bật sau khi quán đã trả phí gói (mức phí đặt ở Cài đặt nền tảng). Chọn
-        ngày hết hạn, để trống nếu không giới hạn.
+        Bật sau khi cửa hàng đã trả phí gói (mức phí đặt ở Cài đặt nền tảng).
+        Chọn ngày hết hạn, để trống nếu không giới hạn.
       </p>
       <ul className="mt-3">
         {active.map((t) => (

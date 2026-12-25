@@ -1,4 +1,4 @@
-// RestaurantSelect — dropdown chọn nhà hàng (từ getRestaurants), hiển thị tên + địa chỉ.
+// RestaurantSelect — dropdown chọn cửa hàng (từ getRestaurants), hiển thị tên + địa chỉ.
 // Mobile-first, dùng shadcn Select. Tiếng Việt.
 
 import {
@@ -44,13 +44,13 @@ export function RestaurantSelect({
             id="restaurant-select-trigger"
             className="min-h-[44px] w-full"
             data-ocid="restaurant_select.select"
-            aria-label="Chọn nhà hàng"
+            aria-label="Chọn cửa hàng"
           >
             <SelectValue
               placeholder={
                 !restaurants?.length
-                  ? "Chưa có nhà hàng"
-                  : "Chọn nhà hàng đặt hàng"
+                  ? "Chưa có cửa hàng"
+                  : "Chọn cửa hàng đặt hàng"
               }
             />
           </SelectTrigger>

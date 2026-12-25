@@ -1,4 +1,4 @@
-// Tìm món trên trang chủ nhiều quán — chạy hoàn toàn ở trình duyệt, KHÔNG cần
+// Tìm sản phẩm trên trang chủ nhiều cửa hàng — chạy hoàn toàn ở trình duyệt, KHÔNG cần
 // admin cấu hình từ đồng nghĩa. Khách gõ kiểu nào cũng ra:
 //   - không dấu:      "bun bo"  → "Bún bò"
 //   - viết tắt:       "bbh"     → "Bún bò Huế" (chữ cái đầu các từ liền nhau)
@@ -84,7 +84,7 @@ function tokenScore(token: string, textWords: string[]): number {
   return best;
 }
 
-/** Điểm khớp của truy vấn với nội dung (tên món, tên quán, nhóm). 0 = loại. */
+/** Điểm khớp của truy vấn với nội dung (tên sản phẩm, tên cửa hàng, nhóm). 0 = loại. */
 export function matchScore(query: string, ...fields: string[]): number {
   const qTokens = words(query);
   if (qTokens.length === 0) return 1;
@@ -96,7 +96,7 @@ export function matchScore(query: string, ...fields: string[]): number {
     if (s === 0) return 0;
     total += s;
   }
-  // Ưu tiên khớp ngay ở tên món (field đầu tiên)
+  // Ưu tiên khớp ngay ở tên sản phẩm (field đầu tiên)
   const primary = words(fields[0] ?? "");
   const primaryHits = qTokens.filter((t) => tokenScore(t, primary) > 0).length;
   return total + primaryHits * 3;

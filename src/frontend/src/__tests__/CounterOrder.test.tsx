@@ -2,10 +2,10 @@
 // hoạt thiết bị thì bỏ qua ActivationForm; banner Giờ Vàng hiện đúng khi
 // có chương trình active và ước tính giảm giá đúng; đặt đơn gửi đúng
 // payload isCounterOrder=true, KHÔNG có receiverEmail/cusName rỗng (dùng
-// giá trị cố định); giá món lấy ĐÚNG theo nhà hàng gắn với thiết bị
-// (useMenuForRestaurant, không phải useMenus dùng chung); món "Dụng cụ
+// giá trị cố định); giá sản phẩm lấy ĐÚNG theo cửa hàng gắn với thiết bị
+// (useMenuForRestaurant, không phải useMenus dùng chung); sản phẩm "Dụng cụ
 // đựng đồ ăn" LUÔN hiện sẵn trong giỏ (số lượng mặc định 0) với nút +/-
-// riêng, KHÔNG phụ thuộc số lượng món chính.
+// riêng, KHÔNG phụ thuộc số lượng sản phẩm chính.
 
 import CounterOrder from "@/pages/CounterOrder";
 import {
@@ -72,7 +72,7 @@ vi.mock("@/hooks/usePromotionCountdown", () => ({
 }));
 
 // MenuPicker thật khá phức tạp (ảnh, lazy load...) — stub đơn giản chỉ
-// cần đủ để tăng số lượng món chính lên 2 (đủ điều kiện tier 80.000đ),
+// cần đủ để tăng số lượng sản phẩm chính lên 2 (đủ điều kiện tier 80.000đ),
 // và hiện externalQuery để xác nhận thanh công cụ mới truyền đúng giá trị.
 vi.mock("@/components/MenuPicker", () => ({
   MenuPicker: ({
@@ -161,7 +161,7 @@ describe("CounterOrder (desktop layout)", () => {
 
   it("shows the estimated Golden Hour discount once the cart qualifies", () => {
     render(<CounterOrder />);
-    // 2 món x 45.000 = 90.000 (đủ điều kiện tier 80.000 -> giảm 20.000)
+    // 2 sản phẩm x 45.000 = 90.000 (đủ điều kiện tier 80.000 -> giảm 20.000)
     fireEvent.click(screen.getByTestId("mock-add-item"));
     fireEvent.click(screen.getByTestId("mock-add-item"));
     expect(
@@ -187,7 +187,7 @@ describe("CounterOrder (desktop layout)", () => {
 
   it("lets staff increment the utensil quantity independently, unaffected by main dish quantity", () => {
     render(<CounterOrder />);
-    // Không chọn món chính nào — chỉ bấm + cho món dụng cụ 3 lần.
+    // Không chọn sản phẩm chính nào — chỉ bấm + cho sản phẩm dụng cụ 3 lần.
     const incBtn = screen.getByTestId(
       `counter.cart_increment.${utensilItem.itemId}`,
     );
@@ -222,12 +222,12 @@ describe("CounterOrder (desktop layout)", () => {
     expect(payload.cusPhone).not.toBe("");
   });
 
-  it("pushes the device name/id AND page title 'Đặt món tại quầy' up to the shared header", () => {
+  it("pushes the device name/id AND page title 'Đặt hàng tại quầy' up to the shared header", () => {
     render(<CounterOrder />);
     expect(mockSetDeviceHeader).toHaveBeenCalledWith({
       name: "Quầy 1",
       id: "dev-1",
-      pageTitle: "Đặt món tại quầy",
+      pageTitle: "Đặt hàng tại quầy",
     });
   });
 

@@ -176,7 +176,7 @@ module {
     switch (store.get(code)) {
       case null { #err("Không tìm thấy phiếu giảm giá") };
       case (?v) {
-        if (v.tenantId != tenantId) return #err("Phiếu không thuộc quán này");
+        if (v.tenantId != tenantId) return #err("Phiếu không thuộc cửa hàng này");
         if (v.email != email.toLower()) return #err("Phiếu không thuộc về email này");
         if (v.used) store.add(code, { v with used = false });
         #ok(v.endDate);

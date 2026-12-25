@@ -18,15 +18,15 @@ import {
 const STEPS: Array<{ label: string; description: string }> = [
   {
     label: "Đang tìm tài xế",
-    description: "Hệ thống đang tìm tài xế gần nhà hàng.",
+    description: "Hệ thống đang tìm tài xế gần cửa hàng.",
   },
   {
-    label: "Tài xế đang đến quán",
-    description: "Tài xế đã nhận đơn, đang tới lấy món.",
+    label: "Tài xế đang đến cửa hàng",
+    description: "Tài xế đã nhận đơn, đang tới lấy sản phẩm.",
   },
   {
     label: "Đang giao đến bạn",
-    description: "Tài xế đã lấy món, đang trên đường giao.",
+    description: "Tài xế đã lấy sản phẩm, đang trên đường giao.",
   },
   { label: "Đã giao", description: "Chúc bạn ngon miệng!" },
 ];
@@ -85,7 +85,7 @@ export function DeliveryTrackingPanel({ info }: { info: DeliveryInfo }) {
                 : "Chưa tìm được tài xế"}
             </p>
             <p className="text-muted-foreground">
-              Nhà hàng sẽ liên hệ với bạn trong ít phút để sắp xếp giao hàng.
+              Cửa hàng sẽ liên hệ với bạn trong ít phút để sắp xếp giao hàng.
             </p>
           </div>
         </div>

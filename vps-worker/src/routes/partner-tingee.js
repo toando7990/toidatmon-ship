@@ -1,5 +1,5 @@
 // ============================================================
-// routes/partner-tingee.js — Chủ quán cài Tingee riêng của quán (/quan-ly)
+// routes/partner-tingee.js — Chủ cửa hàng cài Tingee riêng của cửa hàng (/quan-ly)
 // ============================================================
 //   GET  /partner-tingee?deviceId=…          xem (không trả secret)
 //   POST /partner-tingee        { deviceId, clientId, secret?, vaAccountNumber, bankBin, merchantId?, enabled }
@@ -27,7 +27,7 @@ async function owner(req, res) {
   const credential = String((req.body || {}).deviceId || req.query.deviceId || '').trim();
   const device = await authorizeDevice(credential, ['tenantAdmin']);
   if (!device) {
-    res.status(403).json({ ok: false, error: 'Chỉ máy Chủ quán được cài Tingee của quán.' });
+    res.status(403).json({ ok: false, error: 'Chỉ máy Chủ cửa hàng được cài Tingee của cửa hàng.' });
     return null;
   }
   return device;
@@ -54,7 +54,7 @@ router.post('/partner-tingee', async (req, res, next) => {
     const device = await owner(req, res);
     if (!device) return;
     if (!secretBox.isConfigured()) {
-      return res.status(503).json({ ok: false, error: 'Máy chủ chưa sẵn sàng lưu khoá Tingee. Vui lòng báo Tôi Đặt Món.' });
+      return res.status(503).json({ ok: false, error: 'Máy chủ chưa sẵn sàng lưu khoá Tingee. Vui lòng báo AnaShop.' });
     }
     const b = req.body || {};
     const clientId = String(b.clientId || '').trim();
@@ -75,7 +75,7 @@ router.post('/partner-tingee', async (req, res, next) => {
     } catch (e) {
       return res.status(400).json({ ok: false, error: e.message });
     }
-    console.log('[partner-tingee] cập nhật Tingee của quán', device.tenantId);
+    console.log('[partner-tingee] cập nhật Tingee của cửa hàng', device.tenantId);
     res.json({ ok: true, ...partnerTingee.publicInfo(db, device.tenantId), webhookUrl: webhookUrl(device.tenantId) });
   } catch (e) {
     next(e);

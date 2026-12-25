@@ -17,7 +17,7 @@ const router = express.Router();
 const REFRESH_ON_READ_MS = 20 * 1000;
 
 router.use('/order/:id/delivery', rateLimit({ windowMs: 60000, max: 60, message: 'Too many requests' }));
-// Thẻ đơn /driver ở mọi nhà hàng poll 15s (qua cùng 1 proxy → cùng IP) —
+// Thẻ đơn /driver ở mọi cửa hàng poll 15s (qua cùng 1 proxy → cùng IP) —
 // chỉ đọc SQLite, giới hạn rộng.
 router.use('/orders/delivery-status', rateLimit({ windowMs: 60000, max: 600, message: 'Too many requests' }));
 

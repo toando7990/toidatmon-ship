@@ -287,8 +287,8 @@ function RootShell() {
   if (/(^|\/)(dang-ky-doi-tac|quan-ly)(\/|$)/.test(pathname)) return <Outlet />;
   // Máy nhân viên sàn — khung riêng (pages/PlatformStaff.tsx).
   if (/^\/san(\/|$)/.test(pathname)) return <Outlet />;
-  // Tên miền chính: các trang khách (Đặt món, Theo dõi, Lịch sử, Tôi) dùng
-  // khung riêng của Tôi Đặt Món (PlatformFrame), không phải giao diện quán.
+  // Tên miền chính: các trang khách (Đặt hàng, Theo dõi, Lịch sử, Tôi) dùng
+  // khung riêng của AnaShop (PlatformFrame), không phải giao diện cửa hàng.
   if (
     isPlatformDomain() &&
     /^\/($|track(\/|$)|history\/?$|profile\/?$)/.test(pathname)
@@ -312,10 +312,10 @@ const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
   // Không còn bọc EmailVerificationGate ở đây — khách vào thẳng menu, chỉ bị
-  // yêu cầu xác thực email đúng lúc bấm "Đặt món" lần đầu (xem
+  // yêu cầu xác thực email đúng lúc bấm "Đặt hàng" lần đầu (xem
   // EmailVerificationDialog trong CreateOrder.tsx).
   // Tên miền chính (không có đối tác trong hostname/đường dẫn) → trang chủ
-  // nhiều quán; có đối tác → trang đặt món của quán đó như cũ.
+  // nhiều cửa hàng; có đối tác → trang đặt hàng của cửa hàng đó như cũ.
   component: () => (isPlatformDomain() ? <PlatformHome /> : <CreateOrder />),
 });
 
@@ -504,7 +504,7 @@ const partnerApplyRoute = createRoute({
   component: () => <PartnerApply />,
 });
 
-// Trang quản lý của đối tác (chủ quán / nhân viên, đăng nhập bằng mã thiết bị).
+// Trang quản lý của đối tác (chủ cửa hàng / nhân viên, đăng nhập bằng mã thiết bị).
 const partnerConsoleRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/quan-ly",
@@ -532,7 +532,7 @@ const adminPlatformSettingsRoute = createRoute({
   ),
 });
 
-// Đối soát & trả tiền cho quán (đơn online Tôi Đặt Món thu hộ).
+// Đối soát & trả tiền cho cửa hàng (đơn online AnaShop thu hộ).
 const adminPayoutsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/admin/doi-soat",
@@ -604,7 +604,7 @@ const adminDeliveryRoute = createRoute({
   ),
 });
 
-// Nhóm món dùng chung cho trang chủ Tôi Đặt Món.
+// Nhóm sản phẩm dùng chung cho trang chủ AnaShop.
 const adminDishGroupsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/admin/nhom-mon",
@@ -655,7 +655,7 @@ function EnterpriseRoute() {
         EnterpriseRole.salesPromoReporting,
       ]}
       moduleTitle="Quản lý thiết bị doanh nghiệp"
-      moduleDescription="Kế toán và báo cáo bán hàng & khuyến mại — số liệu tổng hợp trên toàn bộ nhà hàng."
+      moduleDescription="Kế toán và báo cáo bán hàng & khuyến mại — số liệu tổng hợp trên toàn bộ cửa hàng."
     >
       {(role, isAdmin) => (
         <EnterpriseManagementPage role={role} isAdmin={isAdmin} />

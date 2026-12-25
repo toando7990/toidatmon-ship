@@ -1,6 +1,6 @@
 // OrderHistory — tra cứu lịch sử đơn hàng theo email đã xác thực. Đây là nơi
 // DUY NHẤT trong app yêu cầu xác thực OTP (chuyển từ CreateOrder.tsx sang
-// đây — đặt món giờ không cần xác thực gì nữa, xem CreateOrder.tsx). Khách
+// đây — đặt hàng giờ không cần xác thực gì nữa, xem CreateOrder.tsx). Khách
 // muốn tra cứu lại lịch sử thì mới cần chứng minh kiểm soát email qua OTP,
 // tránh việc gõ email người khác vào cũng xem được lịch sử đơn của họ.
 //
@@ -44,7 +44,7 @@ export default function OrderHistory() {
   const tenantId = useTenantId();
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["orderHistory", searchedEmail, tenantId],
-    // Trang của 1 quán chỉ hiện đơn của quán đó.
+    // Trang của 1 cửa hàng chỉ hiện đơn của cửa hàng đó.
     queryFn: () =>
       searchedEmail
         ? getOrderHistory(searchedEmail, tenantId)
@@ -97,8 +97,8 @@ export default function OrderHistory() {
             Xác thực email để xem lịch sử đặt đơn
           </h2>
           <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-            Nhập và xác thực email đã dùng lúc đặt món (mã OTP gửi qua email) để
-            tra cứu lại các đơn hàng trước hôm nay.
+            Nhập và xác thực email đã dùng lúc đặt hàng (mã OTP gửi qua email)
+            để tra cứu lại các đơn hàng trước hôm nay.
           </p>
           <button
             type="button"

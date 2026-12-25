@@ -243,7 +243,7 @@ mixin (
         let htmlBody = "<p>Chúc mừng! Đơn hàng của bạn ở " # shop # " đã đạt mức doanh số của chương trình <b>Khách hàng thân thiết</b>.</p>" #
           "<p>Bạn đã nhận được phiếu giảm giá <b>" # voucher.value.toText() #
           "đ</b> (mã <b>" # voucher.code # "</b>), có hiệu lực đến " #
-          voucher.endDate # ".</p><p>" # shop # " · Tôi Đặt Món</p>";
+          voucher.endDate # ".</p><p>" # shop # " · AnaShop</p>";
         ignore await EmailClient.sendServiceEmail("no-reply", [email], subject, htmlBody);
       };
       case (#ok(null)) {};

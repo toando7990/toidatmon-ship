@@ -65,7 +65,7 @@ test('token lấy 1 lần rồi dùng lại; body token đúng mẫu', async () 
 test('401 → lấy token mới và thử lại 1 lần', async () => {
   reject401Once = true;
   const o = await aha.createOrder({
-    pickup: { lat: 21, lng: 105, address: 'A', name: 'Quán', phone: '0901', remarks: 'MÃ NHẬN HÀNG: X' },
+    pickup: { lat: 21, lng: 105, address: 'A', name: 'Cửa hàng', phone: '0901', remarks: 'MÃ NHẬN HÀNG: X' },
     drop: { lat: 21.1, lng: 105.1, address: 'B', name: 'Khách', phone: '0912' },
     trackingNumber: 'ORD-1',
   });
@@ -93,7 +93,7 @@ test('lỗi API → AhamoveError có mô tả', async () => {
   await assert.rejects(() => aha.getOrder('NOPE'), (e) => e.name === 'AhamoveError' && /NOT_FOUND/.test(e.message));
 });
 
-test('dịch vụ theo thành phố của quán (Tôi Đặt Món có quán nhiều tỉnh)', () => {
+test('dịch vụ theo thành phố của cửa hàng (AnaShop có cửa hàng nhiều tỉnh)', () => {
   assert.equal(aha.serviceFor(10.78, 106.7), 'SGN-BIKE');
   assert.equal(aha.serviceFor(21.03, 105.85), 'HAN-BIKE');
   assert.equal(aha.serviceFor(16.06, 108.21), 'DAD-BIKE');

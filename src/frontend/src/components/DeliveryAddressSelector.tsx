@@ -1,10 +1,10 @@
 // DeliveryAddressSelector — chọn 1 địa chỉ nhận hàng (BẮT BUỘC) trong
-// trang đặt món từ xa (CreateOrder.tsx). Phần 3/6 tái cấu trúc đặt món
+// trang đặt hàng từ xa (CreateOrder.tsx). Phần 3/6 tái cấu trúc đặt hàng
 // từ xa: khách không còn gõ tay địa chỉ, chỉ chọn từ danh sách đã lưu ở
 // mục "Tôi" > "Địa chỉ nhận hàng" (xem DeliveryAddressPanel.tsx).
 //
 // KHÔNG còn yêu cầu xác thực email — khách mới ("khách vãng lai") vẫn
-// đặt món ngay, địa chỉ của họ được lưu CỤC BỘ trong trình duyệt (xem
+// đặt hàng ngay, địa chỉ của họ được lưu CỤC BỘ trong trình duyệt (xem
 // lib/guest-identity.ts) thay vì qua API địa chỉ đã xác thực. Khi khách
 // đã xác thực email thật (đăng ký nhận thông báo KM ở mục "Tôi"), quay
 // lại dùng danh sách địa chỉ đã lưu trên máy chủ như trước.
@@ -137,7 +137,7 @@ export function DeliveryAddressSelector({
       >
         <p className="text-sm text-muted-foreground">
           Bạn chưa có địa chỉ nhận hàng nào — thêm 1 địa chỉ ở mục "Tôi" trước
-          khi đặt món.
+          khi đặt hàng.
         </p>
         <Link
           to="/profile"

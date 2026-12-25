@@ -38,8 +38,8 @@ function sanitizeSettings(input) {
 
 // Trạng thái chung:
 //   finding     Đang tìm tài xế
-//   to_pickup   Tài xế đang đến quán
-//   at_pickup   Tài xế đã tới quán
+//   to_pickup   Tài xế đang đến cửa hàng
+//   at_pickup   Tài xế đã tới cửa hàng
 //   delivering  Đang giao
 //   near_drop   Tài xế sắp tới nơi
 //   delivered   Đã giao
@@ -48,8 +48,8 @@ function sanitizeSettings(input) {
 //   place_failed  Không đặt được (lỗi API) — chỉ trong lịch sử
 const UNIFIED_LABELS = {
   finding: 'Đang tìm tài xế',
-  to_pickup: 'Tài xế đang đến quán',
-  at_pickup: 'Tài xế đã tới quán',
+  to_pickup: 'Tài xế đang đến cửa hàng',
+  at_pickup: 'Tài xế đã tới cửa hàng',
   delivering: 'Đang giao đến bạn',
   near_drop: 'Tài xế sắp tới nơi',
   delivered: 'Đã giao',
@@ -104,7 +104,7 @@ function unifyStatus(provider, raw) {
   }
 }
 
-// Bước trên "Theo dõi đơn": 0 tìm tài xế · 1 tới quán · 2 đang giao · 3 đã giao.
+// Bước trên "Theo dõi đơn": 0 tìm tài xế · 1 tới cửa hàng · 2 đang giao · 3 đã giao.
 function stepIndex(unified) {
   switch (unified) {
     case 'finding':

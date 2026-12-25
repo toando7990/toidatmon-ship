@@ -2,7 +2,7 @@
 // routes/platform-support.js — máy sàn "Chăm sóc khách hàng" (và admin)
 // ============================================================
 //   GET   /platform/support/search?q=         tra đơn theo SĐT / mã đơn ở mọi
-//                                             quán (60 ngày gần nhất)
+//                                             cửa hàng (60 ngày gần nhất)
 //   GET   /platform/support/orders/:id        chi tiết đơn + giao hàng + khiếu nại
 //   POST  /platform/support/complaints        ghi khiếu nại
 //   GET   /platform/support/complaints?status=open|resolved

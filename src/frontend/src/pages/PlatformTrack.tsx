@@ -1,6 +1,6 @@
-// PlatformTrack — "Theo dõi đơn" ở trang chính Tôi Đặt Món: đơn vừa đặt
-// (48 giờ gần nhất) của MỌI quán từ máy này, trạng thái cập nhật mỗi 10 giây.
-// Bấm vào đơn → chi tiết (OrderTracker của đúng quán, giữ khung Tôi Đặt Món).
+// PlatformTrack — "Theo dõi đơn" ở trang chính AnaShop: đơn vừa đặt
+// (48 giờ gần nhất) của MỌI cửa hàng từ máy này, trạng thái cập nhật mỗi 10 giây.
+// Bấm vào đơn → chi tiết (OrderTracker của đúng cửa hàng, giữ khung AnaShop).
 
 import { PlatformFrame } from "@/components/PlatformFrame";
 import { TenantScope } from "@/hooks/useTenant";
@@ -145,7 +145,7 @@ export function PlatformTrackList() {
               to="/"
               className="mt-1 flex min-h-[44px] items-center rounded-xl bg-primary px-5 font-bold text-primary-foreground"
             >
-              Đặt món ngay
+              Đặt hàng ngay
             </Link>
           </div>
         )}
@@ -171,7 +171,7 @@ export function PlatformTrackList() {
   );
 }
 
-/** Chi tiết 1 đơn: chạy OrderTracker trong ngữ cảnh của đúng quán. */
+/** Chi tiết 1 đơn: chạy OrderTracker trong ngữ cảnh của đúng cửa hàng. */
 export function PlatformTrackDetail() {
   const { orderId } = useParams({ strict: false }) as { orderId?: string };
   const search = useSearch({ strict: false }) as { quan?: string };
@@ -188,7 +188,7 @@ export function PlatformTrackDetail() {
         </TenantScope>
       ) : (
         <p className="px-4 py-10 text-center text-muted-foreground">
-          Không tìm thấy quán của đơn này. Mở lại từ mục Theo dõi đơn.
+          Không tìm thấy cửa hàng của đơn này. Mở lại từ mục Theo dõi đơn.
         </p>
       )}
     </PlatformFrame>

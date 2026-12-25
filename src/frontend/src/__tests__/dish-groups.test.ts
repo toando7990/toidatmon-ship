@@ -55,7 +55,7 @@ describe("dish groups", () => {
     // nhóm gán tay đã bị xoá → về tự động
     expect(of("Phở bò", "", new Map([["t|i", "gone"]]))).toBe("pho");
   });
-  it("gợi ý nhóm mới từ món chưa có nhóm", () => {
+  it("gợi ý nhóm mới từ sản phẩm chưa có nhóm", () => {
     const s = suggestGroups(
       [
         { name: "Gà rán giòn", category: "Gà" },

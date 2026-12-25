@@ -152,11 +152,11 @@ async function handleInvoiceFailure(db, orderId, currentRetryCount, reason) {
 // phát hành.
 let invoiceCronRunning = false;
 
-// Thuế suất của đơn (%) — lấy từ vat_rate các món (mặc định 8%). BUG THẬT đã
+// Thuế suất của đơn (%) — lấy từ vat_rate các sản phẩm (mặc định 8%). BUG THẬT đã
 // sửa: trước đây cron KHÔNG truyền taxRate → buildInvoiceLines() chia cho
 // NaN → đơn giá/thành tiền/tiền thuế gửi Bkav đều là null, và thuế suất mặc
 // định sai thành 10%. Hoá đơn Bkav chỉ hỗ trợ 1 thuế suất/đơn ở đây — nếu các
-// món khác thuế suất, dùng thuế suất phổ biến nhất và ghi cảnh báo.
+// sản phẩm khác thuế suất, dùng thuế suất phổ biến nhất và ghi cảnh báo.
 function orderTaxRate(items, orderId) {
   const counts = new Map();
   for (const it of items) {
@@ -170,9 +170,9 @@ function orderTaxRate(items, orderId) {
   return [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
 }
 
-// Hoá đơn nay do AnaSystem của từng quán xuất (routes/anasystem.js). Cron
-// Bkav ở VPS chỉ còn chạy cho quán liệt kê RÕ trong BKAV_TENANT_IDS (mặc
-// định: không quán nào).
+// Hoá đơn nay do AnaSystem của từng cửa hàng xuất (routes/anasystem.js). Cron
+// Bkav ở VPS chỉ còn chạy cho cửa hàng liệt kê RÕ trong BKAV_TENANT_IDS (mặc
+// định: không cửa hàng nào).
 function invoiceTenantIds() {
   return String(process.env.BKAV_TENANT_IDS || '')
     .split(',')
@@ -187,7 +187,7 @@ function startInvoiceCron(db) {
     invoiceCronRunning = true;
     try {
       const windowStartMs = startOfTodayUtc7(Date.now());
-      // Hoá đơn của các quán do AnaSystem xuất; cron này chỉ còn cho quán
+      // Hoá đơn của các cửa hàng do AnaSystem xuất; cron này chỉ còn cho cửa hàng
       // liệt kê ở BKAV_TENANT_IDS (mặc định trống → không xuất gì).
       const tenantIds = invoiceTenantIds();
       if (tenantIds.length === 0) return;
@@ -229,14 +229,14 @@ function startInvoiceCron(db) {
               continue;
             }
           }
-          // isRetailInvoice: khách có nhập mã số thuế lúc đặt món → phát
+          // isRetailInvoice: khách có nhập mã số thuế lúc đặt hàng → phát
           // hành hoá đơn CÔNG TY (buyerName/buyerTaxCode/buyerAddress thật);
           // không nhập → hoá đơn bán lẻ "Bán cho người tiêu dùng" như cũ.
           const hasTaxCode = !!(row.cus_tax_code && row.cus_tax_code.trim());
 
           // Hoá đơn công ty: tra cứu MST qua CmdType 904 TRƯỚC khi phát hành
           // — lấy tên + địa chỉ CHÍNH THỨC đã đăng ký với cơ quan thuế, dùng
-          // để phát hành hoá đơn thay vì tên/địa chỉ khách tự gõ lúc đặt món
+          // để phát hành hoá đơn thay vì tên/địa chỉ khách tự gõ lúc đặt hàng
           // (dễ gõ sai/viết tắt, dễ bị từ chối vì sai lệch hồ sơ thuế).
           // KHÔNG đổi dữ liệu đơn hàng gốc (orders.cus_name/cus_address giữ
           // nguyên) — chỉ ảnh hưởng tới nội dung gửi Bkav lúc phát hành.
@@ -277,7 +277,7 @@ function startInvoiceCron(db) {
               // Chiết khấu KM (Hệ 1 — theo khung giờ) + phiếu giảm giá
               // (Giai đoạn 3e), nếu đơn có áp dụng. Cả 2 ĐÃ GỒM VAT (cùng
               // đơn vị row.amount) — buildInvoiceLines() tự cộng dồn, quy
-              // đổi về trước thuế + phân bổ theo từng món. 0 nếu đơn không
+              // đổi về trước thuế + phân bổ theo từng sản phẩm. 0 nếu đơn không
               // có KM/phiếu (mặc định cột, không cần kiểm tra thêm).
               kmDiscountAmount: row.km_discount_amount,
               voucherDiscountAmount: row.voucher_discount_amount,
@@ -481,7 +481,7 @@ router.post('/invoice/:orderId/email', async (req, res, next) => {
       await transporter.sendMail({
         from: process.env.SMTP_USER, to: row.receiver_email,
         subject: `Hóa đơn điện tử — đơn ${row.order_id}`,
-        text: `Cảm ơn quý khách đã đặt hàng.\n\nLink tải hóa đơn: ${pdfUrl}\n\nTôi Đặt Món`,
+        text: `Cảm ơn quý khách đã đặt hàng.\n\nLink tải hóa đơn: ${pdfUrl}\n\nTôi Đặt Sản phẩm`,
       });
       db.prepare(`INSERT INTO bkav_logs (order_id, invoice_id, command, created_at) VALUES (?, ?, 'email', ?)`)
         .run(row.order_id, row.invoice_id, Date.now());
@@ -543,7 +543,7 @@ router.post('/order/:id/invoice/email', async (req, res, next) => {
     await transporter.sendMail({
       from: process.env.SMTP_USER, to: row.receiver_email,
       subject: `Hóa đơn điện tử — đơn ${row.order_id}`,
-      text: `Cảm ơn quý khách đã đặt hàng.\n\nLink tải hóa đơn: ${pdf.pdf_url}\n\nTôi Đặt Món`,
+      text: `Cảm ơn quý khách đã đặt hàng.\n\nLink tải hóa đơn: ${pdf.pdf_url}\n\nTôi Đặt Sản phẩm`,
     });
     db.prepare(`INSERT INTO bkav_logs (order_id, invoice_id, command, created_at) VALUES (?, ?, 'email', ?)`)
       .run(row.order_id, row.invoice_id, Date.now());

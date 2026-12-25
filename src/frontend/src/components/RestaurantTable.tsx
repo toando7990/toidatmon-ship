@@ -1,4 +1,4 @@
-// Bảng nhà hàng — columns: name, address, phone, visible toggle, Sửa/Xóa, Override giá.
+// Bảng cửa hàng — columns: name, address, phone, visible toggle, Sửa/Xóa, Override giá.
 // Responsive: card list trên mobile, table trên md+. UI tiếng Việt.
 
 import type { Restaurant } from "@/backend";
@@ -49,10 +49,10 @@ export function RestaurantTable({
         </div>
         <div>
           <p className="font-display text-base font-semibold text-foreground">
-            Chưa có nhà hàng
+            Chưa có cửa hàng
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Thêm nhà hàng đầu tiên để bắt đầu quản lý menu và giá.
+            Thêm cửa hàng đầu tiên để bắt đầu quản lý menu và giá.
           </p>
         </div>
       </div>
@@ -65,7 +65,7 @@ export function RestaurantTable({
       <ul
         className="space-y-3 md:hidden"
         data-ocid="restaurant.table.list"
-        aria-label="Danh sách nhà hàng"
+        aria-label="Danh sách cửa hàng"
       >
         {restaurants.map((r, i) => {
           const isToggling = togglingId === r.restaurantId;
@@ -103,7 +103,7 @@ export function RestaurantTable({
                   type="button"
                   onClick={() => onToggleVisible(r)}
                   disabled={isToggling}
-                  aria-label={r.visible ? "Ẩn nhà hàng" : "Hiện nhà hàng"}
+                  aria-label={r.visible ? "Ẩn cửa hàng" : "Hiện cửa hàng"}
                   data-ocid={`restaurant.table.toggle.${i + 1}`}
                   className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-smooth hover:bg-secondary disabled:opacity-50"
                 >
@@ -117,7 +117,7 @@ export function RestaurantTable({
                 <button
                   type="button"
                   onClick={() => onOverridePrice(r)}
-                  aria-label="Override giá món"
+                  aria-label="Override giá sản phẩm"
                   data-ocid={`restaurant.table.override_button.${i + 1}`}
                   className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-smooth hover:bg-secondary"
                 >
@@ -127,7 +127,7 @@ export function RestaurantTable({
                 <button
                   type="button"
                   onClick={() => onEdit(r)}
-                  aria-label="Sửa nhà hàng"
+                  aria-label="Sửa cửa hàng"
                   data-ocid={`restaurant.table.edit_button.${i + 1}`}
                   className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-smooth hover:bg-secondary"
                 >
@@ -137,7 +137,7 @@ export function RestaurantTable({
                 <button
                   type="button"
                   onClick={() => onDelete(r)}
-                  aria-label="Xóa nhà hàng"
+                  aria-label="Xóa cửa hàng"
                   data-ocid={`restaurant.table.delete_button.${i + 1}`}
                   className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-destructive/30 bg-background px-3 py-1.5 text-xs font-medium text-destructive transition-smooth hover:bg-destructive/10"
                 >
@@ -201,7 +201,7 @@ export function RestaurantTable({
                         type="button"
                         onClick={() => onToggleVisible(r)}
                         disabled={isToggling}
-                        aria-label={r.visible ? "Ẩn nhà hàng" : "Hiện nhà hàng"}
+                        aria-label={r.visible ? "Ẩn cửa hàng" : "Hiện cửa hàng"}
                         aria-pressed={r.visible}
                         data-ocid={`restaurant.table.toggle.${i + 1}`}
                         className={cn(
@@ -222,7 +222,7 @@ export function RestaurantTable({
                         <button
                           type="button"
                           onClick={() => onOverridePrice(r)}
-                          aria-label="Override giá món"
+                          aria-label="Override giá sản phẩm"
                           data-ocid={`restaurant.table.override_button.${i + 1}`}
                           className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground transition-smooth hover:bg-secondary"
                         >
@@ -232,7 +232,7 @@ export function RestaurantTable({
                         <button
                           type="button"
                           onClick={() => onEdit(r)}
-                          aria-label="Sửa nhà hàng"
+                          aria-label="Sửa cửa hàng"
                           data-ocid={`restaurant.table.edit_button.${i + 1}`}
                           className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground transition-smooth hover:bg-secondary"
                         >
@@ -242,7 +242,7 @@ export function RestaurantTable({
                         <button
                           type="button"
                           onClick={() => onDelete(r)}
-                          aria-label="Xóa nhà hàng"
+                          aria-label="Xóa cửa hàng"
                           data-ocid={`restaurant.table.delete_button.${i + 1}`}
                           className="inline-flex items-center gap-1.5 rounded-md border border-destructive/30 bg-background px-2.5 py-1.5 text-xs font-medium text-destructive transition-smooth hover:bg-destructive/10"
                         >

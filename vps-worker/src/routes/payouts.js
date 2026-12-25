@@ -1,15 +1,15 @@
 // ============================================================
-// routes/payouts.js — đối soát & trả tiền cho quán
+// routes/payouts.js — đối soát & trả tiền cho cửa hàng
 // ============================================================
 // Admin (vé ký bởi canister, lib/admin-ticket.js):
-//   GET  /admin/payouts/pending?cutoff=<ms>   tổng hợp chưa đối soát theo quán
+//   GET  /admin/payouts/pending?cutoff=<ms>   tổng hợp chưa đối soát theo cửa hàng
 //   POST /admin/payouts {tenantId, cutoff, note}  lập phiếu trả
 //   GET  /admin/payouts?status=pending|paid|cancelled
 //   GET  /admin/payouts/:id                  chi tiết + từng đơn
 //   POST /admin/payouts/:id/paid {reference, note}  đã chuyển khoản
 //   POST /admin/payouts/:id/cancel           huỷ phiếu (trả đơn về chưa đối soát)
-// Chủ quán (thẻ máy):
-//   GET  /partner/payouts?deviceId=…          phiếu của quán + số đang chờ
+// Chủ cửa hàng (thẻ máy):
+//   GET  /partner/payouts?deviceId=…          phiếu của cửa hàng + số đang chờ
 // ============================================================
 
 const express = require('express');
@@ -60,7 +60,7 @@ router.post('/admin/payouts', requireAccounting, async (req, res, next) => {
   try {
     const db = req.app.locals.db;
     const tenantId = String((req.body || {}).tenantId || '').trim();
-    if (!tenantId) return res.status(400).json({ ok: false, error: 'Thiếu quán.' });
+    if (!tenantId) return res.status(400).json({ ok: false, error: 'Thiếu cửa hàng.' });
     const cutoff = cutoffOf((req.body || {}).cutoff);
     const s = await summaryFor(db, tenantId, cutoff);
     if (s.orderCount === 0) return res.status(400).json({ ok: false, error: 'Không có đơn nào cần đối soát.' });

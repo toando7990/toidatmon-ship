@@ -188,7 +188,7 @@ export interface PrintReceiptInput {
 
 /**
  * Dựng bytes ESC/POS cho phiếu thanh toán, theo đúng mẫu phiếu tham
- * khảo (tên/địa chỉ/MST doanh nghiệp, số hoá đơn, danh sách món, tổng
+ * khảo (tên/địa chỉ/MST doanh nghiệp, số hoá đơn, danh sách sản phẩm, tổng
  * tiền, khối "Thông tin HĐĐT" với mã tra cứu/mã CQT/QR).
  */
 export function buildReceiptBytes(input: PrintReceiptInput): Uint8Array {
@@ -235,7 +235,7 @@ export function buildReceiptBytes(input: PrintReceiptInput): Uint8Array {
       ],
       [
         [
-          (e) => e.bold(true).text("Tên món").bold(false),
+          (e) => e.bold(true).text("Tên sản phẩm").bold(false),
           (e) => e.bold(true).text("SL").bold(false),
           (e) => e.bold(true).text("T.Tiền").bold(false),
         ],
@@ -262,7 +262,7 @@ export function buildReceiptBytes(input: PrintReceiptInput): Uint8Array {
         { width: 12, align: "right" },
       ],
       [
-        ["Tổng SL món", String(totalQty)],
+        ["Tổng SL sản phẩm", String(totalQty)],
         ["Tổng tiền thuế", formatVnd(invoice.taxTotal ?? 0)],
       ],
     )
@@ -301,7 +301,7 @@ export async function printReceipt(input: PrintReceiptInput): Promise<void> {
   await sendBytes(bytes);
 }
 
-// ---- Phiếu bếp (bán tại quầy) ----
+// ---- Phiếu chuẩn bị hàng (bán tại quầy) ----
 
 export interface KitchenTicketInput {
   shopName: string;
@@ -313,7 +313,7 @@ export interface KitchenTicketInput {
   columns?: 32 | 42 | 48;
 }
 
-/** Phiếu bếp: mã đơn to, ăn tại quán / mang về, món + ghi chú. */
+/** Phiếu chuẩn bị hàng: mã đơn to, dùng tại chỗ / mang về, sản phẩm + ghi chú. */
 export function buildKitchenTicketBytes(input: KitchenTicketInput): Uint8Array {
   const { columns = 48 } = input;
   const encoder = new ReceiptPrinterEncoder({
@@ -329,7 +329,7 @@ export function buildKitchenTicketBytes(input: KitchenTicketInput): Uint8Array {
     .size(2, 2)
     .line(`#${input.code}`)
     .size(1, 1)
-    .line(input.dineIn ? "ĂN TẠI QUÁN" : "MANG VỀ")
+    .line(input.dineIn ? "ĂN TẠI CỬA HÀNG" : "MANG VỀ")
     .bold(false)
     .line(formatDateTime(Date.now()))
     .align("left")

@@ -1,4 +1,4 @@
-// MenuItemTable — bảng món: name, price (formatVND), unitName, vatRate,
+// MenuItemTable — bảng sản phẩm: name, price (formatVND), unitName, vatRate,
 // category, image (thumbnail lấy riêng qua useItemImage), visible toggle
 // (useSetItemVisible), nút Sửa/Xóa (AlertDialog confirm, useDeleteItem).
 // UI tiếng Việt.
@@ -55,7 +55,7 @@ export interface MenuItemTableProps {
   onEdit?: (item: MenuItem) => void;
 }
 
-// 1 dòng bảng — tách riêng để gọi useItemImage(itemId) độc lập cho từng món
+// 1 dòng bảng — tách riêng để gọi useItemImage(itemId) độc lập cho từng sản phẩm
 // (ảnh giờ lấy riêng qua canister, không còn nằm sẵn trong item.image).
 function MenuItemRow({
   item,
@@ -85,7 +85,7 @@ function MenuItemRow({
         itemId: item.itemId,
         visible: next,
       });
-      toast.success(next ? "Đã hiển thị món." : "Đã ẩn món.");
+      toast.success(next ? "Đã hiển thị sản phẩm." : "Đã ẩn sản phẩm.");
     } catch (err) {
       const message =
         err instanceof Error ? err.message : "Không thể cập nhật trạng thái.";
@@ -134,7 +134,7 @@ function MenuItemRow({
           disabled={setVisibleMutation.isPending}
           onCheckedChange={handleToggleVisible}
           data-ocid={`menu.table.visible_toggle.${index}`}
-          aria-label={`Bật/tắt hiển thị món ${item.name}`}
+          aria-label={`Bật/tắt hiển thị sản phẩm ${item.name}`}
         />
       </TableCell>
       <TableCell className="pr-3 text-right">
@@ -146,7 +146,7 @@ function MenuItemRow({
             onClick={() => onEdit?.(item)}
             disabled={!onEdit}
             data-ocid={`menu.table.edit_button.${index}`}
-            aria-label={`Sửa món ${item.name}`}
+            aria-label={`Sửa sản phẩm ${item.name}`}
           >
             <Pencil className="h-4 w-4" aria-hidden="true" />
           </Button>
@@ -156,7 +156,7 @@ function MenuItemRow({
             size="icon"
             onClick={() => onDelete(item)}
             data-ocid={`menu.table.delete_button.${index}`}
-            aria-label={`Xóa món ${item.name}`}
+            aria-label={`Xóa sản phẩm ${item.name}`}
             className="text-destructive hover:bg-destructive/10"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -171,7 +171,7 @@ export function MenuItemTable({
   items,
   isLoading = false,
   isError = false,
-  emptyMessage = "Chưa có món nào. Bấm “Thêm món” để tạo món đầu tiên.",
+  emptyMessage = "Chưa có sản phẩm nào. Bấm “Thêm sản phẩm” để tạo sản phẩm đầu tiên.",
   onEdit,
 }: MenuItemTableProps) {
   const deleteMutation = useDeleteItem();
@@ -181,9 +181,10 @@ export function MenuItemTable({
     if (!pendingDelete) return;
     try {
       await deleteMutation.mutateAsync(pendingDelete.itemId);
-      toast.success(`Đã xóa món “${pendingDelete.name}”.`);
+      toast.success(`Đã xóa sản phẩm “${pendingDelete.name}”.`);
     } catch (err) {
-      const message = err instanceof Error ? err.message : "Không thể xóa món.";
+      const message =
+        err instanceof Error ? err.message : "Không thể xóa sản phẩm.";
       toast.error(message);
     } finally {
       setPendingDelete(null);
@@ -201,7 +202,7 @@ export function MenuItemTable({
         data-ocid="menu.table.error_state"
       >
         <p className="text-sm text-destructive">
-          Không tải được danh sách món. Vui lòng thử lại.
+          Không tải được danh sách sản phẩm. Vui lòng thử lại.
         </p>
       </div>
     );
@@ -228,7 +229,7 @@ export function MenuItemTable({
           <TableHeader>
             <TableRow className="bg-muted/40">
               <TableHead className="pl-3">Ảnh</TableHead>
-              <TableHead>Tên món</TableHead>
+              <TableHead>Tên sản phẩm</TableHead>
               <TableHead className="text-right">Giá</TableHead>
               <TableHead>Đơn vị</TableHead>
               <TableHead className="text-right">VAT</TableHead>
@@ -259,10 +260,10 @@ export function MenuItemTable({
       >
         <AlertDialogContent data-ocid="menu.delete_dialog">
           <AlertDialogHeader>
-            <AlertDialogTitle>Xóa món?</AlertDialogTitle>
+            <AlertDialogTitle>Xóa sản phẩm?</AlertDialogTitle>
             <AlertDialogDescription>
-              Bạn có chắc muốn xóa món “{pendingDelete?.name}”? Hành động này
-              không thể hoàn tác.
+              Bạn có chắc muốn xóa sản phẩm “{pendingDelete?.name}”? Hành động
+              này không thể hoàn tác.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -278,7 +279,7 @@ export function MenuItemTable({
               {deleteMutation.isPending ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               ) : null}
-              Xóa món
+              Xóa sản phẩm
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -9,7 +9,7 @@ describe("normalizeVi", () => {
 });
 
 describe("matchScore", () => {
-  const m = (q: string, name: string, store = "Quán", cat = "Món chính") =>
+  const m = (q: string, name: string, store = "Cửa hàng", cat = "Món chính") =>
     matchScore(q, name, store, cat);
   it("khớp không dấu", () => {
     expect(m("bun bo", "Bún bò đặc biệt")).toBeGreaterThan(0);
@@ -25,11 +25,11 @@ describe("matchScore", () => {
   it("mọi từ khoá phải khớp", () => {
     expect(m("bun pizza", "Bún bò")).toBe(0);
   });
-  it("khớp theo tên quán", () => {
+  it("khớp theo tên cửa hàng", () => {
     expect(m("65", "Bún bò", "Bún Bò Huế 65")).toBeGreaterThan(0);
   });
-  it("khớp tên món điểm cao hơn khớp tên quán", () => {
-    expect(m("bun", "Bún bò", "Quán A")).toBeGreaterThan(
+  it("khớp tên sản phẩm điểm cao hơn khớp tên cửa hàng", () => {
+    expect(m("bun", "Bún bò", "Cửa hàng A")).toBeGreaterThan(
       m("bun", "Cơm gà", "Bún Bò Huế 65"),
     );
   });
@@ -39,7 +39,7 @@ describe("matchScore", () => {
 });
 
 describe("interleaveByStore", () => {
-  it("không để 2 món liền nhau cùng quán khi còn quán khác", () => {
+  it("không để 2 sản phẩm liền nhau cùng cửa hàng khi còn cửa hàng khác", () => {
     const items = [
       ...Array.from({ length: 5 }, () => ({ tenantId: "a" })),
       ...Array.from({ length: 3 }, () => ({ tenantId: "b" })),
@@ -50,7 +50,7 @@ describe("interleaveByStore", () => {
     expect(out[0].tenantId).toBe("a");
     expect(out[1].tenantId).not.toBe("a");
   });
-  it("tối đa 3 món mỗi quán trong 20 món đầu khi đủ quán", () => {
+  it("tối đa 3 sản phẩm mỗi cửa hàng trong 20 sản phẩm đầu khi đủ cửa hàng", () => {
     const items = ["a", "b", "c", "d", "e", "f", "g"].flatMap((t) =>
       Array.from({ length: 6 }, () => ({ tenantId: t })),
     );
@@ -60,7 +60,7 @@ describe("interleaveByStore", () => {
       counts.set(x.tenantId, (counts.get(x.tenantId) ?? 0) + 1);
     expect(Math.max(...counts.values())).toBeLessThanOrEqual(3);
   });
-  it("không bỏ món khi chỉ có 1 quán", () => {
+  it("không bỏ sản phẩm khi chỉ có 1 cửa hàng", () => {
     const items = Array.from({ length: 25 }, () => ({ tenantId: "a" }));
     expect(interleaveByStore(items)).toHaveLength(25);
   });

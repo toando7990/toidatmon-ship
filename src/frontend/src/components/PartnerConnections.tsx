@@ -1,9 +1,9 @@
-// Thẻ trong tab "Quán" (/quan-ly, máy Chủ quán):
+// Thẻ trong tab "Cửa hàng" (/quan-ly, máy Chủ cửa hàng):
 //   - Tiền chuyển khoản tại quầy (về tài khoản ĐỐI TÁC): Tingee của đối tác
 //     (tự xác nhận) hoặc
-//     tài khoản ngân hàng do Tôi Đặt Món cài (xác nhận bằng ảnh chuyển khoản).
-//   - Kết nối AnaSystem: tạo khoá để AnaSystem tại quán kéo đơn đã thanh toán
-//     về và tự xuất hoá đơn điện tử bằng tài khoản hoá đơn của quán.
+//     tài khoản ngân hàng do AnaShop cài (xác nhận bằng ảnh chuyển khoản).
+//   - Kết nối AnaSystem: tạo khoá để AnaSystem tại cửa hàng kéo đơn đã thanh toán
+//     về và tự xuất hoá đơn điện tử bằng tài khoản hoá đơn của cửa hàng.
 
 import { Skeleton, SkeletonLines } from "@/components/Skeletons";
 import { useCanister } from "@/lib/canister";
@@ -122,7 +122,7 @@ export function CounterAccountCard({
         </p>
       ) : acc?.enabled ? (
         <p className="text-[15px]">
-          Khách quét QR ở mọi nhà hàng → tiền về tài khoản đối tác:{" "}
+          Khách quét QR ở mọi cửa hàng → tiền về tài khoản đối tác:{" "}
           <b>
             {acc.bankName || acc.bankBin} · {maskAccount(acc.vaAccountNumber)}
           </b>{" "}
@@ -132,8 +132,8 @@ export function CounterAccountCard({
       ) : (
         <p className="text-[15px] text-muted-foreground">
           Chưa bật chuyển khoản tại quầy — máy quầy chỉ thu tiền mặt. Đăng ký
-          Tingee bên dưới, hoặc nhắn Tôi Đặt Món bật QR cho tài khoản nhận tiền
-          của đối tác.
+          Tingee bên dưới, hoặc nhắn AnaShop bật QR cho tài khoản nhận tiền của
+          đối tác.
         </p>
       )}
 
@@ -267,8 +267,7 @@ export function CounterAccountCard({
         )
       )}
       <p className="text-[13px] text-muted-foreground">
-        Đơn khách đặt online vẫn do Tôi Đặt Món thu hộ và trả về đối tác theo
-        lịch.
+        Đơn khách đặt online vẫn do AnaShop thu hộ và trả về đối tác theo lịch.
       </p>
     </Card>
   );
@@ -313,8 +312,8 @@ export function AnasystemCard({ deviceId }: { deviceId: string }) {
     <Card>
       <h2 className="text-base font-extrabold">Hoá đơn điện tử · AnaSystem</h2>
       <p className="text-[13px] text-muted-foreground">
-        AnaSystem tại quán tự lấy đơn đã thanh toán và xuất hoá đơn bằng tài
-        khoản hoá đơn điện tử của quán.
+        AnaSystem tại cửa hàng tự lấy đơn đã thanh toán và xuất hoá đơn bằng tài
+        khoản hoá đơn điện tử của cửa hàng.
       </p>
       {q.isLoading && (
         <p className="text-sm text-muted-foreground">Đang kiểm tra…</p>
@@ -389,7 +388,7 @@ export function AnasystemCard({ deviceId }: { deviceId: string }) {
   );
 }
 
-/** Tiền Tôi Đặt Món thu hộ đơn online và đã trả cho quán. */
+/** Tiền AnaShop thu hộ đơn online và đã trả cho cửa hàng. */
 export function PayoutsCard({
   deviceId,
   tenantId,
@@ -398,7 +397,7 @@ export function PayoutsCard({
   tenantId: string;
 }) {
   const { actor, isFetching } = useCanister();
-  // Tài khoản nhận tiền của ĐỐI TÁC (1 tài khoản cho mọi quán / chi nhánh).
+  // Tài khoản nhận tiền của ĐỐI TÁC (1 tài khoản cho mọi cửa hàng / chi nhánh).
   const bankQ = useQuery({
     queryKey: ["partner-bank", tenantId, deviceId],
     queryFn: () =>
@@ -420,7 +419,7 @@ export function PayoutsCard({
     <Card>
       <h2 className="text-base font-extrabold">Tiền đơn online</h2>
       <p className="text-[13px] text-muted-foreground">
-        Đơn khách đặt online ở mọi quán / chi nhánh của bạn do Tôi Đặt Món thu
+        Đơn khách đặt online ở mọi cửa hàng / chi nhánh của bạn do AnaShop thu
         hộ, trừ phí (cộng phần sàn hỗ trợ khuyến mại chung) rồi chuyển về tài
         khoản của đối tác theo lịch.
       </p>
@@ -443,11 +442,11 @@ export function PayoutsCard({
           </div>
         ) : (
           <span className="text-sm text-muted-foreground">
-            Chưa có — liên hệ Tôi Đặt Món để cập nhật tài khoản.
+            Chưa có — liên hệ AnaShop để cập nhật tài khoản.
           </span>
         )}
         <span className="text-xs text-muted-foreground">
-          Muốn đổi tài khoản: liên hệ Tôi Đặt Món (đổi tài khoản cần xác minh).
+          Muốn đổi tài khoản: liên hệ AnaShop (đổi tài khoản cần xác minh).
         </span>
       </div>
       {q.isLoading && (

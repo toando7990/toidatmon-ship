@@ -1,4 +1,4 @@
-// Lọc đơn theo hình thức thanh toán — dùng chung cho cấp nhà hàng (Lịch sử
+// Lọc đơn theo hình thức thanh toán — dùng chung cho cấp cửa hàng (Lịch sử
 // đơn /driver) và cấp doanh nghiệp (Kế toán). "all" = không lọc; "cash" /
 // "transfer" = CHỈ đơn ĐÃ THANH TOÁN bằng hình thức đó.
 export type PaymentMethodFilter = "all" | "cash" | "transfer";

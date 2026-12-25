@@ -2,7 +2,7 @@ manifest_version = "0.1.0"
 
 [project]
 id = "01a0d967-874b-70ea-81a8-517a190a86b4"
-name = "Toidatmon ship"
+name = "AnaShop"
 
 [workspace]
 include = [ "src/**" ]

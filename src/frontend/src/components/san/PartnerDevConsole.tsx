@@ -1,6 +1,6 @@
 // PartnerDevConsole — máy sàn "Phát triển đối tác": sơ duyệt đơn đăng ký
 // (chỉ được "yêu cầu bổ sung" — duyệt / từ chối vẫn là việc của admin) và
-// xem (chỉ đọc) thực đơn, chi nhánh, thiết bị của quán để hỗ trợ cài đặt.
+// xem (chỉ đọc) danh mục sản phẩm, chi nhánh, thiết bị của cửa hàng để hỗ trợ cài đặt.
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,6 +19,7 @@ import { ChevronDown, Loader2, Store } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { PARTNER_ROOT_DOMAIN } from "@/lib/tenant";
 const STATUS: Record<string, { label: string; tone: string }> = {
   pending: { label: "Chờ duyệt", tone: "badge-warning" },
   needsInfo: { label: "Chờ bổ sung", tone: "badge-info" },
@@ -66,8 +67,8 @@ function ApplicationCard({
     ["Liên hệ", `${i.contactName} · ${i.contactPhone} · ${i.contactEmail}`],
     ["Hoá đơn điện tử", i.usesEInvoice ? "Có" : "Chưa"],
     ["Món chính", i.cuisine],
-    ["Số nhà hàng", String(i.branchCount)],
-    ["Nhà hàng chính", i.storeAddress],
+    ["Số cửa hàng", String(i.branchCount)],
+    ["Cửa hàng chính", i.storeAddress],
   ];
   return (
     <article
@@ -83,7 +84,7 @@ function ApplicationCard({
         <b className="min-w-0 flex-1 truncate text-[14.5px]">
           {i.brandName}{" "}
           <span className="font-normal text-muted-foreground">
-            · toidatmon.vn/{i.desiredSlug}
+            · {PARTNER_ROOT_DOMAIN}/{i.desiredSlug}
           </span>
         </b>
         <span
@@ -119,7 +120,7 @@ function ApplicationCard({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 rows={2}
-                placeholder="Quán cần bổ sung gì? VD: ảnh giấy phép kinh doanh, số tài khoản đúng tên pháp nhân"
+                placeholder="Cửa hàng cần bổ sung gì? VD: ảnh giấy phép kinh doanh, số tài khoản đúng tên pháp nhân"
               />
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs text-muted-foreground">
@@ -177,10 +178,10 @@ function StoreView({ credential }: { credential: string }) {
         <select
           value={tenantId}
           onChange={(e) => setTenantId(e.target.value)}
-          aria-label="Chọn quán"
+          aria-label="Chọn cửa hàng"
           className="min-w-0 flex-1 bg-transparent text-[15px] outline-none"
         >
-          <option value="">Chọn quán để xem…</option>
+          <option value="">Chọn cửa hàng để xem…</option>
           {(tenantsQ.data ?? []).map((t) => (
             <option key={t.tenantId} value={t.tenantId}>
               {t.name}
@@ -211,7 +212,7 @@ function StoreView({ credential }: { credential: string }) {
           </section>
           <section className="rounded-2xl border bg-card p-3.5 text-sm">
             <h3 className="mb-2 font-extrabold">
-              Thực đơn ({menuQ.data?.length ?? "…"} món)
+              Danh mục sản phẩm ({menuQ.data?.length ?? "…"} sản phẩm)
             </h3>
             <div className="max-h-80 overflow-y-auto">
               {(menuQ.data ?? []).map((m) => (
@@ -286,7 +287,7 @@ export function PartnerDevConsole({ credential }: { credential: string }) {
         {(
           [
             ["apps", "Đơn đăng ký"],
-            ["stores", "Xem quán"],
+            ["stores", "Xem cửa hàng"],
           ] as const
         ).map(([k, l]) => (
           <button

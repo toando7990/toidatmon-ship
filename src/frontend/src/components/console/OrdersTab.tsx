@@ -1,11 +1,11 @@
 // Tab "Đơn" của trang quản lý đối tác — màn hình làm việc chính.
 //   - Chuông + rung khi có đơn online mới chưa nhận (mọi máy của đối tác
 //     cùng tắt chuông khi 1 máy bấm "Nhận đơn").
-//   - Lọc theo nhà hàng (Chủ đối tác); máy nhân viên chỉ thấy nhà hàng mình.
-//   - Mỗi đơn: nhà hàng, kênh (Online giao / Tài xế đến lấy / Tại quầy),
+//   - Lọc theo cửa hàng (Chủ đối tác); máy nhân viên chỉ thấy cửa hàng mình.
+//   - Mỗi đơn: cửa hàng, kênh (Online giao / Tài xế đến lấy / Tại quầy),
 //     khách (SĐT che bớt), trạng thái giao hàng, quét QR tài xế.
-//   - Menu ⋯: in lại phiếu bếp, gọi khách, gọi lại tài xế, huỷ đơn có lý do.
-// Trạng thái bếp (Cần làm / Chờ giao / Xong) vẫn lấy từ canister như cũ;
+//   - Menu ⋯: in lại phiếu chuẩn bị hàng, gọi khách, gọi lại tài xế, huỷ đơn có lý do.
+// Trạng thái chuẩn bị (Cần làm / Chờ giao / Xong) vẫn lấy từ canister như cũ;
 // thông tin khách, kênh, giao hàng, "đã nhận" lấy từ VPS (partner-api.ts).
 
 import type { Order } from "@/backend";
@@ -84,8 +84,8 @@ const CHANNEL: Record<OrderChannel, { label: string; cls: string }> = {
 };
 
 const CANCEL_REASONS = [
-  "Hết món",
-  "Quán quá tải",
+  "Hết hàng",
+  "Cửa hàng quá tải",
   "Khách yêu cầu huỷ",
   "Không liên lạc được khách",
 ];
@@ -385,12 +385,12 @@ export function OrdersTab({
           <p className="flex-1 text-sm text-muted-foreground">
             Hôm nay{" "}
             <strong className="text-foreground">{done.length} đơn xong</strong>{" "}
-            · tiền món{" "}
+            · tiền sản phẩm{" "}
             <strong className="text-foreground">{formatVnd(doneAmount)}</strong>
           </p>
         ) : (
           <p className="flex-1 text-sm text-muted-foreground">
-            {restName(ctx.device.restaurantId) || "Nhà hàng của máy này"}
+            {restName(ctx.device.restaurantId) || "Cửa hàng của máy này"}
           </p>
         )}
         <button
@@ -421,7 +421,7 @@ export function OrdersTab({
           {[
             {
               id: null as string | null,
-              label: `Tất cả · ${restaurants.length} nhà hàng`,
+              label: `Tất cả · ${restaurants.length} cửa hàng`,
             },
             ...restaurants.map((r) => ({ id: r.restaurantId, label: r.name })),
           ].map((c) => (
@@ -485,7 +485,7 @@ export function OrdersTab({
             : `Chưa thu · ${formatVnd(o.amount)}`
           : paid
             ? `Đã thanh toán online · ${formatVnd(o.amount)}`
-            : `Tài xế trả tiền khi lấy món · ${formatVnd(o.amount)}`;
+            : `Tài xế trả tiền khi lấy sản phẩm · ${formatVnd(o.amount)}`;
         const next: "ready" | "handed" | null =
           st === "done"
             ? null
@@ -494,9 +494,9 @@ export function OrdersTab({
               : "ready";
         const nextLabel =
           next === "ready"
-            ? "Làm xong món"
+            ? "Làm xong sản phẩm"
             : isCounter
-              ? "Đã đưa món cho khách"
+              ? "Đã đưa sản phẩm cho khách"
               : "Đã đưa cho tài xế";
         const d = l?.delivery;
         const canRedispatch =
@@ -562,7 +562,7 @@ export function OrdersTab({
             {n && (
               <p className="text-[15px]">
                 <span className="badge-warning mr-1.5 rounded-md px-1.5 py-0.5 text-xs font-extrabold">
-                  {n.dineIn ? "Ăn tại quán" : "Mang về"}
+                  {n.dineIn ? "Dùng tại chỗ" : "Mang về"}
                 </span>
                 {n.note}
               </p>
@@ -679,7 +679,7 @@ export function OrdersTab({
             </DialogTitle>
             <DialogDescription>
               Chọn hoặc ghi lý do — khách sẽ thấy đơn bị huỷ. Đơn khách đã thanh
-              toán online: gọi Tôi Đặt Món để huỷ và hoàn tiền.
+              toán online: gọi AnaShop để huỷ và hoàn tiền.
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-wrap gap-2">
@@ -774,7 +774,7 @@ function OrderMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuItem onSelect={onPrint} className="py-2.5 font-bold">
-          <Printer className="h-4 w-4" /> In lại phiếu bếp
+          <Printer className="h-4 w-4" /> In lại phiếu chuẩn bị hàng
         </DropdownMenuItem>
         {phone && (
           <DropdownMenuItem asChild className="py-2.5 font-bold">

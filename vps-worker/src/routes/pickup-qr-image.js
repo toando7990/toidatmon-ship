@@ -4,7 +4,7 @@
 // Ảnh QR "nhận hàng" dạng PNG, phục vụ qua 1 đường link công khai — dùng
 // để nhúng vào trường remarks khi gọi Lalamove "Place Order" (Phần 6/6):
 // tài xế Lalamove mở link này trong app/trình duyệt của họ, NHÂN VIÊN
-// QUÁN DÙNG CAMERA GỐC CỦA ĐIỆN THOẠI (không phải camera trong trình
+// CỬA HÀNG DÙNG CAMERA GỐC CỦA ĐIỆN THOẠI (không phải camera trong trình
 // duyệt — hay bị từ chối quyền trên 1 số thiết bị Android, xem
 // QrScannerDialog.tsx) quét trực tiếp ảnh trên màn hình tài xế.
 //

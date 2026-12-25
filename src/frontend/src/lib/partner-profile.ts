@@ -1,10 +1,10 @@
-// Hồ sơ ĐỐI TÁC (pháp nhân). Tôi Đặt Món làm việc với ĐỐI TÁC, không với
-// từng nhà hàng. Ví dụ: đối tác "Công ty Gia Khánh Foods" sở hữu thương hiệu
-// "Bún Bò Huế 65" gồm 5 nhà hàng.
+// Hồ sơ ĐỐI TÁC (pháp nhân). AnaShop làm việc với ĐỐI TÁC, không với
+// từng cửa hàng. Ví dụ: đối tác "Công ty Gia Khánh Foods" sở hữu thương hiệu
+// "Bún Bò Huế 65" gồm 5 cửa hàng.
 //   - Đối tác: tên pháp lý (Tenant.companyName), MST, địa chỉ trụ sở
 //     (Tenant.address), SĐT liên hệ (Tenant.phone) + hồ sơ bổ sung ở đây.
 //   - Thương hiệu: Tenant.name / slug / logo / màu — hiển thị cho khách.
-//   - Nhà hàng / chi nhánh: đối tác tự quản lý; sàn chỉ đếm số lượng.
+//   - Cửa hàng / chi nhánh: đối tác tự quản lý; sàn chỉ đếm số lượng.
 // Hàm canister mới chỉ có trong bindings sau lần build Caffeine kế tiếp →
 // gọi qua kiểu cục bộ + ép kiểu.
 

@@ -1,6 +1,6 @@
-// PayoutsAdmin — /admin/doi-soat (admin Tôi Đặt Món): đối soát tiền đơn
+// PayoutsAdmin — /admin/doi-soat (admin AnaShop): đối soát tiền đơn
 // online và trả tiền cho ĐỐI TÁC bằng chuyển khoản thủ công. Mỗi đối tác (sở
-// hữu 1 hay nhiều quán / chi nhánh) có 1 tài khoản nhận tiền chung.
+// hữu 1 hay nhiều cửa hàng / chi nhánh) có 1 tài khoản nhận tiền chung.
 //   1. Chưa đối soát: theo đối tác, tính đến hết ngày đã chọn → "Lập phiếu trả".
 //      "Sàn hỗ trợ KM": phần sàn gánh của khuyến mại chung (sàn tài trợ).
 //   2. Chờ chuyển khoản: tài khoản nhận tiền của đối tác, tải
@@ -96,7 +96,7 @@ function OrdersOf({
           <tr key={l.orderId} className="border-t">
             <td className="py-1 font-mono">{l.orderId.slice(-8)}</td>
             <td>{fmtDate(l.createdAt)}</td>
-            <td>{l.collectedBy === "platform" ? "Tôi Đặt Món" : "Đối tác"}</td>
+            <td>{l.collectedBy === "platform" ? "AnaShop" : "Đối tác"}</td>
             <td className="text-right">{vnd(l.amount)}</td>
             <td className="text-right">{vnd(l.fee)}</td>
             <td className="text-right">{l.subsidy ? vnd(l.subsidy) : "—"}</td>
@@ -135,7 +135,7 @@ export default function PayoutsAdmin({
   const brandLine = (id: string) => {
     const e = dir.byId.get(id);
     if (!e) return "";
-    return `${e.brand} · ${e.restaurants} nhà hàng`;
+    return `${e.brand} · ${e.restaurants} cửa hàng`;
   };
   const appsQ = useQuery({
     queryKey: ["partner-applications", "approved"],
@@ -281,7 +281,7 @@ export default function PayoutsAdmin({
                 <tr className="border-b text-left text-xs text-muted-foreground">
                   <th className="py-2 font-medium">Đối tác</th>
                   <th className="font-medium">Đơn</th>
-                  <th className="text-right font-medium">Tôi Đặt Món thu hộ</th>
+                  <th className="text-right font-medium">AnaShop thu hộ</th>
                   <th className="text-right font-medium">Đối tác tự thu</th>
                   <th className="text-right font-medium">Phí</th>
                   <th className="text-right font-medium">Sàn hỗ trợ KM</th>

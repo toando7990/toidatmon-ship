@@ -2,7 +2,7 @@
 // (ActivationCodeForm) — restaurant-scoped roles only (Thu ngân/Tài xế/
 // Quản trị). 2 vai trò doanh nghiệp (Kế toán, Báo cáo bán hàng & KM) đã
 // chuyển sang form riêng (EnterpriseActivationCodeForm.tsx, không có
-// restaurant selector) vì chúng không gắn theo nhà hàng cụ thể — xem
+// restaurant selector) vì chúng không gắn theo cửa hàng cụ thể — xem
 // pages/DeviceManager.tsx. This protects the current observable contract:
 //   - the form offers a restaurant selector and a role selector;
 //   - submitting with a restaurant + role calls generateActivationCode with
@@ -37,7 +37,7 @@ vi.mock("@/hooks/useQueries", () => ({
 
 function makeRestaurant(overrides: Partial<Restaurant> = {}): Restaurant {
   return {
-    name: "Nhà hàng A",
+    name: "Cửa hàng A",
     restaurantId: "R1",
     tenantId: "t1",
     address: "123 Le Loi",
@@ -78,7 +78,7 @@ describe("ActivationCodeForm admin activation-code generator", () => {
 
     render(<ActivationCodeForm />);
 
-    expect(screen.getByLabelText("Nhà hàng")).toBeInTheDocument();
+    expect(screen.getByLabelText("Cửa hàng")).toBeInTheDocument();
     expect(screen.getByLabelText("Vai trò")).toBeInTheDocument();
   });
 
@@ -92,7 +92,7 @@ describe("ActivationCodeForm admin activation-code generator", () => {
     render(<ActivationCodeForm />);
 
     // Select the restaurant.
-    fireEvent.click(screen.getByLabelText("Nhà hàng"));
+    fireEvent.click(screen.getByLabelText("Cửa hàng"));
     fireEvent.click(screen.getByTestId("activation.restaurant_option.R1"));
 
     // Select the role (default is Thu ngân / cashier).
@@ -118,7 +118,7 @@ describe("ActivationCodeForm admin activation-code generator", () => {
 
     render(<ActivationCodeForm />);
 
-    fireEvent.click(screen.getByLabelText("Nhà hàng"));
+    fireEvent.click(screen.getByLabelText("Cửa hàng"));
     fireEvent.click(screen.getByTestId("activation.restaurant_option.R1"));
 
     fireEvent.click(screen.getByRole("button", { name: /Tạo mã kích hoạt/i }));

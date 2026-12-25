@@ -36,7 +36,7 @@ const menu = [
 ];
 
 describe("counter cart", () => {
-  it("bỏ món hệ thống, giữ thứ tự nhóm", () => {
+  it("bỏ sản phẩm hệ thống, giữ thứ tự nhóm", () => {
     expect(categoriesOf(menu)).toEqual(["Món chính", "Đồ uống"]);
     expect(filterMenu(menu, "", null).map((m) => m.itemId)).toEqual([
       "1",
@@ -53,7 +53,7 @@ describe("counter cart", () => {
     expect(filterMenu(menu, "", "Đồ uống").map((m) => m.itemId)).toEqual(["3"]);
   });
 
-  it("thêm bớt món và tính tiền", () => {
+  it("thêm bớt sản phẩm và tính tiền", () => {
     let cart = addToCart({}, "1", 1);
     cart = addToCart(cart, "1", 1);
     cart = addToCart(cart, "3", 1);

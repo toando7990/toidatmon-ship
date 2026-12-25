@@ -1,7 +1,7 @@
 // useSalesProgress — tính tiến độ doanh số (tuần/tháng) so với các mức
 // thưởng đang cấu hình (Giai đoạn 4d). Tái sử dụng logic tìm mức tiếp
 // theo đã có ở PeriodSummaryPanel.tsx (Giai đoạn 3f) — tách riêng thành
-// hook dùng chung cho cả "Lịch sử đặt đơn" lẫn trang đặt món.
+// hook dùng chung cho cả "Lịch sử đặt đơn" lẫn trang đặt hàng.
 //
 // SỬA (việc 7 — thiết kế lại giao diện Doanh số, hiện ĐẦY ĐỦ mọi mốc
 // thưởng trên 1 thanh thay vì chỉ % tới mốc tiếp theo): progressPercent

@@ -441,26 +441,26 @@ function buildJsonPayload(invoice, config) {
 
 // ------------------------------------------------------------
 // buildInvoiceLines — danh sách dòng hàng cho hoá đơn, CÓ áp dụng chiết
-// khấu theo từng món nếu invoice.kmDiscountAmount hoặc
+// khấu theo từng sản phẩm nếu invoice.kmDiscountAmount hoặc
 // invoice.voucherDiscountAmount > 0 (Giai đoạn 3e: 2 loại CỘNG DỒN thành
-// 1 tổng chiết khấu duy nhất trước khi phân bổ theo món).
+// 1 tổng chiết khấu duy nhất trước khi phân bổ theo sản phẩm).
 // ------------------------------------------------------------
 // PHÁT HIỆN QUAN TRỌNG (đối chiếu với ảnh hoá đơn thật người dùng gửi):
 // it.price trong toàn hệ thống là giá ĐÃ GỒM VAT (đúng theo comment sẵn có
 // ở routes/create.js: "Giá menu đã gồm VAT") — nhưng cột "Đơn giá trước
 // chiết khấu"/"Thành tiền trước thuế" trên hoá đơn Bkav là số TRƯỚC THUẾ.
 // Đối chiếu số liệu ảnh hoá đơn thật: đơn giá hiện "41.667" (định dạng số
-// Việt Nam, dấu chấm phân cách nghìn — KHÔNG phải số thập phân) cho món có
+// Việt Nam, dấu chấm phân cách nghìn — KHÔNG phải số thập phân) cho sản phẩm có
 // giá gốc 45.000đ → 45.000/1.08 ≈ 41.667, xác nhận ĐÚNG hướng quy đổi:
 // CHIA cho (1+thuế suất/100) để ra giá trước thuế, KHÔNG CỘNG thêm như
 // code trước đây (amount=qty*price rồi taxAmount=amount*rate CỘNG THÊM —
 // SAI, sẽ khiến hoá đơn ghi tổng tiền CAO HƠN số tiền khách thực trả).
 //
 // Công thức chiết khấu (đúng theo yêu cầu, đã xác nhận qua ảnh hoá đơn):
-// Chiết khấu món = (Giá trị KM / Tổng giá trị đơn) × Tổng tiền món.
+// Chiết khấu sản phẩm = (Giá trị KM / Tổng giá trị đơn) × Tổng tiền sản phẩm.
 // invoice.kmDiscountAmount ĐÃ GỒM VAT (tính theo tổng tiền đơn khách thấy)
-// — quy đổi về trước thuế TƯƠNG TỰ giá món, rồi phân bổ theo tỷ lệ ở mức
-// TRƯỚC THUẾ (tỷ lệ không đổi dù trước hay sau thuế vì mọi món dùng chung
+// — quy đổi về trước thuế TƯƠNG TỰ giá sản phẩm, rồi phân bổ theo tỷ lệ ở mức
+// TRƯỚC THUẾ (tỷ lệ không đổi dù trước hay sau thuế vì mọi sản phẩm dùng chung
 // 1 mức thuế suất — đã xác nhận với người dùng).
 //
 // Theo tài liệu Bkav (FAQ_WebServices_Bkav.docx, mục "chiết khấu theo từng
@@ -469,11 +469,11 @@ function buildJsonPayload(invoice, config) {
 // IsDiscount=true — KHÔNG dùng cách đó ở đây).
 //
 // taxAmount tính trên phần trước thuế SAU KHI ĐÃ TRỪ chiết khấu của từng
-// món (thông lệ kế toán chuẩn — thuế GTGT áp trên giá trị chịu thuế thực
+// sản phẩm (thông lệ kế toán chuẩn — thuế GTGT áp trên giá trị chịu thuế thực
 // tế). Làm tròn VND nguyên đồng (không có phần lẻ) ở MỌI bước.
 //
 // SỬA LỖI (phát hiện qua đối chiếu với ảnh hoá đơn thật, hoá đơn số
-// 00008780 ngày 21/05/2026 — lệch đúng 1 đồng ở "Thành tiền" món có số
+// 00008780 ngày 21/05/2026 — lệch đúng 1 đồng ở "Thành tiền" sản phẩm có số
 // lượng > 1): Bkav tính "Thành tiền" = SỐ LƯỢNG × ĐƠN GIÁ ĐÃ LÀM TRÒN —
 // KHÔNG PHẢI làm tròn SAU KHI nhân số lượng như bản trước. Ví dụ đã xác
 // nhận: giá gốc 45.000đ, SL 2 → đơn giá trước thuế làm tròn =

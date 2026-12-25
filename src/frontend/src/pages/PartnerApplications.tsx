@@ -23,7 +23,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ClipboardList, Loader2 } from "lucide-react";
 import { useState } from "react";
 
-/** Sau khi duyệt: tạo mã kích hoạt máy Chủ quán để gửi cho quán. */
+/** Sau khi duyệt: tạo mã kích hoạt máy Chủ cửa hàng để gửi cho cửa hàng. */
 function OwnerCodeBox({ tenantId, slug }: { tenantId: string; slug: string }) {
   const { actor } = useCanister();
   const gen = useMutation({
@@ -50,18 +50,18 @@ function OwnerCodeBox({ tenantId, slug }: { tenantId: string; slug: string }) {
     >
       {gen.data ? (
         <>
-          <p className="text-sm">Mã kích hoạt máy Chủ quán:</p>
+          <p className="text-sm">Mã kích hoạt máy Chủ cửa hàng:</p>
           <p className="font-mono text-2xl font-bold tracking-widest">
             {gen.data.code}
           </p>
           <p className="text-xs text-muted-foreground">
-            Gửi cho quán: mở {partnerPath(slug, "/quan-ly")} và nhập mã. Hết hạn
-            lúc {expires}.
+            Gửi cho cửa hàng: mở {partnerPath(slug, "/quan-ly")} và nhập mã. Hết
+            hạn lúc {expires}.
           </p>
         </>
       ) : (
         <p className="text-sm text-muted-foreground">
-          Tạo mã để chủ quán đăng nhập trang quản lý trên điện thoại của họ.
+          Tạo mã để chủ cửa hàng đăng nhập trang quản lý trên điện thoại của họ.
         </p>
       )}
       {gen.isError && (
@@ -77,7 +77,7 @@ function OwnerCodeBox({ tenantId, slug }: { tenantId: string; slug: string }) {
         onClick={() => gen.mutate()}
       >
         {gen.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-        {gen.data ? "Tạo mã khác" : "Tạo mã kích hoạt cho chủ quán"}
+        {gen.data ? "Tạo mã khác" : "Tạo mã kích hoạt cho chủ cửa hàng"}
       </Button>
     </div>
   );
@@ -183,13 +183,13 @@ function ApplicationCard({ app }: { app: PartnerApplication }) {
               v={`${i.bankName} · ${i.bankAccountNumber} · ${i.bankAccountHolder}`}
             />
             <div className="pt-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-              Thương hiệu & nhà hàng
+              Thương hiệu & cửa hàng
             </div>
             <Row
-              k="Số nhà hàng / loại món"
+              k="Số cửa hàng / loại sản phẩm"
               v={`${i.branchCount} · ${i.cuisine}`}
             />
-            <Row k="Nhà hàng chính" v={i.storeAddress} />
+            <Row k="Cửa hàng chính" v={i.storeAddress} />
             {app.adminNote && <Row k="Ghi chú đã gửi" v={app.adminNote} />}
             {app.tenantId && <Row k="Đối tác đã tạo" v={app.tenantId} />}
           </dl>
@@ -203,7 +203,7 @@ function ApplicationCard({ app }: { app: PartnerApplication }) {
               <Textarea
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="Ghi chú gửi quán (bắt buộc khi từ chối hoặc yêu cầu bổ sung)"
+                placeholder="Ghi chú gửi cửa hàng (bắt buộc khi từ chối hoặc yêu cầu bổ sung)"
                 rows={2}
               />
               {err && <p className="text-sm text-destructive">{err}</p>}

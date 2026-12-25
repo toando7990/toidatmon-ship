@@ -174,10 +174,10 @@ module {
   };
 
   // Đổi restaurantId của 1 đơn — khách tự phục vụ (Giai đoạn 4a), trường
-  // hợp đặt tài xế đến nhầm nhà hàng (các nhà hàng cùng 1 MST, việc chuyển
+  // hợp đặt tài xế đến nhầm cửa hàng (các cửa hàng cùng 1 MST, việc chuyển
   // không có rào cản pháp lý — đã xác nhận với người dùng). CHỈ cho phép
   // khi paymentStatus=#unpaid (đơn đã thanh toán/huỷ thì KHÔNG đổi được —
-  // ảnh hưởng doanh thu đã ghi nhận cho đúng nhà hàng). Trả #err rõ lý do
+  // ảnh hưởng doanh thu đã ghi nhận cho đúng cửa hàng). Trả #err rõ lý do
   // thay vì null (khác cancelOrder) — frontend cần hiện đúng thông báo cho
   // khách biết TẠI SAO không đổi được (đơn không tồn tại HAY đã thanh
   // toán/huỷ, 2 lý do khác nhau).
@@ -191,7 +191,7 @@ module {
       case null { #err("Không tìm thấy đơn hàng") };
       case (?o) {
         if (o.paymentStatus != #unpaid) {
-          return #err("Đơn đã thanh toán hoặc đã huỷ, không thể đổi nhà hàng");
+          return #err("Đơn đã thanh toán hoặc đã huỷ, không thể đổi cửa hàng");
         };
         let updated : Order = {
           o with

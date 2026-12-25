@@ -1,16 +1,16 @@
 // ============================================================
-// routes/anasystem.js — kết nối AnaSystem (phần mềm kế toán của từng quán)
+// routes/anasystem.js — kết nối AnaSystem (phần mềm kế toán của từng cửa hàng)
 // ============================================================
 // Hoá đơn điện tử KHÔNG còn xuất ở VPS bằng một tài khoản Bkav chung. Mỗi
-// quán chạy AnaSystem của riêng mình (cài tại quán), AnaSystem:
-//   1. Kéo đơn ĐÃ THANH TOÁN của đúng quán đó về (GET /anasystem/v1/orders).
-//   2. Tự xuất hoá đơn bằng tài khoản hoá đơn điện tử của quán (Bkav…).
+// cửa hàng chạy AnaSystem của riêng mình (cài tại cửa hàng), AnaSystem:
+//   1. Kéo đơn ĐÃ THANH TOÁN của đúng cửa hàng đó về (GET /anasystem/v1/orders).
+//   2. Tự xuất hoá đơn bằng tài khoản hoá đơn điện tử của cửa hàng (Bkav…).
 //   3. Báo lại kết quả (POST /anasystem/v1/orders/:id/invoice) để khách và
 //      trang quản lý thấy trạng thái hoá đơn.
 //
-// Xác thực: mỗi quán 1 "khoá kết nối" (Bearer). Chủ quán tạo/đổi khoá ở trang
-// /quan-ly (máy Chủ quán), khoá chỉ hiện 1 lần; VPS chỉ lưu SHA-256 của khoá.
-// Khoá chỉ đọc/ghi được dữ liệu của đúng quán đã tạo nó.
+// Xác thực: mỗi cửa hàng 1 "khoá kết nối" (Bearer). Chủ cửa hàng tạo/đổi khoá ở trang
+// /quan-ly (máy Chủ cửa hàng), khoá chỉ hiện 1 lần; VPS chỉ lưu SHA-256 của khoá.
+// Khoá chỉ đọc/ghi được dữ liệu của đúng cửa hàng đã tạo nó.
 // ============================================================
 
 const crypto = require('crypto');
@@ -38,13 +38,13 @@ function ensureTable(db) {
   )`);
 }
 
-// ---------- Quản lý khoá (máy Chủ quán, từ /quan-ly) ----------
+// ---------- Quản lý khoá (máy Chủ cửa hàng, từ /quan-ly) ----------
 
 async function ownerDevice(req, res) {
   const credential = String((req.body || {}).deviceId || req.query.deviceId || '').trim();
   const device = await authorizeDevice(credential, ['tenantAdmin']);
   if (!device) {
-    res.status(403).json({ ok: false, error: 'Chỉ máy Chủ quán được quản lý kết nối AnaSystem.' });
+    res.status(403).json({ ok: false, error: 'Chỉ máy Chủ cửa hàng được quản lý kết nối AnaSystem.' });
     return null;
   }
   return device;
@@ -128,8 +128,8 @@ function toApiOrder(o, items) {
     bookingStatus: o.booking_status,
     paymentStatus: o.payment_status,
     paymentMethod: o.payment_method || '',
-    // 'partner' = tiền đã về thẳng tài khoản quán (QR tại quầy / tiền mặt tại
-    // quầy); 'platform' = Tôi Đặt Món thu hộ, đối soát trả quán sau.
+    // 'partner' = tiền đã về thẳng tài khoản cửa hàng (QR tại quầy / tiền mặt tại
+    // quầy); 'platform' = AnaShop thu hộ, đối soát trả cửa hàng sau.
     paymentDestination: o.is_counter ? 'partner' : (o.payment_destination || 'platform'),
     goodsAmount: o.goods_amount,
     shippingFee: o.shipping_fee,
@@ -163,7 +163,7 @@ function toApiOrder(o, items) {
 }
 
 // GET /anasystem/v1/orders?after=<cursor>&limit=100[&status=paid|all]
-// Đơn của quán theo thứ tự cập nhật. Mặc định chỉ đơn ĐÃ THANH TOÁN (cần xuất
+// Đơn của cửa hàng theo thứ tự cập nhật. Mặc định chỉ đơn ĐÃ THANH TOÁN (cần xuất
 // hoá đơn). Gọi lại với after=nextCursor tới khi hasMore=false.
 router.get('/anasystem/v1/orders', anasystemAuth, (req, res, next) => {
   try {
@@ -205,7 +205,7 @@ router.post('/anasystem/v1/orders/:id/invoice', anasystemAuth, async (req, res, 
     const db = req.app.locals.db;
     const o = db.prepare('SELECT order_id, payment_status FROM orders WHERE order_id = ? AND tenant_id = ?')
       .get(req.params.id, req.tenantId);
-    if (!o) return res.status(404).json({ ok: false, error: 'Không tìm thấy đơn của quán.' });
+    if (!o) return res.status(404).json({ ok: false, error: 'Không tìm thấy đơn của cửa hàng.' });
     const b = req.body || {};
     const status = String(b.status || '');
     if (!['invoiced', 'failed'].includes(status)) {

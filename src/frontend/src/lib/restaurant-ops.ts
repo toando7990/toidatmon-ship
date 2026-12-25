@@ -1,4 +1,4 @@
-// Giờ nhận đơn theo ngày + tạm nghỉ của TỪNG nhà hàng (giai đoạn 3 —
+// Giờ nhận đơn theo ngày + tạm nghỉ của TỪNG cửa hàng (giai đoạn 3 —
 // mixins/restaurant-ops-api.mo). Hàm mới chỉ có trong bindings sau lần build
 // Caffeine kế tiếp → gọi qua kiểu cục bộ + ép kiểu actor.
 

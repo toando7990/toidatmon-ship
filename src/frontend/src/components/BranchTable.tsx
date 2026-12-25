@@ -1,6 +1,6 @@
 // BranchTable — bảng doanh thu theo chi nhánh (chuỗi Bún Bò Huế 65 có nhiều
 // cửa hàng). Nguồn dữ liệu: AnalyticsResponse.byRestaurant, tên chi nhánh
-// được AnalyticsDashboard.tsx đối chiếu với danh sách nhà hàng thật (canister
+// được AnalyticsDashboard.tsx đối chiếu với danh sách cửa hàng thật (canister
 // getRestaurants) trước khi truyền vào đây — xem AnalyticsDashboard.tsx.
 
 import {

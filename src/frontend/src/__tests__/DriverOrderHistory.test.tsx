@@ -1,4 +1,4 @@
-// Cấp nhà hàng: lọc Lịch sử đơn /driver theo hình thức thanh toán, số liệu
+// Cấp cửa hàng: lọc Lịch sử đơn /driver theo hình thức thanh toán, số liệu
 // tổng hợp tính lại theo tập đã lọc.
 import { DriverOrderHistory } from "@/components/DriverOrderHistory";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";

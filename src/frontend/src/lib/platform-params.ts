@@ -1,8 +1,8 @@
 // Tham số nền tảng (giai đoạn 2) — facade gọi canister + danh mục tham số.
 //
 // Các con số kinh doanh (phí, % góp khuyến mại, lịch trả tiền, kênh liên hệ…)
-// KHÔNG viết cứng trong code: admin Tôi Đặt Món đặt ở /admin/cai-dat, kèm ngày
-// hiệu lực, chung cho mọi quán hoặc riêng từng quán. Hàm canister mới chỉ có
+// KHÔNG viết cứng trong code: admin AnaShop đặt ở /admin/cai-dat, kèm ngày
+// hiệu lực, chung cho mọi cửa hàng hoặc riêng từng cửa hàng. Hàm canister mới chỉ có
 // trong bindings sau lần build Caffeine kế tiếp → gọi qua kiểu cục bộ + ép kiểu.
 
 import type { Backend } from "@/backend";
@@ -93,7 +93,7 @@ export interface ParamDef {
   /** Đơn vị hiển thị sau số (vd. "/tháng"). */
   suffix?: string;
   hint: string;
-  /** Hiện cho quán ở trang /quan-ly. */
+  /** Hiện cho cửa hàng ở trang /quan-ly. */
   showPartner: boolean;
 }
 
@@ -124,15 +124,15 @@ export const PARAM_DEFS: ParamDef[] = [
   },
   {
     key: "promo_share_percent",
-    label: "Quán góp khuyến mại chung",
+    label: "Cửa hàng góp khuyến mại chung",
     kind: "percent",
     suffix: "% tiền giảm",
-    hint: "Phần quán chịu khi tham gia khuyến mại chung của Tôi Đặt Món.",
+    hint: "Phần cửa hàng chịu khi tham gia khuyến mại chung của AnaShop.",
     showPartner: true,
   },
   {
     key: "payout_schedule",
-    label: "Lịch trả tiền cho quán",
+    label: "Lịch trả tiền cho cửa hàng",
     kind: "text",
     hint: "Vd. Hằng ngày lúc 10:00, Thứ Hai hằng tuần…",
     showPartner: true,
@@ -141,7 +141,7 @@ export const PARAM_DEFS: ParamDef[] = [
     key: "contact_phone",
     label: "Số điện thoại hỗ trợ đối tác",
     kind: "text",
-    hint: "Quán gọi số này khi cần đăng ký gói hoặc hỗ trợ.",
+    hint: "Cửa hàng gọi số này khi cần đăng ký gói hoặc hỗ trợ.",
     showPartner: true,
   },
   {
@@ -290,12 +290,12 @@ export async function setCounterPlanUntil(
   unwrap(await api(actor).setCounterPlanUntil(tenantId, enabled, until));
 }
 
-/** Giá trị đang áp dụng của 1 tham số cho quán ("" nếu chưa có). */
+/** Giá trị đang áp dụng của 1 tham số cho cửa hàng ("" nếu chưa có). */
 export function currentValue(params: EffectiveParam[], key: string): string {
   return params.find((p) => p.key === key)?.current?.value ?? "";
 }
 
-// ---- Tài khoản nhận tiền QR của đơn tại quầy (tiền về thẳng quán) ----
+// ---- Tài khoản nhận tiền QR của đơn tại quầy (tiền về thẳng cửa hàng) ----
 
 export interface CounterPaymentAccount {
   bankBin: string;

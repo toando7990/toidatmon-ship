@@ -1,4 +1,4 @@
-// Đối soát & trả tiền cho quán — vé admin để gọi VPS + tiện ích hiển thị.
+// Đối soát & trả tiền cho cửa hàng — vé admin để gọi VPS + tiện ích hiển thị.
 //
 // Vé: canister issueVpsAdminTicket() (chỉ admin Internet Identity) ký
 // HMAC bằng khoá VPS; VPS tự kiểm. Vé hạn 1 giờ, nhớ trong bộ nhớ trang.
@@ -77,7 +77,7 @@ export interface BankInfo {
 }
 
 /**
- * Tài khoản nhận tiền của ĐỐI TÁC (1 tài khoản cho mọi quán của đối tác).
+ * Tài khoản nhận tiền của ĐỐI TÁC (1 tài khoản cho mọi cửa hàng của đối tác).
  * Ưu tiên tài khoản đối tác đã lưu (lib/partner-finance.ts); đối tác chưa
  * lưu thì lấy tạm từ đơn đăng ký đã duyệt.
  */

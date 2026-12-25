@@ -39,7 +39,7 @@ function formatVnd(amount: bigint): string {
   }).format(Number(amount));
 }
 
-// Định dạng đơn giá mỗi món (đồng / đơn vị).
+// Định dạng đơn giá mỗi sản phẩm (đồng / đơn vị).
 function formatUnitPrice(price: bigint, unitName: string): string {
   const base = formatVnd(price);
   return unitName ? `${base}/${unitName}` : base;
@@ -53,7 +53,7 @@ function shortOrderId(orderId: string): string {
 
 // Nút copy nhỏ — sao chép giá trị vào clipboard để dán vào app ngoài.
 // small=true: kích thước gọn hơn, dùng khi ghép chung 1 hàng với nhãn/giá
-// trị khác (địa chỉ/SĐT nhà hàng đặt cùng hàng với mã đơn/SĐT khách).
+// trị khác (địa chỉ/SĐT cửa hàng đặt cùng hàng với mã đơn/SĐT khách).
 function CopyButton({
   value,
   label,
@@ -121,17 +121,17 @@ export interface OrderCardProps {
    */
   disableDetailLink?: boolean;
   /**
-   * Khi true: ẨN HẲN địa chỉ nhà hàng + SĐT liên hệ (không hiện dưới bất
+   * Khi true: ẨN HẲN địa chỉ cửa hàng + SĐT liên hệ (không hiện dưới bất
    * kỳ dạng nào). Dùng cho "Lịch sử đơn hàng" trên /driver — nhân viên xem
-   * lịch sử đơn của ĐÚNG nhà hàng mình đang trực, đã biết rõ địa
-   * chỉ/SĐT của quán mình nên không cần lặp lại trên từng thẻ đơn.
+   * lịch sử đơn của ĐÚNG cửa hàng mình đang trực, đã biết rõ địa
+   * chỉ/SĐT của cửa hàng mình nên không cần lặp lại trên từng thẻ đơn.
    */
   compactRestaurantInfo?: boolean;
   /**
    * Khi true: cách hiển thị cho NHÂN VIÊN (tab Lịch sử /driver) — giữ như cũ:
-   * 1 dòng "Đã giảm" gộp, "Tổng cộng" = tiền món (số tài xế trả quán). Mặc
+   * 1 dòng "Đã giảm" gộp, "Tổng cộng" = tiền hàng (số tài xế trả cửa hàng). Mặc
    * định (false) = phía KHÁCH: tách từng khoản khuyến mại / phiếu kèm tên,
-   * phí ship luôn hiện, số lớn = TỔNG KHÁCH TRẢ (tiền món sau giảm + ship).
+   * phí ship luôn hiện, số lớn = TỔNG KHÁCH TRẢ (tiền hàng sau giảm + ship).
    */
   staffView?: boolean;
 }
@@ -169,7 +169,7 @@ export function OrderCard({
   const kmLabel =
     promoQuery.data?.kmProgramName || promoQuery.data?.kmProgramCode || "";
   const voucherLabel = promoQuery.data?.voucherCode || "";
-  // Tra cứu địa chỉ nhà hàng theo restaurantId để hiển thị + copy.
+  // Tra cứu địa chỉ cửa hàng theo restaurantId để hiển thị + copy.
   const { data: restaurants } = useRestaurants();
   const restaurant = restaurants?.find(
     (r) => r.restaurantId === order.restaurantId,
@@ -177,10 +177,10 @@ export function OrderCard({
   const restaurantAddress = restaurant?.address ?? "";
 
   // SĐT liên hệ cho khách — ưu tiên SĐT nhân viên của thiết bị kích hoạt
-  // GẦN NHẤT tại nhà hàng này (nhân viên đang trực thực tế), vì 1 nhà hàng
-  // có thể có nhiều thiết bị active cùng lúc. Nếu nhà hàng chưa có thiết bị
+  // GẦN NHẤT tại cửa hàng này (nhân viên đang trực thực tế), vì 1 cửa hàng
+  // có thể có nhiều thiết bị active cùng lúc. Nếu cửa hàng chưa có thiết bị
   // nào active (hoặc thiết bị active chưa nhập SĐT — thiết bị cũ trước khi
-  // có tính năng này), fallback về Restaurant.phone (số chung của quán, đã
+  // có tính năng này), fallback về Restaurant.phone (số chung của cửa hàng, đã
   // có sẵn từ trước, luôn có giá trị).
   const { data: devices } = useDevicesByRestaurant(order.restaurantId);
   const latestActiveDevice = devices
@@ -190,7 +190,7 @@ export function OrderCard({
 
   const content = (
     <>
-      {/* Hàng 1: mã đơn (trái) + địa chỉ nhà hàng (phải) — theo yêu cầu sắp
+      {/* Hàng 1: mã đơn (trái) + địa chỉ cửa hàng (phải) — theo yêu cầu sắp
           xếp lại, chỉ áp dụng khi KHÔNG compactRestaurantInfo (chế độ đó đã
           tự có cách hiện gọn riêng, xem bên dưới). */}
       <div className="flex items-start justify-between gap-3">
@@ -223,7 +223,7 @@ export function OrderCard({
               <CopyButton
                 small
                 value={restaurantAddress}
-                label="địa chỉ nhà hàng"
+                label="địa chỉ cửa hàng"
                 ocid={`order.card.${index}.copy_address_button`}
               />
             </div>
@@ -245,7 +245,7 @@ export function OrderCard({
         {order.cusName || "Khách vãng lai"}
       </h3>
 
-      {/* Hàng: SĐT khách — SĐT nhà hàng đã chuyển lên ngay dưới địa chỉ
+      {/* Hàng: SĐT khách — SĐT cửa hàng đã chuyển lên ngay dưới địa chỉ
           (phía trên), không còn lặp lại ở đây nữa. */}
       <div className="mt-0.5">
         <span className="min-w-0 truncate text-sm text-muted-foreground">
@@ -254,7 +254,7 @@ export function OrderCard({
       </div>
 
       {/* Mã nhận hàng — khách tự báo cho tài xế (gọi điện, nhắn tin...),
-          tài xế đọc lại cho nhân viên quán khi đến lấy hàng để xác nhận
+          tài xế đọc lại cho nhân viên cửa hàng khi đến lấy hàng để xác nhận
           thanh toán. Chỉ hiện khi đơn còn cần thanh toán — hết tác dụng
           sau khi đã #paid nên ẩn đi cho gọn. Luôn ẩn khi hidePickupCode
           (danh sách lịch sử — mã của đơn cũ chắc chắn đã hết hạn). */}
@@ -339,7 +339,7 @@ export function OrderCard({
           )}
 
           {/* Phí ship (Lalamove) — TÁCH RIÊNG khỏi order.amount (tiền hàng
-          thuần), tài xế trả riêng cho Lalamove, không phải khoản quán
+          thuần), tài xế trả riêng cho Lalamove, không phải khoản cửa hàng
           nhận. BUG THẬT đã sửa: trước đây không hiện ở đâu cả trong
           thẻ đơn, khách không biết đã tính phí ship chưa/bao nhiêu. */}
           {order.shippingFee > 0n && (
@@ -362,7 +362,7 @@ export function OrderCard({
           data-ocid={`order.card.${index}.breakdown`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-muted-foreground">Tiền món</span>
+            <span className="text-muted-foreground">Tiền hàng</span>
             <span className="font-mono">
               {formatVnd(order.amount + kmDiscount + voucherDiscount)}
             </span>
@@ -405,7 +405,7 @@ export function OrderCard({
           )}
           {hasDiscount && (
             <div className="flex items-center justify-between border-t border-dashed border-border pt-1 font-semibold">
-              <span>Tiền món sau giảm</span>
+              <span>Tiền hàng sau giảm</span>
               <span className="font-mono">{formatVnd(order.amount)}</span>
             </div>
           )}
@@ -446,8 +446,8 @@ export function OrderCard({
                 ? "Tổng cộng"
                 : isDelivery
                   ? order.shippingFee > 0n
-                    ? `Tổng khách trả (món ${formatVnd(order.amount)} + ship ${formatVnd(order.shippingFee)})`
-                    : "Tiền món + phí ship tài xế báo"
+                    ? `Tổng khách trả (sản phẩm ${formatVnd(order.amount)} + ship ${formatVnd(order.shippingFee)})`
+                    : "Tiền hàng + phí ship tài xế báo"
                   : "Tổng cộng"}
             </p>
           </div>

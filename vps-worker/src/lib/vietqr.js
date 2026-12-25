@@ -1,8 +1,8 @@
 // ============================================================
 // lib/vietqr.js — tạo chuỗi VietQR (chuẩn EMVCo / NAPAS 247) có sẵn số tiền
 // ============================================================
-// Dùng khi quán CHƯA đăng ký Tingee: khách quét QR chuyển thẳng vào tài khoản
-// ngân hàng của quán; xác nhận bằng ảnh chuyển khoản (OCR) hoặc tiền mặt.
+// Dùng khi cửa hàng CHƯA đăng ký Tingee: khách quét QR chuyển thẳng vào tài khoản
+// ngân hàng của cửa hàng; xác nhận bằng ảnh chuyển khoản (OCR) hoặc tiền mặt.
 // ============================================================
 
 function tlv(id, value) {

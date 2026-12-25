@@ -1,7 +1,7 @@
-// PlatformDevicesAdmin — /admin/thiet-bi-san (admin Tôi Đặt Món): máy của
-// nhân viên sàn (không thuộc quán nào). 6 thẻ vai trò, danh sách máy đã kích
+// PlatformDevicesAdmin — /admin/thiet-bi-san (admin AnaShop): máy của
+// nhân viên sàn (không thuộc cửa hàng nào). 6 thẻ vai trò, danh sách máy đã kích
 // hoạt (dùng gần nhất, thu hồi), tạo mã kích hoạt dùng 1 lần (hạn 24 giờ,
-// kèm QR) — nhân viên mở toidatmon.vn/san trên máy cần cấp rồi nhập mã.
+// kèm QR) — nhân viên mở {PARTNER_ROOT_DOMAIN}/san trên máy cần cấp rồi nhập mã.
 // Giao diện đã duyệt 06/10/2026.
 
 import {
@@ -47,6 +47,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { PARTNER_ROOT_DOMAIN } from "@/lib/tenant";
 const QK = ["platform-devices"];
 
 export function RoleChip({ role }: { role: PlatformRole }) {
@@ -193,7 +194,8 @@ function CreateSheet({
                     {formatCode(created.code)}
                   </p>
                   <p className="text-xs opacity-75">
-                    Mở toidatmon.vn/san trên máy cần cấp → nhập mã hoặc quét QR
+                    Mở {PARTNER_ROOT_DOMAIN}/san trên máy cần cấp → nhập mã hoặc
+                    quét QR
                   </p>
                 </div>
               </div>
@@ -305,7 +307,7 @@ export default function PlatformDevicesAdmin() {
             Thiết bị sàn
           </h1>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-            Máy của nhân viên Tôi Đặt Món (không thuộc quán nào). Mỗi máy kích
+            Máy của nhân viên AnaShop (không thuộc cửa hàng nào). Mỗi máy kích
             hoạt bằng mã một lần và chỉ thấy đúng chức năng của vai trò được
             cấp.
           </p>

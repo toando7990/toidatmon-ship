@@ -1,4 +1,4 @@
-// PlatformStaff — /san: máy của nhân viên Tôi Đặt Món (thiết bị cấp sàn).
+// PlatformStaff — /san: máy của nhân viên AnaShop (thiết bị cấp sàn).
 //   - Chưa kích hoạt: nhập mã admin cấp (/san?ma=XXXX-XXXX từ QR) + tên + SĐT.
 //   - Đã kích hoạt: chỉ thấy đúng phần việc của vai trò được cấp:
 //       Điều phối vận hành · Chăm sóc khách hàng · Kế toán sàn · Phát triển
@@ -87,7 +87,7 @@ function Activate({
       variant={revoked ? "forbidden" : "signin"}
       icon={revoked ? ShieldX : KeyRound}
       title="Kích hoạt máy nhân viên sàn"
-      description="Nhập mã admin Tôi Đặt Món cấp cho máy này (hạn 24 giờ, dùng 1 lần)."
+      description="Nhập mã admin AnaShop cấp cho máy này (hạn 24 giờ, dùng 1 lần)."
       ocid={revoked ? "san.revoked_state" : "san.activate_state"}
     >
       {revoked && (
@@ -237,7 +237,7 @@ function RoleBody({
 
 export default function PlatformStaff() {
   useTdmTheme();
-  usePageTitle("Tôi Đặt Món · Sàn");
+  usePageTitle("AnaShop · Sàn");
   const { actor, isFetching } = useCanister();
   const qc = useQueryClient();
   const [credential, setCredential] = useState(() => platformCredential());
@@ -270,7 +270,7 @@ export default function PlatformStaff() {
         <div className="flex h-14 items-center gap-2.5 px-3.5 md:px-5">
           <TdmIcon className="h-8 w-8 shrink-0" />
           <span className="min-w-0 flex-1 truncate font-display text-base font-bold tracking-tight text-primary">
-            Tôi Đặt Món · Sàn
+            AnaShop · Sàn
           </span>
           {device && <StaffRoleChip role={device.role} />}
           {device && (

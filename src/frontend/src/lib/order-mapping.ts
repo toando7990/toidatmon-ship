@@ -2,7 +2,7 @@
 // thuần) sang shape Order đầy đủ mà OrderCard (và các component khác) cần
 // (bigint, enum). Dùng chung cho OrderHistory.tsx ("Lịch sử đặt đơn", lọc
 // theo email) và DriverOrderHistory.tsx ("Lịch sử đơn hàng" trên /driver,
-// lọc theo nhà hàng) — cả 2 đều gọi các endpoint VPS trả về cùng 1 shape
+// lọc theo cửa hàng) — cả 2 đều gọi các endpoint VPS trả về cùng 1 shape
 // VpsHistoryOrder.
 //
 // Các field canister-only không có ở VPS (pickupCode, cusAddress,

@@ -1,7 +1,7 @@
 // ============================================================
 // lib/delivery.js — điều phối tài xế 2 hãng Lalamove + Ahamove
 // ============================================================
-// Tôi Đặt Món: 2 hãng dùng TÀI KHOẢN CHUNG của nền tảng cho mọi đối tác
+// AnaShop: 2 hãng dùng TÀI KHOẢN CHUNG của nền tảng cho mọi đối tác
 // (khoá trong .env); cài đặt chọn hãng là cài đặt chung của sàn. Mỗi đơn
 // biết đối tác của mình (orders.tenant_id) → đọc đúng chi nhánh/trạng thái
 // trên canister. Port từ bunbohue65-ship (giao diện đã duyệt 28/09/2026).
@@ -168,12 +168,12 @@ async function loadContext(db, orderId) {
   if (order.is_counter) return { error: 'Đơn tại quầy không giao hàng' };
   // Trạng thái thật trên canister (khách/nhân viên có thể đã huỷ đơn).
   const bs = await syncBookingStatus(db, orderId);
-  // pickedUp: tài xế (kể cả tài xế nhà hàng tự gọi) đã thanh toán + lấy món.
+  // pickedUp: tài xế (kể cả tài xế cửa hàng tự gọi) đã thanh toán + lấy sản phẩm.
   if (FINAL_ORDER_STATUSES.has(bs)) return { error: `Đơn đã ${bs}` };
   if (!hasCoords(Number(order.cus_lat), Number(order.cus_lng))) return { error: 'Đơn không có toạ độ khách' };
   const restaurants = await deps.canister.listRestaurants(order.tenant_id);
   const r = restaurants.find((x) => x.restaurantId === order.restaurant_id);
-  if (!r || !hasCoords(Number(r.lat), Number(r.lng))) return { error: 'Nhà hàng chưa có toạ độ' };
+  if (!r || !hasCoords(Number(r.lat), Number(r.lng))) return { error: 'Cửa hàng chưa có toạ độ' };
   return { order, restaurant: r };
 }
 
@@ -194,7 +194,7 @@ async function placeWith(provider, ctx, quote) {
       quotationId: quote.quotationId,
       pickupStopId: quote.pickupStopId,
       dropStopId: quote.dropStopId,
-      senderName: restaurant.name || 'Nhà hàng',
+      senderName: restaurant.name || 'Cửa hàng',
       senderPhone: restaurant.phone || '',
       recipientName: order.cus_name,
       recipientPhone: order.cus_phone,
@@ -213,7 +213,7 @@ async function placeWith(provider, ctx, quote) {
       lat: restaurant.lat,
       lng: restaurant.lng,
       address: restaurant.address,
-      name: restaurant.name || 'Nhà hàng',
+      name: restaurant.name || 'Cửa hàng',
       phone: restaurant.phone || '',
       remarks,
     },
@@ -505,7 +505,7 @@ async function syncBookingStatus(db, orderId) {
 }
 
 // Đơn bị huỷ (trên canister hoặc tự huỷ quá hạn) khi tài xế còn chưa lấy
-// hàng → huỷ luôn bên hãng để tài xế khỏi chạy tới quán. Huỷ lỗi → thử
+// hàng → huỷ luôn bên hãng để tài xế khỏi chạy tới cửa hàng. Huỷ lỗi → thử
 // lại các nhịp sau (tối đa 10 phút).
 const cancelFailSince = new Map();
 async function cancelForCancelledOrders(db) {
@@ -577,7 +577,7 @@ async function tick(db) {
     let cur = row;
     if (now - (row.refreshed_at || 0) >= REFRESH_EVERY_MS) cur = await refreshRow(db, row);
     if (!cur || cur.ended || cur.legacy) continue;
-    // Đơn đã có người lấy món / hoàn thành / huỷ → chỉ theo dõi, không chuyển hãng.
+    // Đơn đã có người lấy sản phẩm / hoàn thành / huỷ → chỉ theo dõi, không chuyển hãng.
     if (db.prepare('SELECT booking_status FROM orders WHERE order_id = ?').get(cur.order_id)?.booking_status === 'completed') continue;
     const waitedMs = now - cur.created_at;
     if (cur.unified === 'finding' && waitedMs >= settings.failoverMinutes * 60 * 1000) {
@@ -740,7 +740,7 @@ async function adminInfo(db) {
         autoDispatch: autoDispatchFlag('ahamove'),
         ok: aha.ok,
         error: aha.ok ? '' : aha.error,
-        serviceId: deps.ahamove.SERVICE_ID === 'auto' ? 'Theo thành phố của quán' : deps.ahamove.SERVICE_ID,
+        serviceId: deps.ahamove.SERVICE_ID === 'auto' ? 'Theo thành phố của cửa hàng' : deps.ahamove.SERVICE_ID,
       },
     },
     webhook: {

@@ -127,11 +127,11 @@ module {
     tenants.get(tenantId);
   };
 
-  /// Tên hiển thị của đối tác (email, thông báo). Không tìm thấy → "Tôi Đặt Món".
+  /// Tên hiển thị của đối tác (email, thông báo). Không tìm thấy → "AnaShop".
   public func displayName(tenants : TenantStore, tenantId : TenantId) : Text {
     switch (tenants.get(tenantId)) {
-      case (?t) { if (t.name.size() > 0) t.name else "Tôi Đặt Món" };
-      case null { "Tôi Đặt Món" };
+      case (?t) { if (t.name.size() > 0) t.name else "AnaShop" };
+      case null { "AnaShop" };
     };
   };
 

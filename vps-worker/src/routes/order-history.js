@@ -45,10 +45,10 @@ router.get('/orders/history', (req, res) => {
     return res.status(400).json({ ok: false, error: 'Missing email' });
   }
 
-  // Trang chính Tôi Đặt Món gửi includeToday=1: xem cả đơn hôm nay (khách
-  // đổi máy vẫn thấy). Trang của quán giữ cách cũ (đơn hôm nay ở Theo dõi).
+  // Trang chính AnaShop gửi includeToday=1: xem cả đơn hôm nay (khách
+  // đổi máy vẫn thấy). Trang của cửa hàng giữ cách cũ (đơn hôm nay ở Theo dõi).
   const boundary = req.query.includeToday === '1' ? Date.now() + 60000 : startOfTodayUtc7(Date.now());
-  // Trang của 1 quán chỉ xem đơn quán đó; trang chung (không gửi) xem tất cả.
+  // Trang của 1 cửa hàng chỉ xem đơn cửa hàng đó; trang chung (không gửi) xem tất cả.
   const tenantId = String(req.query.tenantId || '').trim();
 
   const orderRows = db.prepare(
@@ -172,7 +172,7 @@ router.get('/orders/period-summary', (req, res) => {
     return res.status(400).json({ ok: false, error: "period must be 'week' or 'month'" });
   }
 
-  // Thưởng doanh số tính riêng theo từng quán.
+  // Thưởng doanh số tính riêng theo từng cửa hàng.
   const tenantId = String(req.query.tenantId || '').trim();
   const now = Date.now();
   const range = period === 'week' ? computeThisWeekRange(now) : computeThisMonthRange(now);

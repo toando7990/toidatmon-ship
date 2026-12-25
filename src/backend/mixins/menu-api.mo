@@ -80,7 +80,7 @@ mixin (
     MenuLib.updateItem(menus, tenantId, itemId, name, price, unitName, vatRate, category, image, visible);
   };
 
-  // Admin/tenant-admin only. Bật/tắt hiển thị món — CHỈ đổi field visible,
+  // Admin/tenant-admin only. Bật/tắt hiển thị sản phẩm — CHỈ đổi field visible,
   // KHÔNG đụng tới ảnh hay các field khác. Tách riêng khỏi updateItem để UI
   // bật/tắt hiển thị (MenuItemTable.tsx) không cần tải lại ảnh gốc trước rồi
   // gửi lại — tránh rủi ro vô tình gửi ảnh rỗng đè lên ảnh thật.
@@ -110,7 +110,7 @@ mixin (
 
   // Return all menu items (visible + hidden) for admin CỦA 1 ĐỐI TÁC. Ảnh luôn
   // rỗng — lấy riêng qua getItemImage(itemId) để tránh vượt giới hạn kích
-  // thước phản hồi IC (3MB) khi catalogue có nhiều món/ảnh.
+  // thước phản hồi IC (3MB) khi catalogue có nhiều sản phẩm/ảnh.
   public query func listMenus(tenantId : Common.TenantId) : async [CoreTypes.MenuItem] {
     MenuLib.sortByOrder(MenuLib.listMenus(menus, tenantId), menuOrder.get(tenantId));
   };
@@ -121,7 +121,7 @@ mixin (
     MenuLib.sortByOrder(MenuLib.getMenu(menus, tenantId), menuOrder.get(tenantId));
   };
 
-  // Trả về ảnh (Blob) của ĐÚNG 1 món theo itemId. Public — khách hàng browse
+  // Trả về ảnh (Blob) của ĐÚNG 1 sản phẩm theo itemId. Public — khách hàng browse
   // menu cũng cần gọi được, không chỉ admin. Mỗi lần gọi chỉ 1 ảnh, không bao
   // giờ vượt giới hạn kích thước phản hồi IC dù catalogue phình to.
   public query func getItemImage(itemId : Text) : async ?Blob {

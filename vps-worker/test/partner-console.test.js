@@ -75,7 +75,7 @@ test.before(() => new Promise((ok) => {
 }));
 test.after(() => server.close());
 
-test('đơn hôm nay: chủ thấy mọi nhà hàng, nhân viên chỉ nhà hàng của máy, không thấy đối tác khác', async () => {
+test('đơn hôm nay: chủ thấy mọi cửa hàng, nhân viên chỉ cửa hàng của máy, không thấy đối tác khác', async () => {
   assert.equal((await call('GET', '/partner/orders/live'))[0], 401);
   const [, own] = await call('GET', '/partner/orders/live', 'own~k');
   assert.deepEqual(own.orders.map((o) => o.orderId).sort(), ['O1', 'O2', 'O3']);
@@ -90,25 +90,25 @@ test('đơn hôm nay: chủ thấy mọi nhà hàng, nhân viên chỉ nhà hàn
 });
 
 test('nhận đơn + huỷ đơn: kiểm tra quyền, lý do, đơn đã thanh toán', async () => {
-  assert.equal((await call('POST', '/partner/orders/O2/accept', 'st1~k'))[0], 404); // khác nhà hàng
+  assert.equal((await call('POST', '/partner/orders/O2/accept', 'st1~k'))[0], 404); // khác cửa hàng
   assert.equal((await call('POST', '/partner/orders/O1/accept', 'st1~k'))[0], 200);
   assert.ok(db.prepare('SELECT accepted_at FROM orders WHERE order_id = ?').get('O1').accepted_at > 0);
   assert.equal((await call('POST', '/partner/orders/O2/cancel', 'own~k', { reason: '' }))[0], 400);
-  const [code, paid] = await call('POST', '/partner/orders/O1/cancel', 'own~k', { reason: 'Hết món' });
+  const [code, paid] = await call('POST', '/partner/orders/O1/cancel', 'own~k', { reason: 'Hết hàng' });
   assert.equal(code, 409);
   assert.equal(paid.code, 'PAID');
-  assert.equal((await call('POST', '/partner/orders/X1/cancel', 'own~k', { reason: 'Hết món' }))[0], 404); // đối tác khác
+  assert.equal((await call('POST', '/partner/orders/X1/cancel', 'own~k', { reason: 'Hết hàng' }))[0], 404); // đối tác khác
   assert.equal((await call('POST', '/partner/orders/O2/cancel', 'admin', { tenantId: 'phoba', reason: 'Khách đổi ý' }))[0], 200);
   assert.deepEqual(cancelled, ['O2']);
   const row = db.prepare('SELECT booking_status, cancel_reason, cancelled_by FROM orders WHERE order_id = ?').get('O2');
-  assert.deepEqual(row, { booking_status: 'cancelled', cancel_reason: 'Khách đổi ý', cancelled_by: 'Tôi Đặt Món (hỗ trợ)' });
+  assert.deepEqual(row, { booking_status: 'cancelled', cancel_reason: 'Khách đổi ý', cancelled_by: 'AnaShop (hỗ trợ)' });
   // Thao tác admin làm thay được ghi nhật ký, chủ đối tác xem được.
   const [, log] = await call('GET', '/partner/support-log', 'own~k');
   assert.equal(log.entries[0].action, 'cancel');
   assert.equal((await call('GET', '/partner/support-log', 'st1~k'))[0], 403);
 });
 
-test('báo cáo: theo đối tác, theo nhà hàng, hình thức thanh toán, món bán chạy, CSV', async () => {
+test('báo cáo: theo đối tác, theo cửa hàng, hình thức thanh toán, sản phẩm bán chạy, CSV', async () => {
   assert.equal((await call('GET', '/partner/report', 'st1~k'))[0], 403);
   const [, r] = await call('GET', '/partner/report', 'acc~k');
   assert.equal(r.totals.revenue, 140000); // O1 + O3 (O2 đã huỷ/chưa trả, X1 đối tác khác)
@@ -140,14 +140,14 @@ test('/analytics: bắt buộc quyền, máy đối tác chỉ thấy số liệ
   assert.equal((await call('GET', '/orders', 'admin'))[0], 200);
 });
 
-test('Quản lý nhà hàng: chỉ đơn + báo cáo của nhà hàng mình, không huỷ đơn nhà hàng khác', async () => {
+test('Quản lý cửa hàng: chỉ đơn + báo cáo của cửa hàng mình, không huỷ đơn cửa hàng khác', async () => {
   const [, live] = await call('GET', '/partner/orders/live', 'mgr~k');
   assert.deepEqual(live.orders.map((o) => o.orderId).sort(), ['O2', 'O3']);
   const day = new Date(now + 7 * 3600e3).toISOString().slice(0, 10);
   const [st, rep] = await call('GET', `/partner/report?from=${day}&to=${day}&restaurantId=R1`, 'mgr~k');
   assert.equal(st, 200);
   assert.deepEqual(rep.byRestaurant.map((r) => r.restaurantId), ['R2']);
-  const [c] = await call('POST', '/partner/orders/O1/cancel', 'mgr~k', { reason: 'Hết món' });
+  const [c] = await call('POST', '/partner/orders/O1/cancel', 'mgr~k', { reason: 'Hết hàng' });
   assert.equal(c, 404);
 });
 

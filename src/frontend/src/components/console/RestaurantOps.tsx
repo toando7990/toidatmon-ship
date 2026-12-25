@@ -1,8 +1,8 @@
-// Giờ nhận đơn theo ngày + tạm nghỉ TỪNG nhà hàng (giai đoạn 3) và tab "Nhà
-// hàng" của máy Quản lý nhà hàng. Dùng ở:
+// Giờ nhận đơn theo ngày + tạm nghỉ TỪNG cửa hàng (giai đoạn 3) và tab "Nhà
+// hàng" của máy Quản lý cửa hàng. Dùng ở:
 //   - đầu trang /quan-ly: nút trạng thái → khung "Tạm nghỉ nhận đơn"
-//   - Cài đặt › Nhà hàng: trạng thái từng nhà hàng, sửa giờ theo ngày
-//   - tab Nhà hàng (Quản lý nhà hàng): nhà hàng của máy, giờ, máy nhân viên
+//   - Cài đặt › Cửa hàng: trạng thái từng cửa hàng, sửa giờ theo ngày
+//   - tab Cửa hàng (Quản lý cửa hàng): cửa hàng của máy, giờ, máy nhân viên
 
 import type { Device, Restaurant } from "@/backend";
 import { DeviceRole } from "@/backend";
@@ -45,6 +45,7 @@ import { Check, Loader2, Plus, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { PARTNER_ROOT_DOMAIN } from "@/lib/tenant";
 const onErr = (e: unknown) =>
   toast.error(e instanceof Error ? e.message : "Không lưu được");
 
@@ -121,7 +122,7 @@ export function PauseSheet({
   onClose,
 }: {
   ctx: Ctx;
-  /** Quản lý nhà hàng: chỉ nhà hàng của máy. */
+  /** Quản lý cửa hàng: chỉ cửa hàng của máy. */
   onlyRestaurantId?: string;
   onClose: () => void;
 }) {
@@ -164,7 +165,7 @@ export function PauseSheet({
       await logSupport(
         ctx,
         "pause",
-        `${v.paused ? "Tạm nghỉ" : "Mở lại"} ${v.ids.length} nhà hàng`,
+        `${v.paused ? "Tạm nghỉ" : "Mở lại"} ${v.ids.length} cửa hàng`,
       );
     },
     onSuccess: (_d, v) => {
@@ -206,14 +207,14 @@ export function PauseSheet({
         {ctx.settings?.paused && !onlyRestaurantId && (
           <p className="badge-warning rounded-xl border p-3 text-sm font-bold">
             Đối tác đang tạm nghỉ toàn bộ. Bấm “Mở lại nhận đơn” để mở lại mọi
-            nhà hàng.
+            cửa hàng.
           </p>
         )}
         {!onlyRestaurantId && rests.length > 1 && (
           <PickRow
             on={all}
-            title="Tất cả nhà hàng"
-            sub={`${rests.length} nhà hàng`}
+            title="Tất cả cửa hàng"
+            sub={`${rests.length} cửa hàng`}
             onClick={() =>
               setPicked(
                 all ? new Set() : new Set(rests.map((r) => r.restaurantId)),
@@ -250,7 +251,7 @@ export function PauseSheet({
           ))}
         </div>
         <p className="text-[13px] text-muted-foreground">
-          Khách thấy nhà hàng “Tạm nghỉ” và giờ nhận đơn lại. Đơn đã nhận vẫn
+          Khách thấy cửa hàng “Tạm nghỉ” và giờ nhận đơn lại. Đơn đã nhận vẫn
           làm tiếp. Hết giờ nghỉ tự nhận đơn lại.
         </p>
         <BigButton
@@ -258,7 +259,7 @@ export function PauseSheet({
           onClick={() => run.mutate({ ids: [...picked], paused: true })}
         >
           {run.isPending && <Loader2 className="h-5 w-5 animate-spin" />}
-          Tạm nghỉ {picked.size > 0 ? `${picked.size} nhà hàng` : ""}
+          Tạm nghỉ {picked.size > 0 ? `${picked.size} cửa hàng` : ""}
         </BigButton>
         {(paused.length > 0 || (ctx.settings?.paused && !onlyRestaurantId)) && (
           <BigButton
@@ -274,7 +275,7 @@ export function PauseSheet({
             }
           >
             Mở lại nhận đơn
-            {paused.length > 0 ? ` (${paused.length} nhà hàng đang nghỉ)` : ""}
+            {paused.length > 0 ? ` (${paused.length} cửa hàng đang nghỉ)` : ""}
           </BigButton>
         )}
       </section>
@@ -320,7 +321,7 @@ function PickRow({
   );
 }
 
-/** Nút trạng thái trên đầu trang (Chủ đối tác / Quản lý nhà hàng). */
+/** Nút trạng thái trên đầu trang (Chủ đối tác / Quản lý cửa hàng). */
 export function PausePill({ ctx }: { ctx: Ctx }) {
   const { actor } = useCanister();
   const qc = useQueryClient();
@@ -328,7 +329,7 @@ export function PausePill({ ctx }: { ctx: Ctx }) {
   const restQ = useConsoleRestaurants(ctx);
   const [open, setOpen] = useState(false);
   const only = ctx.role === "manager" ? ctx.device.restaurantId : undefined;
-  // Bindings cũ chưa có giờ / tạm nghỉ từng nhà hàng → tạm nghỉ toàn đối tác.
+  // Bindings cũ chưa có giờ / tạm nghỉ từng cửa hàng → tạm nghỉ toàn đối tác.
   const legacy = useMutation({
     mutationFn: (v: boolean) =>
       setPaused(
@@ -354,7 +355,7 @@ export function PausePill({ ctx }: { ctx: Ctx }) {
   const label = allPaused
     ? "Tạm nghỉ"
     : pausedN > 0
-      ? `${pausedN} nhà hàng nghỉ`
+      ? `${pausedN} cửa hàng nghỉ`
       : "Đang nhận đơn";
   const tone = allPaused ? "stone" : pausedN > 0 ? "amber" : "green";
   if (ctx.role === "manager" && !only) return null;
@@ -543,7 +544,7 @@ export function HoursEditor({
   );
 }
 
-/** Tóm tắt giờ của 1 nhà hàng ("T2 – T5 08:00 – 22:00"). */
+/** Tóm tắt giờ của 1 cửa hàng ("T2 – T5 08:00 – 22:00"). */
 function HoursSummary({
   ctx,
   restaurant,
@@ -572,7 +573,7 @@ function HoursSummary({
   );
 }
 
-// ---------- Tab "Nhà hàng" của Quản lý nhà hàng ----------
+// ---------- Tab "Cửa hàng" của Quản lý cửa hàng ----------
 
 const BRANCH_ROLES: {
   role: DeviceRole;
@@ -689,7 +690,7 @@ export function ManagerRestaurantTab({
       <StateScreen
         variant="notFound"
         layout="inline"
-        title="Không tìm thấy nhà hàng của máy này"
+        title="Không tìm thấy cửa hàng của máy này"
       />
     );
   }
@@ -699,7 +700,7 @@ export function ManagerRestaurantTab({
   );
   const info = (role: DeviceRole) =>
     BRANCH_ROLES.find((x) => x.role === role) ?? {
-      label: "Quản lý nhà hàng",
+      label: "Quản lý cửa hàng",
       chip: "badge-brand",
       path: "quan-ly",
     };
@@ -752,7 +753,7 @@ export function ManagerRestaurantTab({
       </Card>
       <Card>
         <h2 className="text-base font-extrabold">
-          Máy của nhà hàng ({devices.length})
+          Máy của cửa hàng ({devices.length})
         </h2>
         {devices.map((d) => {
           const i = info(d.role);
@@ -825,8 +826,10 @@ export function ManagerRestaurantTab({
             {code ? (
               <div className="badge-info rounded-xl border p-3 text-center text-sm">
                 Trên máy mới, mở{" "}
-                <b>toidatmon.vn/{tenant?.slug ?? ctx.tenantId}/quan-ly</b> và
-                nhập mã
+                <b>
+                  {PARTNER_ROOT_DOMAIN}/{tenant?.slug ?? ctx.tenantId}/quan-ly
+                </b>{" "}
+                và nhập mã
                 <div className="my-1 text-3xl font-extrabold tracking-[6px] text-foreground">
                   {code}
                 </div>
@@ -850,8 +853,8 @@ export function ManagerRestaurantTab({
         )}
       </Card>
       <p className="text-center text-[13px] text-muted-foreground">
-        Quản lý nhà hàng chỉ thấy đơn, món, báo cáo của {r.name}. Giá, khuyến
-        mại, tiền: Chủ đối tác.
+        Quản lý cửa hàng chỉ thấy đơn, sản phẩm, báo cáo của {r.name}. Giá,
+        khuyến mại, tiền: Chủ đối tác.
       </p>
       <button
         type="button"

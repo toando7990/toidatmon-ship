@@ -1,4 +1,4 @@
-// PromotionBanner — banner khuyến mại (KM) trên trang đặt món. 3 trạng thái
+// PromotionBanner — banner khuyến mại (KM) trên trang đặt hàng. 3 trạng thái
 // hiển thị:
 //   1. "upcoming" — sắp tới khung giờ KM hôm nay: đếm ngược màu vàng.
 //   2. "active" — đang trong khung giờ KM: đếm ngược màu đỏ + nhắc xác

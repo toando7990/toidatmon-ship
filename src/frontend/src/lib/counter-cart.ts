@@ -11,7 +11,7 @@ export interface CartLine {
   amount: number;
 }
 
-// Món hệ thống tự thêm (lib/menu-seed.mo) — không bán như món thường.
+// Sản phẩm hệ thống tự thêm (lib/menu-seed.mo) — không bán như sản phẩm thường.
 const UTENSIL_NAME = "dụng cụ đựng đồ ăn";
 
 export function isSellable(m: MenuItem): boolean {
@@ -20,7 +20,7 @@ export function isSellable(m: MenuItem): boolean {
   );
 }
 
-/** Nhóm món theo thứ tự xuất hiện trong thực đơn. */
+/** Nhóm sản phẩm theo thứ tự xuất hiện trong danh mục sản phẩm. */
 export function categoriesOf(menu: MenuItem[]): string[] {
   const seen: string[] = [];
   for (const m of menu) {

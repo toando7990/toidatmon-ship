@@ -10,7 +10,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 const HOUR = 3600 * 1000;
 
-describe("đơn của máy này (mọi quán)", () => {
+describe("đơn của máy này (mọi cửa hàng)", () => {
   beforeEach(() => localStorage.clear());
 
   it("ghi, không trùng, mới nhất trước, lọc theo thời gian", () => {
@@ -19,7 +19,7 @@ describe("đơn của máy này (mọi quán)", () => {
       orderId: "A",
       tenantId: "t1",
       slug: "t1",
-      tenantName: "Quán 1",
+      tenantName: "Cửa hàng 1",
       amount: 1,
       createdAt: now - 50 * HOUR,
     });
@@ -27,7 +27,7 @@ describe("đơn của máy này (mọi quán)", () => {
       orderId: "B",
       tenantId: "t2",
       slug: "t2",
-      tenantName: "Quán 2",
+      tenantName: "Cửa hàng 2",
       amount: 2,
       createdAt: now - HOUR,
     });
@@ -35,7 +35,7 @@ describe("đơn của máy này (mọi quán)", () => {
       orderId: "B",
       tenantId: "t2",
       slug: "t2",
-      tenantName: "Quán 2",
+      tenantName: "Cửa hàng 2",
       amount: 3,
       createdAt: now - HOUR,
     });
@@ -53,7 +53,7 @@ describe("trạng thái đơn cho khách", () => {
   const ns = (ms: number) => BigInt(ms) * 1_000_000n;
   const now = Date.now();
 
-  it("chưa thanh toán → quán đang làm", () => {
+  it("chưa thanh toán → cửa hàng đang làm", () => {
     const p = orderProgress(
       {
         bookingStatus: BookingStatus.confirmed,
@@ -62,11 +62,11 @@ describe("trạng thái đơn cho khách", () => {
       },
       now,
     );
-    expect(p.label).toBe("Quán đang làm");
+    expect(p.label).toBe("Cửa hàng đang làm");
     expect(p.finished).toBe(false);
   });
 
-  it("tài xế nhận món → đang giao, sau 2 giờ → đã giao", () => {
+  it("tài xế nhận sản phẩm → đang giao, sau 2 giờ → đã giao", () => {
     const base = {
       bookingStatus: BookingStatus.pickedUp,
       paymentStatus: PaymentStatus.paid,

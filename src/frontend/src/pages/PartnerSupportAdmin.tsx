@@ -1,4 +1,4 @@
-// /admin/ho-tro-doi-tac — admin Tôi Đặt Món mở ĐÚNG trang quản lý (/quan-ly)
+// /admin/ho-tro-doi-tac — admin AnaShop mở ĐÚNG trang quản lý (/quan-ly)
 // của 1 đối tác ở chế độ hỗ trợ: xem và làm thay khi đối tác nhờ. Dùng chung
 // giao diện với đối tác (PartnerConsoleSupport) nên không phải duy trì 2 bộ
 // trang. Mọi thao tác làm thay được ghi nhật ký; đối tác xem được nhật ký.
@@ -15,7 +15,7 @@ import { PartnerConsoleSupport } from "@/pages/PartnerConsole";
 import { useQuery } from "@tanstack/react-query";
 import { Eye, LifeBuoy, Loader2 } from "lucide-react";
 
-/** Chi tiết nhật ký: JSON {orderId, reason…} → "ORD-… · Hết món". */
+/** Chi tiết nhật ký: JSON {orderId, reason…} → "ORD-… · Hết hàng". */
 function detailText(d: string): string {
   if (!d || d === "{}") return "";
   if (!d.startsWith("{")) return d;

@@ -6,7 +6,7 @@ import Common "common";
 // Mỗi đối tác (partner, pháp nhân) sở hữu 1 thương hiệu với 1 hoặc nhiều nhà
 // hàng và menu riêng. KHÔNG dùng tên miền con: trang của thương hiệu là
 // toidatmon.vn/<slug> (vd toidatmon.vn/bunbohue65). Dữ liệu cốt
-// lõi (đơn hàng, menu, nhà hàng, thiết bị, khuyến mại) được lưu trên canister
+// lõi (đơn hàng, menu, cửa hàng, thiết bị, khuyến mại) được lưu trên canister
 // và PHẢI cách ly hoàn toàn giữa các đối tác.
 //
 // Đối tác do admin trung tâm tạo (KHÔNG có tự đăng ký — xem doNotBuild).
@@ -43,7 +43,7 @@ module {
   public type TenantStore = Map.Map<TenantId, Tenant>;
 
   /// Đối tác mặc định đại diện cho doanh nghiệp Bunbohue65 hiện hữu. Migration
-  /// backfill MỌI dữ liệu cũ (đơn hàng, menu, nhà hàng, thiết bị, khuyến mại,
+  /// backfill MỌI dữ liệu cũ (đơn hàng, menu, cửa hàng, thiết bị, khuyến mại,
   /// voucher, cấu hình) về tenantId này để không mất dữ liệu và app tiếp tục
   /// chạy sau nâng cấp.
   public let defaultTenantId : TenantId = "bunbohue65";
@@ -58,6 +58,8 @@ module {
   /// createTenant từ chối các slug này.
   public let reservedSlugs : [Text] = [
     "www",
+    "anashop",
+    "anasystem",
     "admin",
     "api",
     "app",

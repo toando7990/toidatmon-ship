@@ -1,7 +1,7 @@
 import { credentialFor } from "@/lib/device-credential";
-// Tài chính của ĐỐI TÁC (1 đối tác sở hữu 1 hoặc nhiều quán): tài khoản ngân
+// Tài chính của ĐỐI TÁC (1 đối tác sở hữu 1 hoặc nhiều cửa hàng): tài khoản ngân
 // hàng nhận tiền đối soát (1 tài khoản / đối tác) + khuyến mại chung do Tôi
-// Đặt Món tài trợ. Hàm canister mới chỉ có trong bindings sau lần build
+// Đặt Sản phẩm tài trợ. Hàm canister mới chỉ có trong bindings sau lần build
 // Caffeine kế tiếp → gọi qua kiểu cục bộ + ép kiểu.
 
 import type { Backend } from "@/backend";
@@ -67,7 +67,7 @@ function unwrap<T>(r: Result<T>): T {
 
 /**
  * Lưu tài khoản nhận tiền của đối tác. 1 tài khoản cho cả đối soát và
- * chuyển khoản tại quầy: counterQr = true → khách quét QR ở mọi nhà hàng của
+ * chuyển khoản tại quầy: counterQr = true → khách quét QR ở mọi cửa hàng của
  * đối tác, tiền về tài khoản này (cần bankBin để tạo VietQR).
  */
 export async function setPartnerBank(
@@ -100,7 +100,7 @@ export async function listPartnerBanks(
   return new Map(unwrap(await api(actor).listPartnerBanks(credential)));
 }
 
-/** Tài khoản của 1 đối tác (admin / Kế toán sàn / máy Chủ quán của đối tác). */
+/** Tài khoản của 1 đối tác (admin / Kế toán sàn / máy Chủ cửa hàng của đối tác). */
 export async function getPartnerBank(
   actor: Backend,
   tenantId: string,

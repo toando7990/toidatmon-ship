@@ -3,7 +3,7 @@ import Common "common";
 
 // Đơn đăng ký làm đối tác (partner application).
 //
-// Quy trình: quán gửi đơn công khai (không cần đăng nhập) → admin trung tâm
+// Quy trình: cửa hàng gửi đơn công khai (không cần đăng nhập) → admin trung tâm
 // xem, yêu cầu bổ sung hoặc từ chối → khi DUYỆT, hệ thống tạo đối tác (Tenant)
 // với slug đã đăng ký. Đơn lưu thông tin pháp lý/thuế để nền tảng xác thực
 // người bán (Luật TMĐT 2025, NĐ 248/2026) và khấu trừ thuế thay (NĐ 117/2025).
@@ -24,9 +24,9 @@ module {
     #rejected; // từ chối
   };
 
-  /// Dữ liệu quán tự khai trong form (4 bước).
+  /// Dữ liệu cửa hàng tự khai trong form (4 bước).
   public type ApplicationInput = {
-    // Bước 1 — Thương hiệu & nhà hàng (storeAddress: nhà hàng chính, để thẩm
+    // Bước 1 — Thương hiệu & cửa hàng (storeAddress: cửa hàng chính, để thẩm
     // định; KHÔNG dùng làm địa chỉ đối tác). contact*: liên hệ của đối tác.
     brandName : Text;
     desiredSlug : Text;
@@ -43,7 +43,7 @@ module {
     registrationNumber : Text;
     representativeName : Text;
     /// Địa chỉ trụ sở (theo đăng ký kinh doanh) — địa chỉ của ĐỐI TÁC, khác
-    /// địa chỉ nhà hàng (storeAddress chỉ để sàn thẩm định).
+    /// địa chỉ cửa hàng (storeAddress chỉ để sàn thẩm định).
     headOfficeAddress : Text;
     usesEInvoice : Bool;
     // Bước 3 — Nhận tiền
@@ -61,7 +61,7 @@ module {
     applicationId : ApplicationId;
     input : ApplicationInput;
     status : ApplicationStatus;
-    /// Ghi chú của admin (lý do từ chối / nội dung cần bổ sung). Quán xem được.
+    /// Ghi chú của admin (lý do từ chối / nội dung cần bổ sung). Cửa hàng xem được.
     adminNote : Text;
     /// tenantId được tạo khi duyệt; rỗng nếu chưa duyệt.
     tenantId : Text;

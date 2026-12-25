@@ -3,7 +3,7 @@ import Time "mo:core/Time";
 import StoreHoursTypes "../types/store-hours-config";
 import Types "../types/restaurant-ops";
 
-// Giờ nhận đơn theo ngày + tạm nghỉ của từng nhà hàng (xem
+// Giờ nhận đơn theo ngày + tạm nghỉ của từng cửa hàng (xem
 // types/restaurant-ops.mo). Hàm thuần — kho được mixin truyền vào.
 module {
   public type DayHours = Types.DayHours;

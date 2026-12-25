@@ -428,7 +428,7 @@ test('lỗi lấy token Ahamove (chưa gửi đơn) → vẫn được đặt h�
   assert.equal(calls.some((c) => c[0] === 'lalamove.place'), true);
 });
 
-test('canister báo đã lấy món (pickedUp) → không chuyển hãng', async () => {
+test('canister báo đã lấy sản phẩm (pickedUp) → không chuyển hãng', async () => {
   const db = freshDb();
   const { lalamove, canister, calls } = makeFakes();
   lalamove.fee = 10000;
@@ -453,7 +453,7 @@ test('làm mới trễ của lượt đã bị tick kết thúc KHÔNG đặt th
   assert.equal(calls.some((c) => c[0] === 'lalamove.place'), false);
 });
 
-test('Tôi Đặt Món: đọc chi nhánh/trạng thái theo đúng đối tác của đơn; đơn quầy không giao', async () => {
+test('AnaShop: đọc chi nhánh/trạng thái theo đúng đối tác của đơn; đơn quầy không giao', async () => {
   const db = freshDb();
   const { canister } = makeFakes();
   const seenTenants = [];

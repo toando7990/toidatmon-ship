@@ -597,7 +597,7 @@ export interface _SERVICE {
   'cleanupExpiredActivations' : ActorMethod<[], bigint>,
   'cleanupOrderByDevice' : ActorMethod<[string, string, string], Result>,
   /**
-   * / Số nhà hàng / chi nhánh của từng đối tác (đang hiển thị + đang ẩn).
+   * / Số cửa hàng / chi nhánh của từng đối tác (đang hiển thị + đang ẩn).
    */
   'countRestaurantsByTenant' : ActorMethod<[], Array<[string, bigint]>>,
   'countVouchersByProgram' : ActorMethod<[string, string], bigint>,
@@ -677,7 +677,7 @@ export interface _SERVICE {
    */
   'decideChangeRequest' : ActorMethod<[string, boolean, string], Result_7>,
   /**
-   * / Admin: xoá nhóm (bỏ luôn các món đã gán tay vào nhóm đó).
+   * / Admin: xoá nhóm (bỏ luôn các sản phẩm đã gán tay vào nhóm đó).
    */
   'deleteDishGroup' : ActorMethod<[string, string], Result_8>,
   'deleteItem' : ActorMethod<[TenantId, DeviceId, string], Result_8>,
@@ -700,7 +700,7 @@ export interface _SERVICE {
    */
   'getCanisterIdText' : ActorMethod<[], string>,
   /**
-   * / Tài khoản nhận tiền QR tại quầy của quán (VPS đọc khi tạo QR; null = chưa có).
+   * / Tài khoản nhận tiền QR tại quầy của cửa hàng (VPS đọc khi tạo QR; null = chưa có).
    */
   'getCounterPaymentAccount' : ActorMethod<
     [TenantId],
@@ -720,7 +720,7 @@ export interface _SERVICE {
   >,
   'getCurrentSalesPromo' : ActorMethod<[TenantId], [] | [SalesPromo]>,
   /**
-   * / Phí đơn online của quán: phiên bản chung + riêng quán của các khoá phí.
+   * / Phí đơn online của cửa hàng: phiên bản chung + riêng cửa hàng của các khoá phí.
    */
   'getFeeParamsForVps' : ActorMethod<[TenantId, string], Result_27>,
   'getItemImage' : ActorMethod<[string], [] | [Uint8Array]>,
@@ -743,20 +743,20 @@ export interface _SERVICE {
     [] | [ApplicationStatusView]
   >,
   /**
-   * / Tài khoản của 1 đối tác: admin, Kế toán sàn, máy Chủ quán hoặc Kế toán của đối tác đó.
+   * / Tài khoản của 1 đối tác: admin, Kế toán sàn, máy Chủ cửa hàng hoặc Kế toán của đối tác đó.
    */
   'getPartnerBank' : ActorMethod<[TenantId, string], [] | [PartnerBank]>,
   /**
    * / Thông tin thiết bị (vai trò, đối tác, chi nhánh) — để trang quản lý biết
-   * / hiện giao diện Chủ quán hay Nhân viên. null nếu không có / đã bị gỡ.
+   * / hiện giao diện Chủ cửa hàng hay Nhân viên. null nếu không có / đã bị gỡ.
    */
   'getPartnerDevice' : ActorMethod<[DeviceId], [] | [Device]>,
   /**
-   * / Tham số áp dụng cho 1 quán. Admin hoặc máy Chủ quán / Nhân viên của quán.
+   * / Tham số áp dụng cho 1 cửa hàng. Admin hoặc máy Chủ cửa hàng / Nhân viên của cửa hàng.
    */
   'getPartnerParams' : ActorMethod<[TenantId, string], Array<EffectiveParam>>,
   /**
-   * / Cài đặt quán (công khai: trang đặt món cần biết quán có tạm nghỉ không).
+   * / Cài đặt cửa hàng (công khai: trang đặt hàng cần biết cửa hàng có tạm nghỉ không).
    * / counterPlan trả về là trạng thái ĐANG HIỆU LỰC (đã tính hạn gói).
    */
   'getPartnerSettings' : ActorMethod<[TenantId], PartnerSettings>,
@@ -774,7 +774,7 @@ export interface _SERVICE {
   'getPromotionByCode' : ActorMethod<[TenantId, string], [] | [Promotion]>,
   /**
    * / Trạng thái hiện tại (đang nhận đơn / tạm nghỉ / ngoài giờ) của mọi nhà
-   * / hàng thuộc đối tác (cả nhà hàng đang ẩn).
+   * / hàng thuộc đối tác (cả cửa hàng đang ẩn).
    */
   'getRestaurantStatuses' : ActorMethod<[TenantId], Array<RestaurantStatus>>,
   'getRestaurants' : ActorMethod<[TenantId], Array<Restaurant>>,
@@ -808,13 +808,13 @@ export interface _SERVICE {
     Result_36
   >,
   /**
-   * / Nhà hàng có đang nhận đơn không (VPS gọi khi tạo đơn online).
+   * / Cửa hàng có đang nhận đơn không (VPS gọi khi tạo đơn online).
    */
   'isRestaurantOpen' : ActorMethod<[TenantId, string], boolean>,
   'isSalesPromoUsed' : ActorMethod<[TenantId, string, string], Result_36>,
   /**
    * / Đối tác còn nhận đơn không: đang không tạm nghỉ toàn bộ VÀ có ít nhất 1
-   * / nhà hàng đang hiện cho khách đang nhận đơn. Đối tác chưa có nhà hàng nào
+   * / cửa hàng đang hiện cho khách đang nhận đơn. Đối tác chưa có cửa hàng nào
    * / hiện thì dùng giờ chung như cũ.
    */
   'isStoreOpen' : ActorMethod<[TenantId], boolean>,
@@ -844,12 +844,12 @@ export interface _SERVICE {
    */
   'listDishGroupAssignments' : ActorMethod<[], Array<[string, string]>>,
   /**
-   * / Mọi nhóm món, xếp theo sortOrder (trang chủ chỉ dùng nhóm active).
+   * / Mọi nhóm sản phẩm, xếp theo sortOrder (trang chủ chỉ dùng nhóm active).
    */
   'listDishGroups' : ActorMethod<[], Array<DishGroup>>,
   'listHomeHidden' : ActorMethod<[], Array<[string, HiddenItem]>>,
   /**
-   * / Ghi chú bếp các đơn trong 2 ngày gần nhất của 1 đối tác.
+   * / Ghi chú chuẩn bị các đơn trong 2 ngày gần nhất của 1 đối tác.
    */
   'listKitchenNotes' : ActorMethod<[TenantId], Array<KitchenNote>>,
   'listMenus' : ActorMethod<[TenantId], Array<MenuItem>>,
@@ -862,7 +862,7 @@ export interface _SERVICE {
   >,
   'listMyVouchers' : ActorMethod<[TenantId, string], Array<Voucher>>,
   /**
-   * / Trạng thái bếp các đơn trong 2 ngày gần nhất của 1 đối tác.
+   * / Trạng thái chuẩn bị các đơn trong 2 ngày gần nhất của 1 đối tác.
    */
   'listOrderPrep' : ActorMethod<[TenantId], Array<OrderPrep>>,
   'listOrders' : ActorMethod<[string, string], Array<Order>>,
@@ -900,29 +900,29 @@ export interface _SERVICE {
    */
   'listPlatformFundedPromos' : ActorMethod<[], Array<[string, bigint]>>,
   /**
-   * / Admin: mọi tham số (chung + riêng từng quán) kèm lịch sử.
+   * / Admin: mọi tham số (chung + riêng từng cửa hàng) kèm lịch sử.
    */
   'listPlatformParams' : ActorMethod<[], Result_27>,
   'listPromotions' : ActorMethod<[TenantId, string], Result_26>,
   'listRegistrationPromos' : ActorMethod<[TenantId, string], Result_25>,
   /**
-   * / Giờ riêng + tạm nghỉ của các nhà hàng thuộc đối tác (nhà hàng chưa cài
+   * / Giờ riêng + tạm nghỉ của các cửa hàng thuộc đối tác (cửa hàng chưa cài
    * / gì thì không có trong danh sách — dùng giờ chung).
    */
   'listRestaurantOps' : ActorMethod<[TenantId], Array<[string, RestaurantOps]>>,
   'listRestaurants' : ActorMethod<[TenantId], Array<Restaurant>>,
   'listSalesPromos' : ActorMethod<[TenantId, string], Result_24>,
   /**
-   * / itemId các món báo hết hôm nay (công khai: trang đặt món ẩn các món này).
+   * / itemId các sản phẩm báo hết hôm nay (công khai: trang đặt hàng ẩn các sản phẩm này).
    */
   'listSoldOutToday' : ActorMethod<[TenantId], Array<string>>,
   /**
-   * / Món hết hôm nay kèm nhà hàng (công khai: trang đặt món / bán quầy ẩn
-   * / món hết ở nhà hàng đang chọn).
+   * / Sản phẩm hết hôm nay kèm cửa hàng (công khai: trang đặt hàng / bán quầy ẩn
+   * / sản phẩm hết ở cửa hàng đang chọn).
    */
   'listSoldOutTodayAt' : ActorMethod<[TenantId], Array<SoldOutEntry>>,
   /**
-   * / Xem (chỉ đọc) máy của 1 quán để hỗ trợ cài đặt.
+   * / Xem (chỉ đọc) máy của 1 cửa hàng để hỗ trợ cài đặt.
    */
   'listTenantDevicesAs' : ActorMethod<[string, TenantId], Result_23>,
   /**
@@ -931,7 +931,7 @@ export interface _SERVICE {
    */
   'listTenants' : ActorMethod<[boolean], Array<Tenant>>,
   /**
-   * / Bếp báo "Làm xong món" (#ready) hoặc "Đã đưa cho tài xế / khách" (#handed).
+   * / Khu chuẩn bị báo "Làm xong sản phẩm" (#ready) hoặc "Đã đưa cho tài xế / khách" (#handed).
    */
   'markOrderPrep' : ActorMethod<
     [TenantId, DeviceId, string, PrepStage],
@@ -986,14 +986,14 @@ export interface _SERVICE {
   >,
   'sendVerificationCode' : ActorMethod<[Email], SendCodeResult>,
   /**
-   * / Admin: đặt tài khoản nhận tiền QR tại quầy cho quán.
+   * / Admin: đặt tài khoản nhận tiền QR tại quầy cho cửa hàng.
    */
   'setCounterPaymentAccount' : ActorMethod<
     [TenantId, string, string, string, string, string, boolean],
     Result_16
   >,
   /**
-   * / Bật/tắt gói bán tại quầy. CHỈ admin Tôi Đặt Món (sau khi quán trả phí).
+   * / Bật/tắt gói bán tại quầy. CHỈ admin AnaShop (sau khi cửa hàng trả phí).
    */
   'setCounterPlan' : ActorMethod<[TenantId, boolean], Result_12>,
   /**
@@ -1001,7 +1001,7 @@ export interface _SERVICE {
    */
   'setCounterPlanUntil' : ActorMethod<[TenantId, boolean, Timestamp], Result_8>,
   /**
-   * / Admin: gán tay 1 món vào nhóm. groupId "" = bỏ gán tay (về tự động),
+   * / Admin: gán tay 1 sản phẩm vào nhóm. groupId "" = bỏ gán tay (về tự động),
    * / "-" = không xếp vào nhóm nào.
    */
   'setDishGroupAssignment' : ActorMethod<
@@ -1013,16 +1013,16 @@ export interface _SERVICE {
     Result_8
   >,
   /**
-   * / Báo hết / còn món TẠI 1 nhà hàng (restaurantId "" = mọi nhà hàng).
-   * / Chủ đối tác: mọi nhà hàng. Nhân viên: chỉ nhà hàng của máy (máy không
-   * / gắn nhà hàng thì như cũ — mọi nhà hàng).
+   * / Báo hết / còn sản phẩm TẠI 1 cửa hàng (restaurantId "" = mọi cửa hàng).
+   * / Chủ đối tác: mọi cửa hàng. Nhân viên: chỉ cửa hàng của máy (máy không
+   * / gắn cửa hàng thì như cũ — mọi cửa hàng).
    */
   'setItemSoldOutAt' : ActorMethod<
     [TenantId, DeviceId, string, string, boolean],
     Result_8
   >,
   /**
-   * / Báo món hết trong hôm nay / còn lại. Chủ quán hoặc Nhân viên.
+   * / Báo sản phẩm hết trong hôm nay / còn lại. Chủ cửa hàng hoặc Nhân viên.
    */
   'setItemSoldOutToday' : ActorMethod<
     [TenantId, DeviceId, string, boolean],
@@ -1033,19 +1033,19 @@ export interface _SERVICE {
     Result_5
   >,
   /**
-   * / Tham gia khuyến mại chung. CHỈ Chủ quán.
+   * / Tham gia khuyến mại chung. CHỈ Chủ cửa hàng.
    */
   'setJoinPlatformPromo' : ActorMethod<
     [TenantId, DeviceId, boolean],
     Result_12
   >,
   /**
-   * / Chủ đối tác: lưu thứ tự món hiện cho khách (itemId lạ / của đối tác
+   * / Chủ đối tác: lưu thứ tự sản phẩm hiện cho khách (itemId lạ / của đối tác
    * / khác bị bỏ qua). Áp dụng cho listMenus / getMenu / getMenuForRestaurant.
    */
   'setMenuOrder' : ActorMethod<[TenantId, string, Array<string>], Result_8>,
   /**
-   * / Máy quầy ghi "Ăn tại quán / Mang về" + ghi chú bếp cho đơn vừa tạo.
+   * / Máy quầy ghi "Dùng tại chỗ / Mang về" + ghi chú chuẩn bị cho đơn vừa tạo.
    */
   'setOrderKitchenNote' : ActorMethod<
     [TenantId, DeviceId, string, boolean, string],
@@ -1062,7 +1062,7 @@ export interface _SERVICE {
   /**
    * / Admin: nhập / sửa tài khoản nhận tiền của đối tác. 1 tài khoản dùng cho
    * / CẢ đối soát (sàn chuyển tiền) VÀ chuyển khoản tại quầy (khách quét QR ở
-   * / bất kỳ nhà hàng nào của đối tác → tiền về tài khoản đối tác).
+   * / bất kỳ cửa hàng nào của đối tác → tiền về tài khoản đối tác).
    * / bankBin: mã BIN VietQR của ngân hàng; counterQr: dùng cho QR tại quầy.
    */
   'setPartnerBank' : ActorMethod<
@@ -1070,7 +1070,7 @@ export interface _SERVICE {
     Result_13
   >,
   /**
-   * / Tạm nghỉ / nhận đơn lại (mọi nhà hàng của đối tác). CHỈ Chủ đối tác.
+   * / Tạm nghỉ / nhận đơn lại (mọi cửa hàng của đối tác). CHỈ Chủ đối tác.
    */
   'setPartnerPaused' : ActorMethod<[TenantId, DeviceId, boolean], Result_12>,
   'setPartnerProfile' : ActorMethod<
@@ -1085,7 +1085,7 @@ export interface _SERVICE {
    */
   'setPaymentMode' : ActorMethod<[TenantId, string], Result_8>,
   /**
-   * / Admin: đặt giá trị. scope "" = chung, tenantId = riêng quán đó.
+   * / Admin: đặt giá trị. scope "" = chung, tenantId = riêng cửa hàng đó.
    * / effectiveFrom (ns) trong quá khứ = áp dụng ngay. value "" = bỏ giá trị.
    */
   'setPlatformParam' : ActorMethod<
@@ -1098,7 +1098,7 @@ export interface _SERVICE {
    */
   'setPromoPlatformFunded' : ActorMethod<[TenantId, string, boolean], Result_8>,
   /**
-   * / Đặt giờ nhận đơn theo ngày cho 1 nhà hàng. hasHours = false → dùng giờ
+   * / Đặt giờ nhận đơn theo ngày cho 1 cửa hàng. hasHours = false → dùng giờ
    * / chung của đối tác.
    */
   'setRestaurantHours' : ActorMethod<
@@ -1110,7 +1110,7 @@ export interface _SERVICE {
     Result_8
   >,
   /**
-   * / Tạm nghỉ / mở lại 1 hoặc nhiều nhà hàng. until: ns (0 = đến khi mở lại).
+   * / Tạm nghỉ / mở lại 1 hoặc nhiều cửa hàng. until: ns (0 = đến khi mở lại).
    * / Mở lại (paused = false) cũng bỏ tạm nghỉ toàn bộ đối tác nếu máy là Chủ.
    */
   'setRestaurantsPaused' : ActorMethod<
@@ -1125,7 +1125,7 @@ export interface _SERVICE {
    */
   'setStoreHours' : ActorMethod<[TenantId, StoreHours], Result_8>,
   /**
-   * / Giờ mở cửa do Chủ quán tự đặt (setStoreHours cũ chỉ cho admin).
+   * / Giờ mở cửa do Chủ cửa hàng tự đặt (setStoreHours cũ chỉ cho admin).
    */
   'setStoreHoursByDevice' : ActorMethod<
     [TenantId, DeviceId, StoreHours],

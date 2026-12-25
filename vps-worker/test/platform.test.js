@@ -81,7 +81,7 @@ test('phân quyền: không thẻ 401, sai vai trò 403, đúng vai trò 200', a
   assert.equal((await call('GET', '/admin/payouts', 'san-bi~k'))[0], 403);
 });
 
-test('CSKH: tìm theo SĐT (khác định dạng) ở mọi quán, ghi khiếu nại, bỏ đơn, hoàn phiếu', async () => {
+test('CSKH: tìm theo SĐT (khác định dạng) ở mọi cửa hàng, ghi khiếu nại, bỏ đơn, hoàn phiếu', async () => {
   const [, s] = await call('GET', '/platform/support/search?q=%2B84912345678', 'san-cs~k');
   assert.deepEqual(s.orders.map((o) => o.orderId).sort(), ['ORD-1', 'ORD-2']);
   assert.equal(s.orders.find((o) => o.orderId === 'ORD-2').tenantName, 'Hộ kinh doanh Nguyễn Văn Tâm');
@@ -93,7 +93,7 @@ test('CSKH: tìm theo SĐT (khác định dạng) ở mọi quán, ghi khiếu n
   assert.equal((await call('POST', '/platform/support/orders/ORD-1/no-show', 'san-cs~k', { on: true }))[0], 200);
   const [, s2] = await call('GET', '/platform/support/search?q=0912345678', 'san-cs~k');
   assert.equal(s2.noShows['0912 345 678'], 1);
-  // Hoàn phiếu: đơn chưa huỷ → từ chối; đơn đã huỷ → gọi canister đúng quán.
+  // Hoàn phiếu: đơn chưa huỷ → từ chối; đơn đã huỷ → gọi canister đúng cửa hàng.
   assert.equal((await call('POST', '/platform/support/orders/ORD-1/release-voucher', 'san-cs~k'))[0], 400);
   const [rs, rv] = await call('POST', '/platform/support/orders/ORD-2/release-voucher', 'san-cs~k');
   assert.equal(rs, 200);

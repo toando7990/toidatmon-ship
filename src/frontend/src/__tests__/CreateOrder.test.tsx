@@ -1,6 +1,6 @@
 // Coverage cho CreateOrder — tập trung vào logic MỚI thêm (Phần 3/6 tái
 // cấu trúc): bắt buộc chọn địa chỉ nhận hàng trước khi đặt đơn, và app
-// tự chọn nhà hàng gần nhất thay vì khách tự chọn.
+// tự chọn cửa hàng gần nhất thay vì khách tự chọn.
 
 import {
   cleanup,
@@ -155,7 +155,7 @@ const MENU = [
   },
 ];
 
-describe("CreateOrder — chọn địa chỉ bắt buộc + tự chọn nhà hàng gần nhất", () => {
+describe("CreateOrder — chọn địa chỉ bắt buộc + tự chọn cửa hàng gần nhất", () => {
   beforeEach(() => {
     mockUseRestaurants.mockReturnValue({ data: RESTAURANTS, isLoading: false });
     mockUseMenus.mockReturnValue({ data: MENU, isLoading: false });
@@ -234,7 +234,7 @@ describe("CreateOrder — chọn địa chỉ bắt buộc + tự chọn nhà h�
       expect(capturedNearestProps?.restaurantName).toBe("Bún Bò Huế 65 - Láng");
     });
 
-    // Chưa có món nào trong giỏ → chưa gọi quote.
+    // Chưa có sản phẩm nào trong giỏ → chưa gọi quote.
     expect(mockQuote).not.toHaveBeenCalled();
 
     capturedOnQuantityChange?.("ITEM1", 1);
@@ -358,7 +358,7 @@ describe("CreateOrder — chọn địa chỉ bắt buộc + tự chọn nhà h�
       { timeout: 2000 },
     );
 
-    // Tăng số lượng thêm 2 lần nữa — giỏ hàng VẪN có món (hasItemsInCart
+    // Tăng số lượng thêm 2 lần nữa — giỏ hàng VẪN có sản phẩm (hasItemsInCart
     // không đổi giá trị, chỉ số lượng đổi) → KHÔNG được gọi lại quote().
     capturedOnQuantityChange?.("ITEM1", 1);
     capturedOnQuantityChange?.("ITEM1", 1);
@@ -369,8 +369,8 @@ describe("CreateOrder — chọn địa chỉ bắt buộc + tự chọn nhà h�
   });
 
   it("Kế hoạch B: prefers the customer's favorite restaurant over the nearest one", async () => {
-    // R2 KHÔNG phải nhà hàng gần nhất theo toạ độ (R1 gần hơn), nhưng
-    // khách đã chọn R2 làm nhà hàng yêu thích ở Profile.tsx.
+    // R2 KHÔNG phải cửa hàng gần nhất theo toạ độ (R1 gần hơn), nhưng
+    // khách đã chọn R2 làm cửa hàng yêu thích ở Profile.tsx.
     mockGetCustomer.mockResolvedValue({
       email: "a@test.com",
       name: "Nguyễn Văn A",
@@ -388,7 +388,7 @@ describe("CreateOrder — chọn địa chỉ bắt buộc + tự chọn nhà h�
       lng: 105.8542,
     });
 
-    // Nhà hàng yêu thích (R2 - Cầu Giấy) ĐƯỢC ưu tiên, KHÔNG phải nhà
+    // Cửa hàng yêu thích (R2 - Cầu Giấy) ĐƯỢC ưu tiên, KHÔNG phải nhà
     // hàng gần nhất (R1 - Láng, gần toạ độ 21.03/105.85 hơn nhiều).
     await waitFor(() => {
       expect(capturedNearestProps?.restaurantName).toBe(
@@ -504,7 +504,7 @@ describe("CreateOrder — chọn địa chỉ bắt buộc + tự chọn nhà h�
     });
     mockCreate.mockResolvedValue({ orderId: "ORD-1" });
     // Lần gọi ĐẦU (lúc chọn địa chỉ) trả về quotationId CŨ — mô phỏng
-    // đúng kịch bản lỗi thật: khách dành nhiều thời gian chọn món/điền
+    // đúng kịch bản lỗi thật: khách dành nhiều thời gian chọn sản phẩm/điền
     // thông tin sau đó, quotation Lalamove ~5 phút có thể đã hết hạn.
     // Lần gọi THỨ 2 (ngay trước khi tạo đơn) phải trả về quotationId
     // MỚI khác hẳn — payload gửi lên PHẢI dùng giá trị MỚI này.

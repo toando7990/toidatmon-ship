@@ -3,7 +3,7 @@
 // + địa chỉ nhận hàng ngay, dùng email ngầm định riêng cho trình duyệt
 // (xem lib/guest-identity.ts). Xác thực email (OTP) giờ CHỈ còn xuất hiện
 // ở đúng 1 chỗ trong trang này: bật "Nhận thông báo khuyến mại qua
-// email" — khi bật, dữ liệu khách (tên/SĐT/nhà hàng yêu thích/địa chỉ đã
+// email" — khi bật, dữ liệu khách (tên/SĐT/cửa hàng yêu thích/địa chỉ đã
 // lưu cục bộ) được "di chuyển" sang email thật vừa xác thực.
 //
 // Đây là hồ sơ dùng chung cho CreateOrder.tsx (giỏ hàng không còn hỏi lại
@@ -39,8 +39,8 @@ function normalizeEmail(v: string): string {
 
 const PHONE_RE = /^0\d{9,10}$/;
 
-/** platform = trang chính Tôi Đặt Món: ẩn phần riêng của từng quán (nhà hàng
- * yêu thích, phiếu giảm giá theo quán). */
+/** platform = trang chính AnaShop: ẩn phần riêng của từng cửa hàng (cửa hàng
+ * yêu thích, phiếu giảm giá theo cửa hàng). */
 export default function Profile({ platform = false }: { platform?: boolean }) {
   const [verifiedEmail, setVerifiedEmail] = useState<string | null>(() => {
     const v = getVerifiedEmail();
@@ -49,7 +49,7 @@ export default function Profile({ platform = false }: { platform?: boolean }) {
   // Email ngầm định riêng cho trình duyệt này — dùng khi khách chưa xác
   // thực email thật (xem lib/guest-identity.ts). Cùng cơ chế/khoá
   // localStorage được CreateOrder.tsx dùng, nên hồ sơ khách mới điền ở
-  // đây tự động xuất hiện lại khi đặt món (và ngược lại).
+  // đây tự động xuất hiện lại khi đặt hàng (và ngược lại).
   const [guestEmail] = useState<string>(() => getOrCreateGuestEmail());
   const identityEmail = verifiedEmail ?? guestEmail;
   const [verifyDialogOpen, setVerifyDialogOpen] = useState(false);
@@ -69,9 +69,9 @@ export default function Profile({ platform = false }: { platform?: boolean }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [notifyKm, setNotifyKm] = useState(false);
-  // "Nhà hàng yêu thích" — ưu tiên chọn khi đặt món từ xa, thay cho tự
-  // động chọn nhà hàng gần nhất (CreateOrder.tsx). "" = chưa chọn/không
-  // có nhà hàng yêu thích, dùng lại hành vi tự động như cũ.
+  // "Cửa hàng yêu thích" — ưu tiên chọn khi đặt hàng từ xa, thay cho tự
+  // động chọn cửa hàng gần nhất (CreateOrder.tsx). "" = chưa chọn/không
+  // có cửa hàng yêu thích, dùng lại hành vi tự động như cũ.
   const [favoriteRestaurantId, setFavoriteRestaurantId] = useState("");
   const restaurantsQuery = useRestaurants();
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
@@ -79,7 +79,7 @@ export default function Profile({ platform = false }: { platform?: boolean }) {
 
   // Tự điền khi tải xong hồ sơ đã có — chỉ điền 1 lần lúc mới tải xong,
   // không ghi đè nếu khách đang gõ dở (cùng nguyên tắc đã áp dụng ở
-  // MenuItemForm.tsx khi tải ảnh món ăn từ canister).
+  // MenuItemForm.tsx khi tải ảnh sản phẩm từ canister).
   //
   // BUG THẬT đã sửa: trước đây dùng customerQuery.isFetched (true cả khi
   // LỖI, không chỉ khi thành công) — nếu lần gọi ĐẦU TIÊN gặp lỗi mạng
@@ -137,7 +137,7 @@ export default function Profile({ platform = false }: { platform?: boolean }) {
 
   // Khách bấm bật ô "Nhận thông báo khuyến mại qua email" — nếu đã xác
   // thực thì bật thẳng, chưa thì mở OTP trước (đây là NƠI DUY NHẤT trong
-  // toàn bộ luồng đặt món/hồ sơ còn nhắc tới xác thực email).
+  // toàn bộ luồng đặt hàng/hồ sơ còn nhắc tới xác thực email).
   function handleNotifyKmToggle(checked: boolean) {
     if (!checked || verifiedEmail) {
       setNotifyKm(checked);
@@ -148,7 +148,7 @@ export default function Profile({ platform = false }: { platform?: boolean }) {
   }
 
   // Xác thực xong (dù bấm từ ô "nhận thông báo" hay cách khác trong tương
-  // lai) — "di chuyển" toàn bộ hồ sơ khách vãng lai (tên/SĐT/nhà hàng yêu
+  // lai) — "di chuyển" toàn bộ hồ sơ khách vãng lai (tên/SĐT/cửa hàng yêu
   // thích + từng địa chỉ đã lưu cục bộ) sang email thật vừa xác thực, rồi
   // xoá dữ liệu khách vãng lai trên trình duyệt này. Đơn hàng CŨ vẫn nằm
   // dưới email ngầm định trước đây (không di chuyển được, chấp nhận đánh
@@ -213,7 +213,8 @@ export default function Profile({ platform = false }: { platform?: boolean }) {
           Thông tin của bạn
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Thông tin này dùng để tự điền khi đặt món, không cần nhập lại mỗi lần.
+          Thông tin này dùng để tự điền khi đặt hàng, không cần nhập lại mỗi
+          lần.
         </p>
       </header>
 
@@ -292,7 +293,7 @@ export default function Profile({ platform = false }: { platform?: boolean }) {
         </label>
         <div className={platform ? "hidden" : "flex flex-col gap-2"}>
           <Label htmlFor="profile-favorite-restaurant">
-            Nhà hàng yêu thích
+            Cửa hàng yêu thích
           </Label>
           <select
             id="profile-favorite-restaurant"
@@ -311,8 +312,8 @@ export default function Profile({ platform = false }: { platform?: boolean }) {
               ))}
           </select>
           <p className="text-xs text-muted-foreground">
-            Khi đặt món từ xa, hệ thống sẽ ưu tiên chọn nhà hàng này thay vì tự
-            động chọn nhà hàng gần nhất.
+            Khi đặt hàng từ xa, hệ thống sẽ ưu tiên chọn cửa hàng này thay vì tự
+            động chọn cửa hàng gần nhất.
           </p>
         </div>
         <Button

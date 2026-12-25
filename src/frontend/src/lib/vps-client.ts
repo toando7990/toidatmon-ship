@@ -203,7 +203,7 @@ export async function getInvoice(orderId: string): Promise<InvoiceResponse> {
 // polls the canister getOrderStatus for payment state.
 //
 // pickupCode: chỉ truyền khi gọi từ luồng "Hàng đợi thanh toán" (nhân viên
-// quán nhập mã tài xế đọc cho nghe) — VPS chỉ kiểm tra khi field này CÓ mặt
+// cửa hàng nhập mã tài xế đọc cho nghe) — VPS chỉ kiểm tra khi field này CÓ mặt
 // trong request, nên bỏ trống (undefined) giữ nguyên hành vi tự thanh toán
 // của khách (QrPayment/OrderCard) như trước, không cần nhập mã.
 export async function requestQr(
@@ -237,7 +237,7 @@ export async function confirmCashPaymentDriver(
 }
 
 // deviceId: BẮT BUỘC cho luồng /counter — VPS xác nhận đây là thiết bị
-// ĐANG active của ĐÚNG nhà hàng đang xử lý đơn (không có pickupCode nào để
+// ĐANG active của ĐÚNG cửa hàng đang xử lý đơn (không có pickupCode nào để
 // đối chiếu, khách đứng ngay tại quầy).
 export async function confirmCashPaymentCounter(
   orderId: string,
@@ -250,8 +250,8 @@ export async function confirmCashPaymentCounter(
   });
 }
 
-// Khách tự đổi nhà hàng của đơn CHƯA THANH TOÁN — trường hợp đặt tài xế
-// đến nhầm nhà hàng (Giai đoạn 4a). VPS POST /order/:id/restaurant.
+// Khách tự đổi cửa hàng của đơn CHƯA THANH TOÁN — trường hợp đặt tài xế
+// đến nhầm cửa hàng (Giai đoạn 4a). VPS POST /order/:id/restaurant.
 export async function changeOrderRestaurant(
   orderId: string,
   restaurantId: string,
@@ -339,7 +339,7 @@ export async function getCustomer(email: string): Promise<Customer | null> {
 //
 // favoriteRestaurantId TUỲ CHỌN — không truyền (undefined) thì VPS giữ
 // nguyên giá trị cũ đã lưu, không xoá; truyền "" để khách chủ động bỏ
-// chọn nhà hàng yêu thích.
+// chọn cửa hàng yêu thích.
 export async function updateCustomer(
   email: string,
   name: string,
@@ -391,7 +391,7 @@ export async function updateCustomerAddress(
   });
 }
 
-// Tự động lấy toạ độ theo địa chỉ chữ (trang Quản lý nhà hàng) — VPS
+// Tự động lấy toạ độ theo địa chỉ chữ (trang Quản lý cửa hàng) — VPS
 // proxy tới Nominatim (OpenStreetMap, miễn phí, không cần API key).
 // Chỉ gọi 1 lần khi admin bấm nút, KHÔNG gọi theo mỗi ký tự gõ.
 export async function geocodeAddress(
@@ -459,7 +459,7 @@ export async function getOrderHistory(
 // này/tháng này, TÍNH TỚI THỜI ĐIỂM GỌI — bao gồm cả hôm nay). Chỉ tính
 // đơn đã thanh toán. Dùng cho tab "Tuần này"/"Tháng này" trong "Lịch sử
 // đặt đơn" (Giai đoạn 3f) — khác getOrderHistory() (chỉ tính TRƯỚC hôm
-// nay) và getRestaurantHistory() (theo nhà hàng, không theo khách).
+// nay) và getRestaurantHistory() (theo cửa hàng, không theo khách).
 export async function getPeriodSummary(
   email: string,
   period: "week" | "month",
@@ -479,10 +479,10 @@ export async function getPeriodSummary(
   return { orders: res.orders, total: res.total };
 }
 
-// Lịch sử đơn hàng theo nhà hàng — dùng cho tab "Lịch sử đơn hàng" trên
+// Lịch sử đơn hàng theo cửa hàng — dùng cho tab "Lịch sử đơn hàng" trên
 // /driver. period: 'today' | 'week' (tuần này, Thứ 2 - hiện tại) | 'month'
 // (tháng này, ngày 1 - hiện tại). Bắt buộc thẻ máy (deviceId~khoá): VPS chỉ
-// trả đơn của đúng đối tác + nhà hàng mà máy được phép xem.
+// trả đơn của đúng đối tác + cửa hàng mà máy được phép xem.
 export async function getRestaurantHistory(
   deviceId: string,
   restaurantId: string,
@@ -499,7 +499,7 @@ export async function getRestaurantHistory(
   });
 }
 
-// Danh sách đơn TOÀN BỘ chuỗi (không giới hạn theo 1 nhà hàng) theo khoảng
+// Danh sách đơn TOÀN BỘ chuỗi (không giới hạn theo 1 cửa hàng) theo khoảng
 // ngày + trạng thái — dùng cho trang "Quản lý thiết bị doanh nghiệp" (Kế
 // toán/Báo cáo). from/to định dạng "dd/mm/yyyy" (giờ VN). statuses: 1 hoặc
 // cả 2 trong "paid"/"cancelled". Yêu cầu deviceId đã được canister xác
@@ -685,8 +685,8 @@ export async function getOrderPromoInfo(
   });
 }
 
-// ---- Kết nối AnaSystem (máy Chủ quán) ----
-// Mỗi quán 1 khoá kết nối; AnaSystem tại quán dùng khoá này kéo đơn đã thanh
+// ---- Kết nối AnaSystem (máy Chủ cửa hàng) ----
+// Mỗi cửa hàng 1 khoá kết nối; AnaSystem tại cửa hàng dùng khoá này kéo đơn đã thanh
 // toán về và tự xuất hoá đơn điện tử (xem vps-worker/src/routes/anasystem.js).
 
 export interface AnasystemStatus {
@@ -732,8 +732,8 @@ export function currentVpsUrl(): string {
   return getVpsUrl();
 }
 
-// ---- Tingee riêng của quán (máy Chủ quán) ----
-// Đơn tại quầy: tiền về thẳng tài khoản quán. Có Tingee → QR tự xác nhận;
+// ---- Tingee riêng của cửa hàng (máy Chủ cửa hàng) ----
+// Đơn tại quầy: tiền về thẳng tài khoản cửa hàng. Có Tingee → QR tự xác nhận;
 // chưa có → QR ngân hàng thường, xác nhận bằng ảnh chuyển khoản hoặc tiền mặt.
 
 export interface PartnerTingeeInfo {
@@ -799,7 +799,7 @@ export async function getCounterPaymentMode(
   return r.mode;
 }
 
-// ---- Đối soát & trả tiền cho quán (routes/payouts.js) ----
+// ---- Đối soát & trả tiền cho cửa hàng (routes/payouts.js) ----
 // Admin: header X-Admin-Ticket = vé do canister ký (lib/payouts.ts).
 
 export interface PayoutSummary {
@@ -922,7 +922,7 @@ export async function adminCancelPayout(
   });
 }
 
-/** Chủ quán: phiếu trả của quán + số đang chờ đối soát. */
+/** Chủ cửa hàng: phiếu trả của cửa hàng + số đang chờ đối soát. */
 export async function partnerPayouts(
   deviceId: string,
 ): Promise<{ payouts: Payout[]; pending: PayoutSummary | null }> {
@@ -933,9 +933,9 @@ export async function partnerPayouts(
   });
 }
 
-// ── Món bán chạy (trang chủ Tôi Đặt Món) ───────────────────────────────────
+// ── Sản phẩm bán chạy (trang chủ AnaShop) ───────────────────────────────────
 // Công khai, chỉ số liệu tổng: số phần đã bán của đơn đã thanh toán trong N
-// ngày gần nhất, theo (đối tác, món). VPS nhớ kết quả 10 phút.
+// ngày gần nhất, theo (đối tác, sản phẩm). VPS nhớ kết quả 10 phút.
 export interface BestSeller {
   tenantId: string;
   itemId: string;
@@ -975,7 +975,7 @@ export interface DeliveryInfo {
   status: DeliveryStatus;
   statusLabel: string;
   rawStatus?: string;
-  /** 0 tìm tài xế · 1 tới quán · 2 đang giao · 3 đã giao · -1 kết thúc bất thường */
+  /** 0 tìm tài xế · 1 tới cửa hàng · 2 đang giao · 3 đã giao · -1 kết thúc bất thường */
   step: number;
   driver?: { name: string; phone: string; plate: string } | null;
   shareLink?: string;
@@ -992,7 +992,7 @@ export interface DeliveryInfo {
     reason: string;
     at: number;
   } | null;
-  /** true = không còn hãng nào để thử — nhà hàng sẽ liên hệ khách. */
+  /** true = không còn hãng nào để thử — cửa hàng sẽ liên hệ khách. */
   allFailed: boolean;
   /** true = lần đặt gần nhất lỗi mạng, KHÔNG rõ hãng đã nhận đơn chưa —
    * nhân viên kiểm tra app hãng trước khi tự đặt (tránh 2 tài xế). */
@@ -1075,7 +1075,7 @@ export async function saveDeliverySettings(
   });
 }
 
-// ── API cấp sàn (máy nhân viên Tôi Đặt Món / admin) ────────────────────────
+// ── API cấp sàn (máy nhân viên AnaShop / admin) ────────────────────────
 // auth: xem vpsAuthHeaders().
 
 export interface OpsOrder {

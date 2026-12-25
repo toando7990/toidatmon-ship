@@ -69,7 +69,7 @@ function isNotFound(result) {
 //      "đã huỷ + đã thanh toán" liên quan tiền thật → KHÔNG xoá);
 //   3. Chưa có hoá đơn Bkav (chứng từ phải lưu giữ);
 //   4. Tạo TRƯỚC hôm nay (giờ VN) — đơn huỷ trong ngày còn đang xử lý.
-// Xoá sạch trong 1 giao dịch (món, nhật ký Tingee/Bkav/Ahamove, đơn) + ghi
+// Xoá sạch trong 1 giao dịch (sản phẩm, nhật ký Tingee/Bkav/Ahamove, đơn) + ghi
 // deleted_orders_log; sau đó xoá ảnh xác nhận chuyển khoản trên đĩa (nếu có).
 // ---------------------------------------------------------------------
 const fs = require('fs');

@@ -38,7 +38,7 @@ function formatVnd(amount: bigint): string {
 
 // Kiểm tra createdAt có cùng ngày hôm nay theo múi giờ UTC+7 hay không.
 // Khác với isToday trong PaymentQueue (giờ địa phương thiết bị), phiên bản này
-// dùng cố định UTC+7 để khớp với múi giờ kinh doanh của quán.
+// dùng cố định UTC+7 để khớp với múi giờ kinh doanh của cửa hàng.
 function isSameDayUtc7(ns: bigint): boolean {
   const ms = Number(ns) / 1_000_000;
   const d = new Date(ms + 7 * 60 * 60 * 1000);

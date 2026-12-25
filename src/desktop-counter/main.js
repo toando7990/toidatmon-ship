@@ -1,9 +1,9 @@
 // main.js — tiến trình chính Electron.
 //
-// App này KHÔNG chứa logic đặt món/thanh toán — chỉ mở đúng trang web
+// App này KHÔNG chứa logic đặt hàng/thanh toán — chỉ mở đúng trang web
 // /counter đã có sẵn (React app, cùng backend canister + VPS như bản web)
 // trong 1 cửa sổ desktop riêng, có icon, chạy độc lập không cần mở trình
-// duyệt. Mọi tính năng (chọn món, tạo đơn, hiện QR Tingee...) vẫn nằm trong
+// duyệt. Mọi tính năng (chọn sản phẩm, tạo đơn, hiện QR Tingee...) vẫn nằm trong
 // web app — sửa/cập nhật tính năng vẫn làm ở src/frontend như bình thường,
 // KHÔNG cần build lại app desktop này (trừ khi đổi chính giao diện cửa sổ).
 //

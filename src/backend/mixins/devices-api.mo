@@ -28,7 +28,7 @@ mixin (
     AccessControl.isAdmin(accessControlState, caller) or DevicesLib.deviceIsTenantAdmin(devices, deviceAuth, deviceId, tenantId);
   };
 
-  // Quản lý nhà hàng: chỉ máy Nhân viên / Giao nhận của nhà hàng mình.
+  // Quản lý cửa hàng: chỉ máy Nhân viên / Giao nhận của cửa hàng mình.
   func managerCanHandle(credential : Text, tenantId : Common.TenantId, restaurantId : Common.RestaurantId, role : Devices.DeviceRole) : Bool {
     (role == #cashier or role == #driver) and PartnerConsoleLib.isManagerOf(devices, deviceAuth, credential, tenantId, restaurantId);
   };
@@ -138,7 +138,7 @@ mixin (
   };
 
   // List ALL devices (both active and revoked) for a restaurant of `tenantId`.
-  // Chỉ admin hoặc Chủ quán cùng đối tác (trước đây công khai — lộ deviceId).
+  // Chỉ admin hoặc Chủ cửa hàng cùng đối tác (trước đây công khai — lộ deviceId).
   public shared query ({ caller }) func listDevicesByRestaurant(
     tenantId : Common.TenantId,
     restaurantId : Common.RestaurantId,
@@ -153,7 +153,7 @@ mixin (
   // List ALL devices (both active and revoked) for a role of `tenantId`. The
   // admin device management page uses this to display and filter devices by
   // enterprise role.
-  // Chỉ admin hoặc Chủ quán cùng đối tác (trước đây công khai — lộ deviceId).
+  // Chỉ admin hoặc Chủ cửa hàng cùng đối tác (trước đây công khai — lộ deviceId).
   public shared query ({ caller }) func listDevicesByRole(
     tenantId : Common.TenantId,
     role : Devices.DeviceRole,

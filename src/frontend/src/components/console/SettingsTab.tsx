@@ -1,12 +1,12 @@
 // Tab "Cài đặt" của trang quản lý đối tác (chỉ Chủ đối tác). 4 mục:
-//   - Nhà hàng: đối tác TỰ thêm / sửa nhà hàng (địa chỉ, SĐT, ghim vị trí
+//   - Cửa hàng: đối tác TỰ thêm / sửa cửa hàng (địa chỉ, SĐT, ghim vị trí
 //     trên bản đồ — cần để gọi tài xế), ẩn/hiện cho khách, giá riêng từng
-//     nhà hàng; giờ nhận đơn.
+//     cửa hàng; giờ nhận đơn.
 //   - Máy & nhân viên: cấp mã kích hoạt, gỡ máy.
 //   - Tiền: phí, gói bán tại quầy, khuyến mại chung, chuyển khoản tại quầy
 //     (Tingee), tiền đơn online (đối soát), hoá đơn điện tử (AnaSystem).
 //   - Đối tác: thông tin pháp nhân; đổi pháp nhân / tài khoản → gửi yêu cầu.
-// Kèm StartChecklist ("Bắt đầu bán trên Tôi Đặt Món") hiện ở tab Đơn.
+// Kèm StartChecklist ("Bắt đầu bán trên AnaShop") hiện ở tab Đơn.
 
 import type { Device, MenuItem, Restaurant, StoreHours } from "@/backend";
 import { DeviceRole } from "@/backend";
@@ -70,10 +70,11 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { PARTNER_ROOT_DOMAIN } from "@/lib/tenant";
 export type SettingsSection = "restaurants" | "devices" | "money" | "partner";
 
 const SECTIONS: [SettingsSection, string][] = [
-  ["restaurants", "Nhà hàng"],
+  ["restaurants", "Cửa hàng"],
   ["devices", "Máy & nhân viên"],
   ["money", "Tiền"],
   ["partner", "Đối tác"],
@@ -142,16 +143,16 @@ export function useStartSteps(ctx: Ctx): Step[] | null {
       key: "rest",
       label:
         rests.length === 0
-          ? "Thêm nhà hàng"
+          ? "Thêm cửa hàng"
           : unpinned > 0
-            ? `Ghim vị trí ${unpinned} nhà hàng`
-            : "Thêm nhà hàng và ghim vị trí",
+            ? `Ghim vị trí ${unpinned} cửa hàng`
+            : "Thêm cửa hàng và ghim vị trí",
       done: rests.length > 0 && unpinned === 0,
       go: "restaurants",
     },
     {
       key: "menu",
-      label: "Thêm món",
+      label: "Thêm sản phẩm",
       done: menuQ.data.some((m) => m.visible),
       go: "menu",
     },
@@ -202,7 +203,7 @@ export function StartChecklist({
         aria-expanded={open}
       >
         <span className="text-[15px] font-extrabold">
-          Bắt đầu bán trên Tôi Đặt Món
+          Bắt đầu bán trên AnaShop
         </span>
         <span className="text-[13px] text-muted-foreground">
           {done}/{steps.length} bước
@@ -269,7 +270,7 @@ export function StartChecklist({
   );
 }
 
-// ---------- Nhà hàng ----------
+// ---------- Cửa hàng ----------
 
 const EMPTY_DRAFT: RestaurantDraft = {
   name: "",
@@ -316,7 +317,9 @@ function RestaurantSheet({
     try {
       const g = await geocodeAddress(d.address.trim());
       setD((x) => ({ ...x, lat: g.lat, lng: g.lng }));
-      toast.success("Đã tìm thấy — kéo bản đồ / bấm để chỉnh đúng cửa quán");
+      toast.success(
+        "Đã tìm thấy — kéo bản đồ / bấm để chỉnh đúng cửa cửa hàng",
+      );
     } catch {
       toast.error("Không tìm được theo địa chỉ — bấm trên bản đồ để ghim");
     } finally {
@@ -341,7 +344,7 @@ function RestaurantSheet({
       return r;
     },
     onSuccess: () => {
-      toast.success("Đã lưu nhà hàng");
+      toast.success("Đã lưu cửa hàng");
       qc.invalidateQueries({ queryKey: ["console", "restaurants"] });
       onClose();
     },
@@ -358,7 +361,7 @@ function RestaurantSheet({
       <div className="flex max-h-[92vh] w-full flex-col gap-3 overflow-y-auto rounded-t-3xl bg-background p-4 sm:max-w-lg sm:rounded-3xl">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold">
-            {restaurant ? "Sửa nhà hàng" : "Thêm nhà hàng"}
+            {restaurant ? "Sửa cửa hàng" : "Thêm cửa hàng"}
           </h2>
           <button
             type="button"
@@ -407,9 +410,9 @@ function RestaurantSheet({
           <>
             {(
               [
-                ["name", "Tên nhà hàng", "VD: CN Lê Lợi"],
+                ["name", "Tên cửa hàng", "VD: CN Lê Lợi"],
                 ["address", "Địa chỉ", "Số nhà, đường, phường, tỉnh/thành"],
-                ["phone", "SĐT nhà hàng", "VD: 0905 123 456"],
+                ["phone", "SĐT cửa hàng", "VD: 0905 123 456"],
               ] as [keyof RestaurantDraft, string, string][]
             ).map(([k, label, ph]) => (
               <label
@@ -457,7 +460,7 @@ function RestaurantSheet({
                 >
                   {hasPin(d)
                     ? "✓ Đã ghim vị trí"
-                    : "Chưa ghim — bấm vào bản đồ đúng cửa quán"}
+                    : "Chưa ghim — bấm vào bản đồ đúng cửa cửa hàng"}
                 </span>
               </div>
             </div>
@@ -465,7 +468,7 @@ function RestaurantSheet({
               <span className="flex flex-col">
                 <span className="text-[15px] font-bold">Hiện cho khách</span>
                 <span className="text-[13px] text-muted-foreground">
-                  Tắt khi nhà hàng ngừng bán lâu dài
+                  Tắt khi cửa hàng ngừng bán lâu dài
                 </span>
               </span>
               <Switch
@@ -482,10 +485,10 @@ function RestaurantSheet({
               >
                 <span className="flex flex-col">
                   <span className="text-[15px] font-bold">
-                    Giá riêng tại nhà hàng này
+                    Giá riêng tại cửa hàng này
                   </span>
                   <span className="text-[13px] text-muted-foreground">
-                    Món nào có giá khác giá chung
+                    Sản phẩm nào có giá khác giá chung
                   </span>
                 </span>
                 <ChevronRight className="h-5 w-5 text-muted-foreground" />
@@ -496,7 +499,7 @@ function RestaurantSheet({
               onClick={() => save.mutate()}
             >
               {save.isPending && <Loader2 className="h-5 w-5 animate-spin" />}
-              Lưu nhà hàng
+              Lưu cửa hàng
             </BigButton>
           </>
         )}
@@ -565,7 +568,7 @@ function BranchPrices({
         ‹ {restaurant.name}
       </button>
       <p className="text-[13px] text-muted-foreground">
-        Để trống = dùng giá chung. Khách đặt ở nhà hàng này thấy giá riêng.
+        Để trống = dùng giá chung. Khách đặt ở cửa hàng này thấy giá riêng.
       </p>
       {items.map((m) => {
         const cur = branchPrice.get(m.itemId) ?? m.price;
@@ -644,7 +647,7 @@ function RestaurantsPanel({ ctx }: { ctx: Ctx }) {
   return (
     <Card>
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-base font-extrabold">Nhà hàng ({rests.length})</h2>
+        <h2 className="text-base font-extrabold">Cửa hàng ({rests.length})</h2>
         <button
           type="button"
           onClick={() => setEditing("new")}
@@ -655,15 +658,15 @@ function RestaurantsPanel({ ctx }: { ctx: Ctx }) {
         </button>
       </div>
       <p className="text-[13px] text-muted-foreground">
-        Mỗi nhà hàng có địa chỉ, vị trí, giờ nhận đơn và tạm nghỉ riêng. Bấm vào
-        nhà hàng để sửa.
+        Mỗi cửa hàng có địa chỉ, vị trí, giờ nhận đơn và tạm nghỉ riêng. Bấm vào
+        cửa hàng để sửa.
       </p>
       {restQ.isLoading && (
         <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
       )}
       {restQ.isSuccess && rests.length === 0 && (
         <p className="rounded-xl bg-muted/50 p-3 text-sm">
-          Chưa có nhà hàng nào — bấm <b>Thêm</b> để khách đặt được món.
+          Chưa có cửa hàng nào — bấm <b>Thêm</b> để khách đặt được sản phẩm.
         </p>
       )}
       <ul className="flex flex-col">
@@ -774,8 +777,8 @@ function HoursCard({ ctx }: { ctx: Ctx }) {
     <Card>
       <h2 className="text-base font-extrabold">Giờ nhận đơn chung</h2>
       <p className="text-[13px] text-muted-foreground">
-        Dùng cho nhà hàng chưa đặt giờ riêng. Giờ riêng theo ngày: bấm vào từng
-        nhà hàng › Giờ nhận đơn.
+        Dùng cho cửa hàng chưa đặt giờ riêng. Giờ riêng theo ngày: bấm vào từng
+        cửa hàng › Giờ nhận đơn.
       </p>
       <div className="grid grid-cols-2 gap-2.5">
         <label className="flex flex-col gap-1.5 text-[13px] font-bold">
@@ -816,7 +819,7 @@ const DEVICE_ROLES: {
   label: string;
   desc: string;
   chip: string;
-  /** Máy gắn 1 nhà hàng. */
+  /** Máy gắn 1 cửa hàng. */
   branch: boolean;
   /** Trang máy mới mở để nhập mã. */
   path: string;
@@ -824,7 +827,7 @@ const DEVICE_ROLES: {
   {
     role: DeviceRole.cashier,
     label: "Nhân viên",
-    desc: "Đơn của 1 nhà hàng, bán quầy, gạt còn/hết món",
+    desc: "Đơn của 1 cửa hàng, bán quầy, gạt còn/hết hàng",
     chip: "badge-info",
     branch: true,
     path: "quan-ly",
@@ -832,7 +835,7 @@ const DEVICE_ROLES: {
   {
     role: DeviceRole.driver,
     label: "Giao nhận",
-    desc: "Quét QR tài xế, thu tiền tài xế, in phiếu — 1 nhà hàng",
+    desc: "Quét QR tài xế, thu tiền tài xế, in phiếu — 1 cửa hàng",
     chip: "badge-success",
     branch: true,
     path: "driver",
@@ -840,7 +843,7 @@ const DEVICE_ROLES: {
   {
     role: DeviceRole.accounting,
     label: "Kế toán",
-    desc: "Báo cáo, hoá đơn, tiền đối soát — mọi nhà hàng",
+    desc: "Báo cáo, hoá đơn, tiền đối soát — mọi cửa hàng",
     chip: "badge-lime",
     branch: false,
     path: "enterprise/management",
@@ -848,7 +851,7 @@ const DEVICE_ROLES: {
   {
     role: DeviceRole.salesPromoReporting,
     label: "Khuyến mại",
-    desc: "Tạo / dừng khuyến mại, xem báo cáo — mọi nhà hàng",
+    desc: "Tạo / dừng khuyến mại, xem báo cáo — mọi cửa hàng",
     chip: "badge-warning",
     branch: false,
     path: "enterprise/management",
@@ -960,7 +963,7 @@ function DevicesCard({ ctx }: { ctx: Ctx }) {
                 >
                   {ri.label}
                 </span>
-                {restName(d.restaurantId) || "Mọi nhà hàng"}
+                {restName(d.restaurantId) || "Mọi cửa hàng"}
                 {d.deviceId === ctx.device.deviceId && " · máy này"}
               </span>
             </span>
@@ -1055,7 +1058,7 @@ function DevicesCard({ ctx }: { ctx: Ctx }) {
               >
                 Trên máy mới, mở{" "}
                 <b>
-                  toidatmon.vn/{slug}/{info.path}
+                  {PARTNER_ROOT_DOMAIN}/{slug}/{info.path}
                 </b>{" "}
                 và nhập mã
                 <div className="my-1 text-3xl font-extrabold tracking-[6px] text-foreground">
@@ -1180,7 +1183,7 @@ function RecoveryCard({ ctx }: { ctx: Ctx }) {
 
 // ---------- Tiền ----------
 
-/** Phí và lịch trả tiền đang áp dụng cho đối tác (do Tôi Đặt Món đặt). */
+/** Phí và lịch trả tiền đang áp dụng cho đối tác (do AnaShop đặt). */
 function FeesCard({ params }: { params: EffectiveParam[] }) {
   const rows = params
     .filter(
@@ -1242,8 +1245,8 @@ function PlanAndPromo({ ctx }: { ctx: Ctx }) {
                   ? `Đang dùng · đến hết ${formatVnDate(ctx.counterPlanUntil - 1n)}`
                   : "Đang dùng · phí theo tháng"
                 : ctx.counterPlanUntil > 0n
-                  ? `Hết hạn ngày ${formatVnDate(ctx.counterPlanUntil - 1n)} · liên hệ Tôi Đặt Món`
-                  : "Chưa đăng ký · liên hệ Tôi Đặt Món"}
+                  ? `Hết hạn ngày ${formatVnDate(ctx.counterPlanUntil - 1n)} · liên hệ AnaShop`
+                  : "Chưa đăng ký · liên hệ AnaShop"}
             </span>
           </span>
           <span
@@ -1265,8 +1268,8 @@ function PlanAndPromo({ ctx }: { ctx: Ctx }) {
               Tham gia khuyến mại chung
             </span>
             <span className="text-[13px] leading-snug text-muted-foreground">
-              Tôi Đặt Món chạy giờ vàng, phiếu khách mới để kéo khách về. Đối
-              tác góp một phần tiền giảm theo quy định; chương trình sàn tài trợ
+              AnaShop chạy giờ vàng, phiếu khách mới để kéo khách về. Đối tác
+              góp một phần tiền giảm theo quy định; chương trình sàn tài trợ
               được bù khi đối soát.
             </span>
           </span>

@@ -1,4 +1,4 @@
-// Form thêm/sửa nhà hàng — fields: name, address, phone, visible.
+// Form thêm/sửa cửa hàng — fields: name, address, phone, visible.
 // UI tiếng Việt. RestaurantId do frontend generate (UUID) khi thêm mới.
 
 import type { Restaurant } from "@/backend";
@@ -99,13 +99,13 @@ export function RestaurantForm({
 
   function validate(v: RestaurantFormValues) {
     const e: Partial<Record<keyof RestaurantFormValues, string>> = {};
-    if (!v.name.trim()) e.name = "Vui lòng nhập tên nhà hàng";
+    if (!v.name.trim()) e.name = "Vui lòng nhập tên cửa hàng";
     if (!v.address.trim()) e.address = "Vui lòng nhập địa chỉ";
     if (!v.phone.trim()) e.phone = "Vui lòng nhập số điện thoại";
     else if (!/^[0-9+\-\s()]{6,20}$/.test(v.phone.trim()))
       e.phone = "Số điện thoại không hợp lệ";
     // Toạ độ dùng cho Lalamove "Get Quotation" (phí ship/thời gian giao) và
-    // tính nhà hàng gần nhất — bắt buộc phải hợp lệ, không cho lưu 0/0 (giá
+    // tính cửa hàng gần nhất — bắt buộc phải hợp lệ, không cho lưu 0/0 (giá
     // trị mặc định cũ chưa nhập) hay ngoài phạm vi toạ độ thật.
     if (v.lat === 0 && v.lng === 0) {
       e.lat = "Vui lòng nhập toạ độ (chưa nhập hoặc đang là 0,0)";
@@ -161,7 +161,7 @@ export function RestaurantForm({
       onSubmit={handleSubmit}
       className="space-y-4"
       data-ocid="restaurant.form"
-      aria-label={isEdit ? "Sửa nhà hàng" : "Thêm nhà hàng"}
+      aria-label={isEdit ? "Sửa cửa hàng" : "Thêm cửa hàng"}
     >
       <div className="space-y-1.5">
         <label
@@ -404,7 +404,7 @@ export function RestaurantForm({
           type="button"
           role="switch"
           aria-checked={values.visible}
-          aria-label="Ẩn/hiện nhà hàng"
+          aria-label="Ẩn/hiện cửa hàng"
           disabled={submitting}
           onClick={() => setValues((s) => ({ ...s, visible: !s.visible }))}
           data-ocid="restaurant.form.visible_toggle"
@@ -445,7 +445,7 @@ export function RestaurantForm({
           {submitting && (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
           )}
-          {isEdit ? "Lưu thay đổi" : "Thêm nhà hàng"}
+          {isEdit ? "Lưu thay đổi" : "Thêm cửa hàng"}
         </button>
         {onCancel && (
           <button

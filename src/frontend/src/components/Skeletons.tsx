@@ -92,7 +92,7 @@ export function SkeletonList({
   );
 }
 
-/** Lưới thẻ chờ (món ăn, KPI…). */
+/** Lưới thẻ chờ (sản phẩm, KPI…). */
 export function SkeletonGrid({
   count = 6,
   media = true,

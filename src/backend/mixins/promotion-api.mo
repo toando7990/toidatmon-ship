@@ -276,7 +276,7 @@ mixin (
   };
 
   // QUYẾT ĐỊNH NGHIỆP VỤ đã chốt với người dùng: khách CHƯA xác thực email
-  // (kể cả khách dùng email tạm ở "đặt món từ xa" — VPS tự sinh, xem
+  // (kể cả khách dùng email tạm ở "đặt hàng từ xa" — VPS tự sinh, xem
   // src/frontend/src/lib/guest-identity.ts) VẪN được áp dụng khuyến mại Hệ
   // 1 — KHÔNG áp dụng cho "khuyến mại đăng ký" (chỉ phát khi xác thực OTP
   // lần đầu, xem mixins/email-verification-api.mo, tự động không liên

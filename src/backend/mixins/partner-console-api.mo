@@ -35,7 +35,7 @@ mixin (
   func isAdmin(caller : Principal) : Bool = AccessControl.isAdmin(accessControlState, caller);
 
   /// Thông tin thiết bị (vai trò, đối tác, chi nhánh) — để trang quản lý biết
-  /// hiện giao diện Chủ quán hay Nhân viên. null nếu không có / đã bị gỡ.
+  /// hiện giao diện Chủ cửa hàng hay Nhân viên. null nếu không có / đã bị gỡ.
   public query func getPartnerDevice(deviceId : Common.DeviceId) : async ?CoreTypes.Device {
     let ?id = DeviceAuth.resolve(deviceAuth, deviceId) else return null;
     switch (devices.get(id)) {
@@ -44,7 +44,7 @@ mixin (
     };
   };
 
-  /// Cài đặt quán (công khai: trang đặt món cần biết quán có tạm nghỉ không).
+  /// Cài đặt cửa hàng (công khai: trang đặt hàng cần biết cửa hàng có tạm nghỉ không).
   /// counterPlan trả về là trạng thái ĐANG HIỆU LỰC (đã tính hạn gói).
   public query func getPartnerSettings(tenantId : Common.TenantId) : async Types.PartnerSettings {
     let s = Lib.getSettings(partnerSettings, tenantId);
@@ -80,7 +80,7 @@ mixin (
     #ok(());
   };
 
-  /// Tạm nghỉ / nhận đơn lại (mọi nhà hàng của đối tác). CHỈ Chủ đối tác.
+  /// Tạm nghỉ / nhận đơn lại (mọi cửa hàng của đối tác). CHỈ Chủ đối tác.
   public shared ({ caller }) func setPartnerPaused(
     tenantId : Common.TenantId,
     deviceId : Common.DeviceId,
@@ -92,19 +92,19 @@ mixin (
     #ok(Lib.update(partnerSettings, tenantId, func(s) = { s with paused }));
   };
 
-  /// Tham gia khuyến mại chung. CHỈ Chủ quán.
+  /// Tham gia khuyến mại chung. CHỈ Chủ cửa hàng.
   public shared ({ caller }) func setJoinPlatformPromo(
     tenantId : Common.TenantId,
     deviceId : Common.DeviceId,
     join : Bool,
   ) : async Result.Result<Types.PartnerSettings, Text> {
     if (not (isAdmin(caller) or Lib.isOwner(devices, deviceAuth, deviceId, tenantId))) {
-      return #err("Chỉ chủ quán được đổi");
+      return #err("Chỉ chủ cửa hàng được đổi");
     };
     #ok(Lib.update(partnerSettings, tenantId, func(s) = { s with joinPlatformPromo = join }));
   };
 
-  /// Bật/tắt gói bán tại quầy. CHỈ admin Tôi Đặt Món (sau khi quán trả phí).
+  /// Bật/tắt gói bán tại quầy. CHỈ admin AnaShop (sau khi cửa hàng trả phí).
   public shared ({ caller }) func setCounterPlan(
     tenantId : Common.TenantId,
     enabled : Bool,
@@ -116,14 +116,14 @@ mixin (
     #ok(Lib.update(partnerSettings, tenantId, func(s) = { s with counterPlan = enabled }));
   };
 
-  /// Giờ mở cửa do Chủ quán tự đặt (setStoreHours cũ chỉ cho admin).
+  /// Giờ mở cửa do Chủ cửa hàng tự đặt (setStoreHours cũ chỉ cho admin).
   public shared ({ caller }) func setStoreHoursByDevice(
     tenantId : Common.TenantId,
     deviceId : Common.DeviceId,
     hours : StoreHoursConfigTypes.StoreHours,
   ) : async Result.Result<(), Text> {
     if (not (isAdmin(caller) or Lib.isOwner(devices, deviceAuth, deviceId, tenantId))) {
-      return #err("Chỉ chủ quán được đổi");
+      return #err("Chỉ chủ cửa hàng được đổi");
     };
     if (hours.openHour > 23 or hours.closeHour > 23 or hours.openMinute > 59 or hours.closeMinute > 59) {
       return #err("Giờ không hợp lệ");
@@ -132,7 +132,7 @@ mixin (
     #ok(());
   };
 
-  /// Báo món hết trong hôm nay / còn lại. Chủ quán hoặc Nhân viên.
+  /// Báo sản phẩm hết trong hôm nay / còn lại. Chủ cửa hàng hoặc Nhân viên.
   public shared ({ caller }) func setItemSoldOutToday(
     tenantId : Common.TenantId,
     deviceId : Common.DeviceId,
@@ -143,17 +143,17 @@ mixin (
       return #err("Máy này không có quyền");
     };
     switch (menus.get(itemId)) {
-      case (?m) { if (m.tenantId != tenantId) { return #err("Không tìm thấy món") } };
-      case null { return #err("Không tìm thấy món") };
+      case (?m) { if (m.tenantId != tenantId) { return #err("Không tìm thấy sản phẩm") } };
+      case null { return #err("Không tìm thấy sản phẩm") };
     };
     Lib.pruneSoldOut(soldOutItems);
     Lib.setSoldOut(soldOutItems, tenantId, itemId, soldOut);
     #ok(());
   };
 
-  /// Báo hết / còn món TẠI 1 nhà hàng (restaurantId "" = mọi nhà hàng).
-  /// Chủ đối tác: mọi nhà hàng. Nhân viên: chỉ nhà hàng của máy (máy không
-  /// gắn nhà hàng thì như cũ — mọi nhà hàng).
+  /// Báo hết / còn sản phẩm TẠI 1 cửa hàng (restaurantId "" = mọi cửa hàng).
+  /// Chủ đối tác: mọi cửa hàng. Nhân viên: chỉ cửa hàng của máy (máy không
+  /// gắn cửa hàng thì như cũ — mọi cửa hàng).
   public shared ({ caller }) func setItemSoldOutAt(
     tenantId : Common.TenantId,
     deviceId : Common.DeviceId,
@@ -170,30 +170,30 @@ mixin (
         case null "";
       };
       if (own != "" and own != restaurantId) {
-        return #err("Máy nhân viên chỉ báo còn/hết món cho nhà hàng của mình");
+        return #err("Máy nhân viên chỉ báo còn/hết hàng cho cửa hàng của mình");
       };
     };
     switch (menus.get(itemId)) {
-      case (?m) { if (m.tenantId != tenantId) { return #err("Không tìm thấy món") } };
-      case null { return #err("Không tìm thấy món") };
+      case (?m) { if (m.tenantId != tenantId) { return #err("Không tìm thấy sản phẩm") } };
+      case null { return #err("Không tìm thấy sản phẩm") };
     };
     Lib.pruneSoldOut(soldOutItems);
     Lib.setSoldOutAt(soldOutItems, tenantId, itemId, restaurantId, soldOut);
     #ok(());
   };
 
-  /// Món hết hôm nay kèm nhà hàng (công khai: trang đặt món / bán quầy ẩn
-  /// món hết ở nhà hàng đang chọn).
+  /// Sản phẩm hết hôm nay kèm cửa hàng (công khai: trang đặt hàng / bán quầy ẩn
+  /// sản phẩm hết ở cửa hàng đang chọn).
   public query func listSoldOutTodayAt(tenantId : Common.TenantId) : async [Types.SoldOutEntry] {
     Lib.soldOutTodayAt(soldOutItems, tenantId);
   };
 
-  /// itemId các món báo hết hôm nay (công khai: trang đặt món ẩn các món này).
+  /// itemId các sản phẩm báo hết hôm nay (công khai: trang đặt hàng ẩn các sản phẩm này).
   public query func listSoldOutToday(tenantId : Common.TenantId) : async [Text] {
     Lib.soldOutToday(soldOutItems, tenantId);
   };
 
-  /// Bếp báo "Làm xong món" (#ready) hoặc "Đã đưa cho tài xế / khách" (#handed).
+  /// Khu chuẩn bị báo "Làm xong sản phẩm" (#ready) hoặc "Đã đưa cho tài xế / khách" (#handed).
   public shared ({ caller }) func markOrderPrep(
     tenantId : Common.TenantId,
     deviceId : Common.DeviceId,
@@ -207,13 +207,13 @@ mixin (
     #ok(Lib.markPrep(orderPrep, tenantId, orderId, stage));
   };
 
-  /// Trạng thái bếp các đơn trong 2 ngày gần nhất của 1 đối tác.
+  /// Trạng thái chuẩn bị các đơn trong 2 ngày gần nhất của 1 đối tác.
   public query func listOrderPrep(tenantId : Common.TenantId) : async [Types.OrderPrep] {
     let since : Int = Time.now() - 2 * 24 * 3600 * 1_000_000_000;
     Lib.listPrep(orderPrep, tenantId, if (since > 0) since.toNat() else 0);
   };
 
-  /// Máy quầy ghi "Ăn tại quán / Mang về" + ghi chú bếp cho đơn vừa tạo.
+  /// Máy quầy ghi "Dùng tại chỗ / Mang về" + ghi chú chuẩn bị cho đơn vừa tạo.
   public shared ({ caller }) func setOrderKitchenNote(
     tenantId : Common.TenantId,
     deviceId : Common.DeviceId,
@@ -229,7 +229,7 @@ mixin (
     #ok(Lib.setKitchenNote(kitchenNotes, tenantId, orderId, dineIn, note));
   };
 
-  /// Ghi chú bếp các đơn trong 2 ngày gần nhất của 1 đối tác.
+  /// Ghi chú chuẩn bị các đơn trong 2 ngày gần nhất của 1 đối tác.
   public query func listKitchenNotes(tenantId : Common.TenantId) : async [Types.KitchenNote] {
     let since : Int = Time.now() - 2 * 24 * 3600 * 1_000_000_000;
     Lib.listKitchenNotes(kitchenNotes, tenantId, if (since > 0) since.toNat() else 0);

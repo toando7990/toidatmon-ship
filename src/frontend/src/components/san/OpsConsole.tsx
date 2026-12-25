@@ -1,6 +1,6 @@
 // OpsConsole — máy sàn "Điều phối vận hành": đơn giao tận nơi đang chạy toàn
 // sàn (VPS routes/platform-ops.js), đơn cần xử lý ngay xếp trước; đặt lại tài
-// xế (Lalamove / Ahamove), gọi quán / khách. Tự làm mới 20 giây.
+// xế (Lalamove / Ahamove), gọi cửa hàng / khách. Tự làm mới 20 giây.
 
 import { ProviderBadge } from "@/components/delivery/ProviderBadge";
 import { formatVnd } from "@/lib/platform-feed";
@@ -135,7 +135,7 @@ function OrderRow({
             href={`tel:${o.restaurantPhone}`}
             className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 font-bold"
           >
-            <Phone className="h-4 w-4" /> Gọi quán
+            <Phone className="h-4 w-4" /> Gọi cửa hàng
           </a>
         )}
         <a
@@ -184,7 +184,7 @@ export function OpsConsole({ auth }: { auth: string }) {
     ? [
         { v: data.stats.active, l: "đơn đang giao" },
         { v: data.stats.attention, l: "cần xử lý ngay", alert: true },
-        { v: data.stats.tenants, l: "quán có đơn (6 giờ)" },
+        { v: data.stats.tenants, l: "cửa hàng có đơn (6 giờ)" },
         {
           v:
             data.stats.avgAssignMinutes == null

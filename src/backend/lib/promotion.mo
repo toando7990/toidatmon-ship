@@ -171,7 +171,7 @@ module {
   // so sánh chuỗi = so sánh ngày), thứ trong tuần, và có khớp bất kỳ khung
   // giờ nào trong tối đa 3 khung giờ hay không (khung giờ có thể vắt qua
   // nửa đêm nếu startMinuteOfDay + durationMinutes > 1440 — xử lý bằng
-  // modulo, dù thực tế hiếm gặp với quán ăn).
+  // modulo, dù thực tế hiếm gặp với cửa hàng).
   public func isPromotionActiveNow(promo : PromotionTypes.Promotion, now : Int) : Bool {
     if (not promo.active) return false;
     let today = vnDateKey(now);

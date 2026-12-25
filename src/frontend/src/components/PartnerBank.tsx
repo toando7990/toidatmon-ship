@@ -1,5 +1,5 @@
-// Tài khoản nhận tiền của ĐỐI TÁC — 1 tài khoản dùng chung cho mọi nhà hàng
-// của đối tác: Tôi Đặt Món chuyển tiền đối soát vào đây, và khách chuyển
+// Tài khoản nhận tiền của ĐỐI TÁC — 1 tài khoản dùng chung cho mọi cửa hàng
+// của đối tác: AnaShop chuyển tiền đối soát vào đây, và khách chuyển
 // khoản tại quầy (QR) cũng vào đây.
 //   - PartnerBankDialog: admin nhập / sửa.
 //   - PartnerBankPanel: bảng mọi đối tác ở /admin/partners (đã có / lấy tạm
@@ -154,8 +154,8 @@ export function PartnerBankDialog({
           <DialogTitle>Tài khoản nhận tiền — {partnerName}</DialogTitle>
           <DialogDescription>
             1 tài khoản đứng tên ĐỐI TÁC (pháp nhân, hoặc chủ hộ với hộ kinh
-            doanh), dùng chung cho mọi nhà hàng: nhận tiền đối soát từ Tôi Đặt
-            Món và tiền khách chuyển khoản tại quầy.
+            doanh), dùng chung cho mọi cửa hàng: nhận tiền đối soát từ Tôi Đặt
+            Sản phẩm và tiền khách chuyển khoản tại quầy.
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-3">
@@ -257,7 +257,7 @@ export function PartnerBankDialog({
                 Nhận chuyển khoản tại quầy
               </b>
               <span className="text-xs text-muted-foreground">
-                Khách quét QR ở bất kỳ nhà hàng nào của đối tác → tiền về tài
+                Khách quét QR ở bất kỳ cửa hàng nào của đối tác → tiền về tài
                 khoản này.
                 {isOther && " Cần chọn ngân hàng trong danh sách để tạo QR."}
               </span>
@@ -397,8 +397,8 @@ export function PartnerBankPanel({ tenants }: { tenants: Tenant[] }) {
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Mỗi đối tác 1 tài khoản đứng tên đối tác (pháp nhân, hoặc chủ hộ với hộ
-        kinh doanh), dùng chung cho mọi nhà hàng: nhận tiền đối soát từ Tôi Đặt
-        Món và tiền khách chuyển khoản tại quầy (QR).
+        kinh doanh), dùng chung cho mọi cửa hàng: nhận tiền đối soát từ Tôi Đặt
+        Sản phẩm và tiền khách chuyển khoản tại quầy (QR).
         {missing > 0 && (
           <b className="text-destructive"> {missing} đối tác chưa có.</b>
         )}

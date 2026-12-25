@@ -3,7 +3,7 @@
 //
 // Hàm mới chỉ có trong bindings sau lần build Caffeine kế tiếp → gọi qua kiểu
 // cục bộ + ép kiểu actor; bindings cũ chưa có thì báo "đang cập nhật" hoặc
-// rơi về hành vi cũ (còn/hết món chung mọi nhà hàng).
+// rơi về hành vi cũ (còn/hết hàng chung mọi cửa hàng).
 
 import type { Backend, Device } from "@/backend";
 import {
@@ -18,7 +18,7 @@ type Result<T> = { __kind__: "ok"; ok: T } | { __kind__: "err"; err: string };
 
 export interface SoldOutEntry {
   itemId: string;
-  /** "" = hết ở mọi nhà hàng. */
+  /** "" = hết ở mọi cửa hàng. */
   restaurantId: string;
 }
 
@@ -127,7 +127,7 @@ export function hasSelfApi(actor: Backend | null): boolean {
   return !!actor && typeof self(actor).listMyChangeRequests === "function";
 }
 
-// ---- Món ----
+// ---- Sản phẩm ----
 
 export async function saveMenuOrder(
   actor: Backend,
@@ -144,7 +144,7 @@ export async function saveMenuOrder(
   );
 }
 
-/** Món hết hôm nay theo nhà hàng. Bindings cũ: chỉ có danh sách chung. */
+/** Sản phẩm hết hôm nay theo cửa hàng. Bindings cũ: chỉ có danh sách chung. */
 export async function listSoldOutAt(
   actor: Backend,
   tenantId: string,
@@ -159,7 +159,7 @@ export async function listSoldOutAt(
   return ids.map((itemId) => ({ itemId, restaurantId: "" }));
 }
 
-/** itemId hết ở nhà hàng `restaurantId` (gồm cả món hết ở mọi nhà hàng). */
+/** itemId hết ở cửa hàng `restaurantId` (gồm cả sản phẩm hết ở mọi cửa hàng). */
 export function soldOutIdsAt(
   entries: SoldOutEntry[],
   restaurantId: string | null | undefined,

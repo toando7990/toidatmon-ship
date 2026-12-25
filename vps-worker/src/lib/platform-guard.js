@@ -1,5 +1,5 @@
 // ============================================================
-// lib/platform-guard.js — phân quyền API cấp sàn (Tôi Đặt Món)
+// lib/platform-guard.js — phân quyền API cấp sàn (AnaShop)
 // ============================================================
 // 2 cách vào:
 //   - Admin (Internet Identity): header X-Admin-Ticket (lib/admin-ticket.js)
@@ -69,7 +69,7 @@ function requirePlatform(roles) {
   };
 }
 
-/** Ghi nhật ký thao tác (ai, vai trò, việc gì, trên đơn/quán nào). */
+/** Ghi nhật ký thao tác (ai, vai trò, việc gì, trên đơn/cửa hàng nào). */
 function audit(db, actor, action, target, detail) {
   try {
     db.prepare(

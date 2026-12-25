@@ -27,7 +27,7 @@ module {
   // 1 mức chiết khấu — số tiền cố định (không phải %, theo quyết định đã
   // chốt: "Chọn số tiền chiết khấu, tỷ lệ chỉ để tham khảo"). minOrderValue
   // là tổng tiền đơn (ĐÃ GỒM VAT — khớp với những gì khách nhìn thấy khi
-  // đặt món) cần đạt để nhận đúng discountAmount này.
+  // đặt hàng) cần đạt để nhận đúng discountAmount này.
   public type DiscountTier = {
     minOrderValue : Nat;
     discountAmount : Nat;
@@ -44,7 +44,7 @@ module {
 
   // Chương trình khuyến mại (Hệ 1 — theo khung giờ). Áp dụng cho TẤT CẢ nhà
   // hàng, TẤT CẢ khách (đã xác thực email) — không có khái niệm chương
-  // trình riêng theo từng nhà hàng/khách ở Hệ 1 (khác Hệ 2 sẽ làm sau).
+  // trình riêng theo từng cửa hàng/khách ở Hệ 1 (khác Hệ 2 sẽ làm sau).
   //
   // Tại 1 thời điểm chỉ có ĐÚNG 1 chương trình hoạt động (theo quyết định
   // đã chốt) — admin tự chịu trách nhiệm không tạo 2 chương trình active
@@ -63,7 +63,7 @@ module {
     perCustomerDailyLimit : Nat; // Số đơn KM/ngày/khách (dùng KmUsageStore).
     tiers : [DiscountTier]; // Tối đa 5 phần tử, nên sắp xếp tăng dần theo minOrderValue.
     active : Bool; // Admin bật/tắt thủ công — false thì luôn bỏ qua dù còn hiệu lực ngày/giờ.
-    // enabledOnline/enabledCounter — bật/tắt RIÊNG theo kênh đặt món, độc
+    // enabledOnline/enabledCounter — bật/tắt RIÊNG theo kênh đặt hàng, độc
     // lập với `active` (công tắc tổng). false ở kênh nào thì kênh đó
     // KHÔNG được áp dụng Giờ Vàng, dù `active`=true và đang đúng khung giờ.
     // applyPromotion (đặt từ xa) kiểm tra enabledOnline; applyPromotionCounter

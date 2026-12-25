@@ -53,7 +53,7 @@ describe("validateStep", () => {
     );
     expect(e.headOfficeAddress).toBeTruthy();
     expect(e.contactEmail).toBeTruthy();
-    // Bước 1 (thương hiệu & nhà hàng) không còn hỏi liên hệ.
+    // Bước 1 (thương hiệu & cửa hàng) không còn hỏi liên hệ.
     expect(
       validateStep(0, { ...ok, contactEmail: "x" }, RESERVED_SLUGS),
     ).toEqual({});
